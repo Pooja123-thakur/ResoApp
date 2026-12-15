@@ -1,0 +1,115 @@
+:root{
+  color-scheme:light;
+  --bg-2:#f3e8d6; --bg-3:#fffaf2; --text-muted:#68534f; --muted:var(--text-muted); --line:rgba(109,71,49,.28);
+  --gold:#805820; --accent-text:var(--wine); --wine-2:#522638;
+  --rose:#f1e0e1; --sage:#e6e9df; --on-photo:#fff5e7; --shadow:rgba(68,38,26,.16);
+  --secondary-accent:#37584b; --ink:#1e0f15;
+  --gilt:color-mix(in srgb,var(--champagne) 60%,var(--gold));
+  --action-bg:var(--wine); --action-hover:var(--wine-2);
+  --brand-ink:var(--wine-2); --logo-gold:#8a601f;
+  --f-d:"Cormorant Garamond",Georgia,serif; --f-b:"Manrope",ui-sans-serif,system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.9,.24,1);
+  --control-radius:6px; --surface-radius:14px;
+  --section-space:clamp(52px,7vw,104px);
+  --content-gutter:clamp(16px,4vw,44px);
+  --surface-rule:color-mix(in srgb,var(--gold) 22%,transparent);
+  --warm-surface:color-mix(in srgb,var(--bg) 68%,var(--bg-2));
+  --night-surface:color-mix(in srgb,var(--wine-2) 54%,var(--ink));
+  --menu-tab-width:132px; --menu-tab-offset:14px;
+  --menu-tab-right:max(var(--menu-tab-offset),env(safe-area-inset-right,0px));
+  --menu-tab-inset:16px;
+  --menu-tab-bottom:max(var(--menu-tab-inset),env(safe-area-inset-bottom,0px));
+  --hero-meta-height:34px;
+  --cap:url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox%3D'0 0 100 1000' preserveAspectRatio%3D'xMidYMin meet'%3E%3Cpath d%3D'M0.00 1000.00 L0.00 76.00 A3.00 3.00 0 0 0 0.00 70.00 A6.99 6.99 0 0 1 0.99 59.13 A9.05 9.05 0 0 1 5.18 45.62 A10.04 10.04 0 0 1 13.37 32.24 A10.74 10.74 0 0 1 25.66 20.80 A11.29 11.29 0 0 1 41.46 12.94 Q48.60 12.34 50.00 0.00 Q51.40 12.34 58.54 12.94 A11.29 11.29 0 0 1 74.34 20.80 A10.74 10.74 0 0 1 86.63 32.24 A10.04 10.04 0 0 1 94.82 45.62 A9.05 9.05 0 0 1 99.01 59.13 A6.99 6.99 0 0 1 100.00 70.00 A3.00 3.00 0 0 0 100.00 76.00 L100.00 1000.00 Z'%2F%3E%3C%2Fsvg%3E");
+  --capline:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Cpath d='M1.00 141.00 L1.00 75.56 A2.94 2.94 0 0 0 1.00 69.68 A6.85 6.85 0 0 1 1.97 59.03 A8.87 8.87 0 0 1 6.07 45.78 A9.84 9.84 0 0 1 14.11 32.67 A10.53 10.53 0 0 1 26.15 21.46 A11.07 11.07 0 0 1 41.63 13.76 Q48.63 13.17 50.00 1.08 Q51.37 13.17 58.37 13.76 A11.07 11.07 0 0 1 73.85 21.46 A10.53 10.53 0 0 1 85.89 32.67 A9.84 9.84 0 0 1 93.93 45.78 A8.87 8.87 0 0 1 98.03 59.03 A6.85 6.85 0 0 1 99.00 69.68 A2.94 2.94 0 0 0 99.00 75.56 L99.00 141.00 Z' fill='none' stroke='%23c9a35b' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); --wrap:min(1320px,100% - 64px);
+}
+:root,.palette-strip{
+  --bg:#fbf5e9; --text:#302326; --wine:#753347; --champagne:#dcc08b;
+}
+:is(:root,.palette-strip)[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1a1317; --bg-2:#251b21; --bg-3:#30232a; --text:#f6eadb; --text-muted:#d5bec0; --muted:var(--text-muted); --line:#665057;
+  --gold:#dfba79; --champagne:#d8b577; --accent-text:var(--wine); --wine:#e0a6b6; --wine-2:#3c2230;
+  --rose:#3d2934; --sage:#29312b; --shadow:rgba(0,0,0,.48); --secondary-accent:#b6ccaa;
+  --action-bg:#87425a; --action-hover:#954b64; --brand-ink:#f4d3de; --ink:#100a0d; --logo-gold:#e5bd69;
+  --book-paper:var(--bg-2); --arch-tint:var(--wine-2);
+}
+/* Paired palettes: every look has a light version and a matching dark one.
+   Light = pale surfaces + deep accents; dark = deep surfaces + pale accents. .band-inverse flips one section. */
+:root[data-preview-palette]:not([data-preview-palette="ivory"]){
+  --text-muted:color-mix(in srgb,var(--text) 74%,var(--bg)); --muted:var(--text-muted);
+  --accent-text:var(--wine); --brand-ink:var(--wine-2); --action-bg:var(--wine); --action-hover:var(--wine-2);
+  --line:color-mix(in srgb,var(--wine) 28%,transparent);
+  --sage:color-mix(in srgb,var(--secondary-accent) 13%,var(--bg-3));
+  --shadow:color-mix(in srgb,var(--wine-2) 17%,transparent);
+  --book-paper:var(--bg-2);
+  --cover-title:var(--wine); --cover-mid:var(--wine-2); --cover-dark:color-mix(in srgb,var(--wine-2) 65%,var(--ink));
+  --arch-tint:color-mix(in srgb,var(--wine) 12%,var(--rose));
+}
+:root[data-theme="dark"][data-preview-palette]:not([data-preview-palette="ivory"]){
+  --text-muted:color-mix(in srgb,var(--text) 76%,var(--bg)); --muted:var(--text-muted);
+  --accent-text:var(--wine); --brand-ink:color-mix(in srgb,var(--wine) 55%,var(--text));
+  --action-hover:color-mix(in srgb,var(--action-bg) 92%,#fff);
+  --line:color-mix(in srgb,var(--wine) 30%,var(--bg));
+  --sage:color-mix(in srgb,var(--secondary-accent) 9%,var(--bg-3));
+  --shadow:rgba(0,0,0,.48);
+  --cover-title:var(--action-bg); --cover-mid:var(--wine-2); --cover-dark:var(--ink);
+  --arch-tint:var(--wine-2);
+}
+/* Ivory & Burgundy */
+:root[data-theme="dark"]{--inv-bg:#fbf5e9; --inv-bg-2:#f3e8d6; --inv-bg-3:#fffaf2; --inv-text:#302326; --inv-accent:#753347; --inv-gold:#805820; --inv-brand:#522638; --inv-rose:#f1e0e1; --inv-sage:#e6e9df; --inv-champagne:#dcc08b; --inv-shadow:color-mix(in srgb,#1e0f15 16%,transparent)}
+/* Marble & Pomegranate */
+:is(:root,.palette-strip)[data-preview-palette="durbar"]{--bg:#f5f2ec; --bg-2:#e8e3da; --bg-3:#fdfcf9; --text:#2b141b; --wine:#8c1436; --wine-2:#5a0b23; --gold:#855610; --champagne:#ecc069; --rose:#f3dfe1; --secondary-accent:#0f5257; --ink:#1c0610}
+:is(:root,.palette-strip)[data-theme="dark"][data-preview-palette="durbar"]{--bg:#170a0f; --bg-2:#210f16; --bg-3:#2d161f; --text:#f8ebe2; --wine:#f3a0ae; --wine-2:#4a0b1f; --gold:#e8bd6b; --champagne:#ecc069; --rose:#43192a; --secondary-accent:#8fd0cd; --ink:#0d0508; --action-bg:#9c1c40}
+:root[data-theme="dark"][data-preview-palette="durbar"]{--inv-champagne:#ecc069; --inv-bg:#f5f2ec; --inv-bg-2:#e8e3da; --inv-bg-3:#fdfcf9; --inv-text:#2b141b; --inv-accent:#8c1436; --inv-gold:#855610; --inv-brand:#5a0b23; --inv-rose:#f3dfe1; --inv-sage:#dfe6e2; --inv-shadow:color-mix(in srgb,#1c0610 16%,transparent)}
+/* Emerald & Champagne */
+:is(:root,.palette-strip)[data-preview-palette="emerald"]{--bg:#f4f3e8; --bg-2:#e5ecdf; --bg-3:#fcfcf3; --text:#202a23; --wine:#255541; --wine-2:#183b2c; --gold:#765619; --champagne:#d2b875; --rose:#dceade; --secondary-accent:#5e4b2b; --ink:#0b1912}
+:is(:root,.palette-strip)[data-theme="dark"][data-preview-palette="emerald"]{--bg:#121a16; --bg-2:#19251e; --bg-3:#223027; --text:#edf1e4; --wine:#a8d2b8; --wine-2:#1b3a2d; --gold:#dfc58e; --champagne:#d7bc83; --rose:#26392e; --secondary-accent:#dfc58e; --ink:#0a120d; --action-bg:#2d614d}
+:root[data-theme="dark"][data-preview-palette="emerald"]{--inv-champagne:#d2b875; --inv-bg:#f4f3e8; --inv-bg-2:#e5ecdf; --inv-bg-3:#fcfcf3; --inv-text:#202a23; --inv-accent:#255541; --inv-gold:#765619; --inv-brand:#183b2c; --inv-rose:#dceade; --inv-sage:#ebe6d9; --inv-shadow:color-mix(in srgb,#0b1912 16%,transparent)}
+/* Navy & Antique Gold */
+:is(:root,.palette-strip)[data-preview-palette="navy"]{--bg:#f5f3eb; --bg-2:#e8eaf0; --bg-3:#fdfbf5; --text:#202735; --wine:#293e61; --wine-2:#1a2944; --gold:#76551d; --champagne:#ccb278; --rose:#e2e8f3; --secondary-accent:#4a576a; --ink:#0a1120}
+:is(:root,.palette-strip)[data-theme="dark"][data-preview-palette="navy"]{--bg:#121824; --bg-2:#1b2433; --bg-3:#252e40; --text:#eceef2; --wine:#adbfdf; --wine-2:#233553; --gold:#e0c38b; --champagne:#d8bc83; --rose:#2a3850; --secondary-accent:#c3cbd8; --ink:#0a101b; --action-bg:#3a527c}
+:root[data-theme="dark"][data-preview-palette="navy"]{--inv-champagne:#ccb278; --inv-bg:#f5f3eb; --inv-bg-2:#e8eaf0; --inv-bg-3:#fdfbf5; --inv-text:#202735; --inv-accent:#293e61; --inv-gold:#76551d; --inv-brand:#1a2944; --inv-rose:#e2e8f3; --inv-sage:#e7e7e5; --inv-shadow:color-mix(in srgb,#0a1120 16%,transparent)}
+/* Plum & Rose */
+:is(:root,.palette-strip)[data-preview-palette="plum"]{--bg:#fbf4f4; --bg-2:#eee0e9; --bg-3:#fffafd; --text:#2a1f2a; --wine:#603957; --wine-2:#41263e; --gold:#805064; --champagne:#e6bbcc; --rose:#f3e0ed; --secondary-accent:#645274; --ink:#190e18}
+:is(:root,.palette-strip)[data-theme="dark"][data-preview-palette="plum"]{--bg:#161016; --bg-2:#1f161f; --bg-3:#281e28; --text:#f6ecf3; --wine:#e3b3d6; --wine-2:#3c2238; --gold:#e6bbcc; --champagne:#ecc9d6; --rose:#35253a; --secondary-accent:#c8b6dc; --ink:#0e080e; --action-bg:#7a4870}
+:root[data-theme="dark"][data-preview-palette="plum"]{--inv-champagne:#e6bbcc; --inv-bg:#fbf4f4; --inv-bg-2:#eee0e9; --inv-bg-3:#fffafd; --inv-text:#2a1f2a; --inv-accent:#603957; --inv-gold:#805064; --inv-brand:#41263e; --inv-rose:#f3e0ed; --inv-sage:#ebe4eb; --inv-shadow:color-mix(in srgb,#190e18 16%,transparent)}
+/* Terracotta & Sand */
+:is(:root,.palette-strip)[data-preview-palette="clay"]{--bg:#fbf1e6; --bg-2:#f2e4d5; --bg-3:#fffaf2; --text:#33241e; --wine:#8b4530; --wine-2:#602f22; --gold:#785125; --champagne:#d8ac83; --rose:#f4ded3; --secondary-accent:#64603f; --ink:#1c0d08}
+:is(:root,.palette-strip)[data-theme="dark"][data-preview-palette="clay"]{--bg:#1c1512; --bg-2:#261d17; --bg-3:#32251d; --text:#f6e8dc; --wine:#efa88c; --wine-2:#4e281b; --gold:#e4b991; --champagne:#e4b48d; --rose:#412b21; --secondary-accent:#cbc39b; --ink:#110b08; --action-bg:#8c4934}
+:root[data-theme="dark"][data-preview-palette="clay"]{--inv-champagne:#d8ac83; --inv-bg:#fbf1e6; --inv-bg-2:#f2e4d5; --inv-bg-3:#fffaf2; --inv-text:#33241e; --inv-accent:#8b4530; --inv-gold:#785125; --inv-brand:#602f22; --inv-rose:#f4ded3; --inv-sage:#ebe6da; --inv-shadow:color-mix(in srgb,#1c0d08 16%,transparent)}
+/* Saffron & Espresso */
+:is(:root,.palette-strip)[data-preview-palette="saffron"]{--bg:#fff6df; --bg-2:#f3e6c7; --bg-3:#fffaf0; --text:#2a1e16; --wine:#573528; --wine-2:#3b241c; --gold:#81530a; --champagne:#eac570; --rose:#f6e5bc; --secondary-accent:#6d522a; --ink:#190e08}
+:is(:root,.palette-strip)[data-theme="dark"][data-preview-palette="saffron"]{--bg:#15110b; --bg-2:#1e1810; --bg-3:#282015; --text:#fbf1dc; --wine:#f4cf86; --wine-2:#3e2a1c; --gold:#e5ad4f; --champagne:#f0d48f; --rose:#33281a; --secondary-accent:#d9c08f; --ink:#0c0804; --action-bg:#7e5420}
+:root[data-theme="dark"][data-preview-palette="saffron"]{--inv-champagne:#eac570; --inv-bg:#fff6df; --inv-bg-2:#f3e6c7; --inv-bg-3:#fffaf0; --inv-text:#2a1e16; --inv-accent:#573528; --inv-gold:#81530a; --inv-brand:#3b241c; --inv-rose:#f6e5bc; --inv-sage:#ece4d6; --inv-shadow:color-mix(in srgb,#190e08 16%,transparent)}
+/* Teal & Copper */
+:is(:root,.palette-strip)[data-preview-palette="teal"]{--bg:#eff6f4; --bg-2:#deece7; --bg-3:#f8fcf9; --text:#172628; --wine:#26545a; --wine-2:#173b41; --gold:#865035; --champagne:#dfb29e; --rose:#dbece8; --secondary-accent:#7b4d3b; --ink:#071719}
+:is(:root,.palette-strip)[data-theme="dark"][data-preview-palette="teal"]{--bg:#0c1617; --bg-2:#121f20; --bg-3:#19292a; --text:#e9f4f1; --wine:#8fd0cf; --wine-2:#153a3e; --gold:#e3a98c; --champagne:#e8bfa9; --rose:#1e3436; --secondary-accent:#e0b29c; --ink:#050d0e; --action-bg:#2a666b}
+:root[data-theme="dark"][data-preview-palette="teal"]{--inv-champagne:#dfb29e; --inv-bg:#eff6f4; --inv-bg-2:#deece7; --inv-bg-3:#f8fcf9; --inv-text:#172628; --inv-accent:#26545a; --inv-gold:#865035; --inv-brand:#173b41; --inv-rose:#dbece8; --inv-sage:#e8e5e0; --inv-shadow:color-mix(in srgb,#071719 16%,transparent)}
+/* Slate & Pearl */
+:is(:root,.palette-strip)[data-preview-palette="slate"]{--bg:#f2f5f7; --bg-2:#e3e9ed; --bg-3:#fbfcfd; --text:#1e2630; --wine:#415266; --wine-2:#29394a; --gold:#53647b; --champagne:#c6d1df; --rose:#e5ebf1; --secondary-accent:#4e5c6d; --ink:#0d131a}
+:is(:root,.palette-strip)[data-theme="dark"][data-preview-palette="slate"]{--bg:#101419; --bg-2:#161b22; --bg-3:#1d242d; --text:#eef2f6; --wine:#b5c7dc; --wine-2:#24313f; --gold:#c6d1df; --champagne:#d5dde8; --rose:#25303c; --secondary-accent:#aebccc; --ink:#07090d; --action-bg:#4a5d74}
+:root[data-theme="dark"][data-preview-palette="slate"]{--inv-champagne:#c6d1df; --inv-bg:#f2f5f7; --inv-bg-2:#e3e9ed; --inv-bg-3:#fbfcfd; --inv-text:#1e2630; --inv-accent:#415266; --inv-gold:#53647b; --inv-brand:#29394a; --inv-rose:#e5ebf1; --inv-sage:#e5e7ea; --inv-shadow:color-mix(in srgb,#0d131a 16%,transparent)}
+/* Olive & Brass */
+:is(:root,.palette-strip)[data-preview-palette="olive"]{--bg:#f7f5e8; --bg-2:#eaead8; --bg-3:#fdfbef; --text:#22251a; --wine:#4a5731; --wine-2:#303b1d; --gold:#725a22; --champagne:#d9c38a; --rose:#e8ead4; --secondary-accent:#645133; --ink:#11140a}
+:is(:root,.palette-strip)[data-theme="dark"][data-preview-palette="olive"]{--bg:#12140d; --bg-2:#191c12; --bg-3:#212519; --text:#f1f2e4; --wine:#c3d29a; --wine-2:#2c3619; --gold:#dcc68c; --champagne:#e6d4a2; --rose:#2a2f1f; --secondary-accent:#d8c39a; --ink:#090a05; --action-bg:#526238}
+:root[data-theme="dark"][data-preview-palette="olive"]{--inv-champagne:#d9c38a; --inv-bg:#f7f5e8; --inv-bg-2:#eaead8; --inv-bg-3:#fdfbef; --inv-text:#22251a; --inv-accent:#4a5731; --inv-gold:#725a22; --inv-brand:#303b1d; --inv-rose:#e8ead4; --inv-sage:#e9e5d7; --inv-shadow:color-mix(in srgb,#11140a 16%,transparent)}
+/* Ruby & Blush */
+:is(:root,.palette-strip)[data-preview-palette="ruby"]{--bg:#fff3ef; --bg-2:#f4e4df; --bg-3:#fffaf7; --text:#2d1b1f; --wine:#873749; --wine-2:#602336; --gold:#7f454a; --champagne:#edb9b1; --rose:#f8dde0; --secondary-accent:#6a4850; --ink:#1c0b10}
+:is(:root,.palette-strip)[data-theme="dark"][data-preview-palette="ruby"]{--bg:#190f11; --bg-2:#221519; --bg-3:#2c1c21; --text:#fbeeee; --wine:#f3a7b5; --wine-2:#4a1b28; --gold:#efbfb5; --champagne:#f2cbc2; --rose:#3c2228; --secondary-accent:#e0bcc4; --ink:#0f0609; --action-bg:#963b50}
+:root[data-theme="dark"][data-preview-palette="ruby"]{--inv-champagne:#edb9b1; --inv-bg:#fff3ef; --inv-bg-2:#f4e4df; --inv-bg-3:#fffaf7; --inv-text:#2d1b1f; --inv-accent:#873749; --inv-gold:#7f454a; --inv-brand:#602336; --inv-rose:#f8dde0; --inv-sage:#ece3e1; --inv-shadow:color-mix(in srgb,#1c0b10 16%,transparent)}
+:root{
+  --inv-bg:color-mix(in srgb,var(--wine-2) 90%,var(--ink)); --inv-bg-2:var(--wine-2); --inv-bg-3:color-mix(in srgb,var(--wine-2) 82%,var(--wine));
+  --inv-text:var(--on-photo); --inv-accent:var(--champagne); --inv-gold:var(--champagne); --inv-brand:var(--on-photo);
+  --inv-champagne:var(--champagne); --inv-rose:color-mix(in srgb,var(--wine) 30%,var(--wine-2)); --inv-sage:color-mix(in srgb,var(--wine-2) 70%,var(--ink)); --inv-shadow:rgba(0,0,0,.45);
+}
+/* In Dark mode these surfaces borrow their palette's light colors. */
+.band-inverse,:root[data-theme="dark"] :is(.foot-newsletter,#signature,#stack .card-img){
+  --bg:var(--inv-bg); --bg-2:var(--inv-bg-2); --bg-3:var(--inv-bg-3); --text:var(--inv-text);
+  --text-muted:color-mix(in srgb,var(--inv-text) 74%,var(--inv-bg)); --muted:var(--text-muted);
+  --accent-text:var(--inv-accent); --wine:var(--inv-accent); --gold:var(--inv-gold); --gilt:var(--inv-gold); --brand-ink:var(--inv-brand);
+  --rose:var(--inv-rose); --sage:var(--inv-sage); --champagne:var(--inv-champagne); --line:color-mix(in srgb,var(--inv-gold) 32%,transparent); --shadow:var(--inv-shadow);
+  --warm-surface:color-mix(in srgb,var(--inv-bg) 68%,var(--inv-bg-2));
+  --surface-rule:color-mix(in srgb,var(--inv-gold) 22%,transparent);
+  color:var(--text);
+}

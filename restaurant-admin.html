@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Restaurant configuration preview</title>
+<link rel="stylesheet" href="restaurant-theme.css">
+<link rel="stylesheet" href="restaurant.css">
+<script src="restaurant-data.js" defer></script>
+<script src="restaurant-core.js" defer></script>
+<script src="restaurant-admin.js" defer></script>
+</head>
+<body class="rp-page rp-admin">
+<header class="rp-header"><div class="rp-wrap"><a class="rp-brand" href="index.html">Royal India Palace</a><a class="rp-btn" href="index.html?preview=1" target="_blank" rel="noopener">Open storefront preview</a></div></header>
+<main class="rp-wrap">
+  <div class="rp-lead">
+    <span class="rp-kicker">Website builder</span>
+    <h1>Restaurant configuration</h1>
+    <p>Save a draft on this browser and open the storefront preview to check your edits. The published site uses the configuration in <code>restaurant-data.js</code>.</p>
+  </div>
+  <div class="rp-cols">
+    <form class="rp-form" id="configEditor">
+      <h2>Edit a module</h2>
+      <label>Module<select id="adminModule"></select></label>
+      <label>Configuration data<textarea id="adminJson" required spellcheck="false"></textarea></label>
+      <div class="rp-actions">
+        <button class="rp-btn rp-primary" type="submit">Save local draft</button>
+        <button class="rp-btn" type="button" id="exportConfig">Export draft</button>
+      </div>
+      <p id="configStatus" role="status"></p>
+    </form>
+    <section class="rp-card">
+      <h2>Preview controls</h2>
+      <p id="moduleHelp"></p>
+      <div class="rp-actions">
+        <button class="rp-btn" type="button" id="addSample">Add a sample location</button>
+        <button class="rp-btn" type="button" id="resetConfig">Reset local draft</button>
+      </div>
+      <p class="rp-note">This editor is for public storefront settings. Customer and staff records belong in the production admin service.</p>
+      <a href="content/restaurant-platform-integration.md">Integration contract</a>
+    </section>
+  </div>
+</main>
+</body>
+</html>

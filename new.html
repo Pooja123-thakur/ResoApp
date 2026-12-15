@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en-US" class="palace-edition">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Royal India Palace · An evening at the Palace</title>
+<meta name="description" content="Royal India Palace in Richmond Hill, Queens. Explore Indian and Indo-Chinese dishes, reserve a table, and plan catering or private events.">
+<link rel="stylesheet" href="restaurant-theme.css">
+<link rel="stylesheet" href="restaurant.css">
+<link rel="stylesheet" href="restaurant-header.css">
+<link rel="stylesheet" href="palace-book.css">
+<link rel="stylesheet" href="restaurant-suite.css">
+<link rel="stylesheet" href="restaurant-menu.css">
+<link rel="stylesheet" href="palace.css">
+<link rel="stylesheet" href="palace-scroll.css">
+<script src="restaurant-data.js"></script>
+<script src="restaurant-plans.js"></script>
+<script src="restaurant-sample-menu.js"></script><!-- sample dishes and nutrition: remove to go live -->
+<script src="restaurant-core.js"></script>
+<script src="restaurant-menu.js"></script>
+<script src="restaurant-event-catalog.js"></script><!-- sample event prices and dates -->
+<script src="restaurant-event-cart.js"></script>
+<meta name="theme-color" content="#f5f2ec">
+<link rel="preload" as="image" href="resimages/rip/logo.webp">
+<link rel="preload" as="image" href="resimages/rip/dishes-wine.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fbf6eb'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23703246' font-family='serif'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&amp;family=Marcellus&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .palace-edition {
+    --edition-crest: url(#edition-crest);
+    --edition-rule: color-mix(in srgb, var(--gold) 27%, transparent);
+    --edition-paper: color-mix(in srgb, var(--bg-3) 78%, var(--bg));
+    --edition-radius: 10px;
+  }
+  .palace-edition[data-theme="dark"] { --edition-crest: url(#header-gold); }
+  .palace-edition, .palace-edition body { overflow-x: clip; }
+  .palace-edition #mainContent { overflow-x: clip; }
+  .palace-edition #hdr[data-links="full"] {
+    --header-ink: var(--wine);
+    --hdr-rule: var(--edition-rule);
+    --brand-mark-ink: var(--edition-crest);
+    --row: 72px;
+    --band: 44px;
+    --hdr-label: 650 14px/1.12 var(--f-b);
+    background: var(--edition-paper);
+    border-bottom: 1px solid var(--edition-rule);
+    box-shadow: 0 9px 22px -16px var(--shadow);
+  }
+  .palace-edition #hdr::before { display: none; }
+  .palace-edition #hdr .utility-bar { background: #401526; color: #fff4e7; }
+  .palace-edition #hdr .utility-inner { min-height: 35px; }
+  .palace-edition #hdr .hdr-reserve {
+    background: var(--action-bg);
+    color: var(--on-photo);
+    border-radius: 5px;
+  }
+  .palace-edition #hdr .hdr-reserve:hover { background: var(--action-hover); }
+  .palace-edition #hdr .platform-nav .nav-ico,
+  .palace-edition #hdr .burger-icon,
+  .palace-edition #hdr .bag .ico,
+  .palace-edition #hdr .hdr-linear .hdr-loc .ico { color: var(--gold); }
+  .palace-edition #hdr .hdr-reserve > .nav-ico { color: var(--on-photo); }
+  .palace-edition #hdr .nav-half > :is(:hover, :focus-visible, [aria-current]) { color: var(--wine); }
+  .palace-edition #hdr .nav-half > *::after { background: var(--gold); }
+  .palace-edition #hdr .nav-half > * { font-family: var(--f-b); font-weight: 650; }
+  .palace-edition #hdr :focus-visible { outline-color: var(--gold); }
+  .palace-edition #hdr .utility-bar :focus-visible { outline-color: var(--champagne); }
+  .palace-edition #hdr .hdr-linear :is(.hdr-signin, .hdr-order, .hdr-layout-picker>summary, .rp-status) { color: var(--wine); }
+  .palace-edition #hdr .hdr-linear :is(.hdr-signin, .hdr-order, .hdr-layout-picker>summary) .ico { color: var(--gold); }
+  .palace-edition #hdr .account-menu { color: var(--text); }
+
+  .edition-hero {
+    position: relative;
+    isolation: isolate;
+    padding-block: calc(var(--hdr-h, 153px) + clamp(22px, 4vw, 62px)) clamp(27px, 4vw, 54px);
+    background: linear-gradient(120deg, var(--edition-paper), var(--warm-surface));
+  }
+  .edition-hero::before {
+    content: "";
+    position: absolute;
+    inset: var(--hdr-h, 153px) 0 0;
+    z-index: -1;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 11%, transparent), transparent 65%);
+    mask: var(--scroll-paper) 30% 46%/210px 270px;
+  }
+  .edition-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .96fr); align-items: center; gap: clamp(35px, 7vw, 116px); }
+  .edition-hero-copy { padding-block: 10px; }
+  .edition-overline { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 11px; margin: 0 0 16px; color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .edition-overline span + span { border-inline-start: 1px solid var(--edition-rule); padding-inline-start: 11px; }
+  .edition-hero-copy h1 { margin: 0; color: var(--wine); font: 400 clamp(55px, 7.3vw, 112px)/.89 var(--f-d); letter-spacing: -.045em; }
+  .edition-hero-copy h1 em { display: block; margin-top: .11em; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; letter-spacing: -.06em; }
+  .edition-hero-copy .hh-aside { max-width: 36ch; margin: 22px 0 0; color: var(--text-muted); font-size: clamp(17px, 1.6vw, 22px); line-height: 1.4; }
+  .edition-hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px; }
+  .edition-hero-actions .btn { min-height: 49px; padding-inline: 17px; border-radius: 5px; }
+  .edition-hero-photo { position: relative; min-width: 0; margin: 0; padding: 7px; border: 1px solid var(--edition-rule); border-radius: 48% 48% 9px 9px / 34% 34% 9px 9px; }
+  .edition-hero-photo img { width: 100%; aspect-ratio: 1.2; object-fit: cover; border-radius: inherit; box-shadow: 0 22px 54px -28px var(--shadow); }
+  .edition-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--edition-rule); }
+  .edition-paths a { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; min-width: 0; min-height: 60px; gap: 9px; padding: 10px clamp(9px, 2vw, 27px); color: var(--wine); font-weight: 650; }
+  .edition-paths a + a { border-inline-start: 1px solid var(--edition-rule); }
+  .edition-paths a:hover { background: var(--warm-surface); }
+  .edition-paths .ico { color: var(--gold); }
+  .edition-link-arrow { justify-self: end; }
+  .edition-section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; margin-bottom: clamp(14px, 2.4vw, 29px); }
+  .edition-section-heading h2 { margin: 0; color: var(--wine); font: 400 clamp(32px, 4.8vw, 66px)/1.03 var(--f-d); letter-spacing: -.025em; }
+  .edition-menu { padding-block: clamp(34px, 6vw, 78px); }
+  .edition-dishes { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(8px, 1.6vw, 20px); margin: 0; padding: 0; list-style: none; }
+  .edition-dish { min-width: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--edition-rule); border-radius: var(--edition-radius); background: var(--bg-3); }
+  .edition-dish-photo { overflow: hidden; background: var(--warm-surface); }
+  .edition-dish img { width: 100%; aspect-ratio: 1.35; object-fit: cover; transition: scale .45s var(--ease); }
+  .edition-dish:focus-within img, .edition-dish:hover img { scale: 1.045; }
+  .edition-dish-copy { display: flex; flex-direction: column; gap: 7px; padding: clamp(9px, 1.5vw, 19px); }
+  .edition-dish h3 { margin: 0; font: 400 clamp(18px, 2vw, 28px)/1.12 var(--f-d); }
+  .edition-dish p { margin: 0; color: var(--text-muted); font-size: 15px; line-height: 1.4; }
+  .edition-dish-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--edition-rule); }
+  .edition-dish-price { color: var(--wine); font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .edition-dish-actions a, .edition-assist { min-height: 44px; display: inline-flex; align-items: center; color: var(--wine); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .edition-dish-actions a:hover, .edition-assist:hover { color: var(--gold); }
+  .edition-assist { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; }
+
+  .palace-edition .edition-offers { display: block; min-height: 0; padding-block: 0 clamp(28px, 5vw, 64px); background: transparent; }
+  .edition-offers .hero-stage { min-height: 0; border: 1px solid var(--edition-rule); border-radius: var(--edition-radius); }
+  .edition-offers .hs { grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); grid-template-rows: auto auto; }
+  .edition-offers .hs.is-out { visibility: hidden; }
+  .edition-offers .hs-photo { position: relative; grid-area: 1 / 1 / 3 / 2; min-height: 290px; clip-path: none; }
+  .edition-offers .hs-photo img { inset: 0; width: 100%; }
+  .edition-offers .hs-photo::after, .edition-offers .hs-words.is-lit { display: none; }
+  .edition-offers .hs-words { grid-area: 1 / 2; align-content: end; justify-items: start; gap: 11px; padding: clamp(16px, 3vw, 40px) clamp(15px, 3vw, 36px) 12px; text-align: start; }
+  .edition-offers .hs-words h2 { font-size: clamp(29px, 4vw, 57px); line-height: 1.04; }
+  .edition-offers .hs-words p { font-size: 16px; }
+  .edition-offers .hs-card { grid-area: 2 / 2; align-self: start; justify-self: stretch; width: auto; margin: 0 clamp(15px, 3vw, 36px) clamp(16px, 3vw, 33px); border-radius: 8px; }
+  .edition-offers .hs-thumb { min-height: 110px; border-radius: 5px; }
+  .edition-offers .hero-rail { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 0; border: 0; background: transparent; }
+  .edition-offers .hero-rail ol { grid-area: auto; flex: 1; }
+  .edition-offers .hero-rail-controls { grid-area: auto; flex: none; }
+  .palace-edition .planning-head h2, .palace-edition .quotes-head h2, .palace-edition .gal-head h2 { color: var(--wine); }
+  .palace-edition .event-planning { border-block: 1px solid var(--edition-rule); background: var(--warm-surface); }
+  .palace-edition .event-planning .occasion { border-radius: var(--edition-radius); overflow: hidden; }
+  .palace-edition .agents a, .palace-edition .offer-card { border-radius: 7px; }
+  .palace-edition .mn-dish { border-radius: 7px; }
+  .palace-edition .site-menu .site-menu-plates a:focus-visible, .edition-paths a:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+
+  .edition-account {
+    width: min(510px, 100% - 24px); max-height: calc(100dvh - 24px); padding: clamp(22px, 4vw, 42px);
+    overflow: auto; border: 1px solid var(--champagne); border-radius: 15px; outline: 1px solid #e8c58b65; outline-offset: -7px;
+    background: radial-gradient(ellipse at 50% 0, #512237, #241016 74%); color: #fff4e7; text-align: center;
+  }
+  .edition-account::backdrop { background: #17090dba; }
+  .edition-account[open] { animation: edition-account-in .26s var(--ease) both; }
+  .edition-account-close { position: absolute; top: 13px; right: 13px; }
+  .edition-account-close button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #e8c58b70; border-radius: 50%; color: #f2d3a0; }
+  .edition-account-close button:hover { background: #fff5e821; }
+  .edition-account-logo { width: 109px; margin: 0 auto 10px; height: auto; filter: url(#header-gold); }
+  .edition-account h2 { margin: 0; font: 400 clamp(29px, 6vw, 45px)/1.04 var(--f-d); }
+  .edition-account p { margin: 10px 0 16px; color: #e9d1d7; line-height: 1.45; }
+  .edition-account .btn { min-height: 44px; background: #f2d3a0; border-color: #f2d3a0; color: #281018; border-radius: 6px; }
+  .edition-account .btn:hover { background: #fff3de; }
+  .edition-account .btn[hidden] { display: none; }
+  .edition-account .account-menu { position: static; width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; margin-top: 16px; padding: 0; border: 0; background: transparent; box-shadow: none; }
+  .edition-account .account-menu :is(a,button) { padding: 8px 5px; border: 1px solid #e8c58b59; border-radius: 5px; color: #fff4e7; text-align: center; }
+  .edition-account .account-menu :is(a,button):not(:disabled):hover { background: #fff4e821; }
+  .edition-account .account-menu :disabled { color: #e9d1d7; }
+  .edition-account :focus-visible { outline: 2px solid #f2d3a0; outline-offset: 3px; }
+  @keyframes edition-account-in { from { opacity: 0; translate: 0 10px; } }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+      .palace-edition:not([data-motion="off"]) .edition-hero-photo img { animation: edition-drift linear both; animation-timeline: view(); animation-range: exit 0% exit 95%; }
+      @keyframes edition-drift { from { translate: 0 0; } to { translate: 0 28px; } }
+    }
+  }
+  .palace-edition[data-motion="off"] .edition-account[open] { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .edition-account[open] { animation: none; } }
+  @media (981px <= width <= 1130px) {
+    .palace-edition #hdr .nav-half > * { padding-inline: 9px; font-size: 15px; }
+  }
+  @media (max-width: 980px) {
+    .palace-edition #hdr[data-links="full"] { --band: 42px; --row: 62px; }
+    .palace-edition #hdr .nav-half > * { font-size: clamp(12px, 3.3vw, 16px); }
+  }
+  @media (max-width: 760px) {
+    .edition-hero-inner { grid-template-columns: 1fr; gap: 22px; }
+    .edition-hero { padding-block: calc(var(--hdr-h, 185px) + 20px) 22px; }
+    .edition-hero-copy { padding-block: 4px 0; }
+    .edition-hero-copy h1 { font-size: clamp(47px, 10.8vw, 76px); }
+    .edition-hero-copy .hh-aside { margin-top: 15px; }
+    .edition-hero-actions { margin-top: 16px; }
+    .edition-hero-actions .btn { padding-inline: 12px; font-size: 15px; }
+    .edition-hero-photo img { aspect-ratio: 1.45; }
+    .edition-paths a { grid-template-columns: auto 1fr; gap: 5px; min-height: 48px; padding-inline: 5px; font-size: 12px; line-height: 1.16; }
+    .edition-paths .ico { width: 14px; height: 14px; }
+    .edition-paths .edition-link-arrow { display: none; }
+    .edition-dishes { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .edition-offers .hs { grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
+    .edition-offers .hs-photo { grid-area: 1 / 1; min-height: 0; aspect-ratio: 1.8; }
+    .edition-offers .hs-words { grid-area: 2 / 1; }
+    .edition-offers .hs-card { grid-area: 3 / 1; }
+    .edition-offers .hero-rail { flex-wrap: wrap; }
+    .edition-offers .hero-rail ol { flex-basis: 100%; }
+    .edition-offers .hero-rail-controls { margin-inline-start: auto; }
+  }
+  @media (max-width: 380px) {
+    .palace-edition #hdr .nav-half > * { font-size: 11px; }
+    .edition-dish-copy p { font-size: 14px; }
+    .edition-paths a { gap: 4px; font-size: 11px; }
+  }
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" overflow="visible">
+  <filter id="edition-crest" color-interpolation-filters="sRGB">
+    <feColorMatrix type="luminanceToAlpha" result="crest-alpha"/>
+    <feFlood flood-color="#791d36"/>
+    <feComposite in2="crest-alpha" operator="in"/>
+  </filter>
+  <filter id="ornament-ink" color-interpolation-filters="sRGB">
+    <feColorMatrix type="luminanceToAlpha" result="ornament-alpha"/>
+    <feFlood flood-color="#ffcf76"/>
+    <feComposite in2="ornament-alpha" operator="in"/>
+  </filter>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+</svg>
+
+<a class="rp-skip" href="#mainContent">Skip to content</a>
+<header class="hdr" id="hdr"></header>
+<script src="restaurant-header-markup.js"></script>
+<script>mountRestaurantHeader(document.querySelector('#hdr'), { links: 'full' });</script>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Site menu">
+  <div class="site-menu-top"><span>Royal India Palace</span><button class="site-menu-close" type="button" id="closeBtn" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <script>document.currentScript.outerHTML = restaurantSiteMenu();</script>
+  <div class="site-menu-foot drawer-foot">
+    <a href="tel:+17188461800">(718) 846-1800</a>
+    <span class="rp-status" id="headerBranchStatus"></span>
+      <fieldset class="theme-options" id="themeOptions" hidden>
+        <legend class="sr-only">Color theme</legend>
+        <label title="Light theme"><input class="sr-only" type="radio" name="theme" value="light" checked><span><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg><b class="sr-only">Light</b></span></label>
+        <label title="Dark theme"><input class="sr-only" type="radio" name="theme" value="dark"><span><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg><b class="sr-only">Dark</b></span></label>
+      </fieldset>
+  <details class="style-preview" id="stylePreview" hidden>
+    <summary>Colors &amp; type <svg class="ico" aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></summary>
+    <div class="style-panel">
+      <fieldset>
+        <legend>Color palette</legend>
+        <div class="style-palettes" id="stylePalettes"></div>
+        <details class="style-more" id="styleMore">
+          <summary>More palettes</summary>
+          <div class="style-palettes" id="styleMorePalettes"></div>
+        </details>
+      </fieldset>
+      <div class="style-fonts">
+        <label>Headings<select id="styleHeading"></select></label>
+        <label>Body text<select id="styleBody"></select></label>
+      </div>
+      <button class="style-reset" type="button" id="styleReset">Reset to original</button>
+    </div>
+  </details>
+    <div class="tog">Motion <button class="switch" id="motionBtn" type="button" role="switch" aria-checked="true" aria-label="Animations"></button></div>
+  </div>
+</aside>
+
+<main id="mainContent">
+<section class="edition-hero" id="top" aria-labelledby="homeHeroTitle">
+  <div class="edition-hero-inner wrap">
+    <div class="edition-hero-copy">
+      <p class="edition-overline"><span data-branch-name>Richmond Hill</span><span>Queens, New York</span></p>
+      <h1 id="homeHeroTitle">Royal <em>India Palace</em></h1>
+      <div id="house"><p class="hh-aside">Indian and Indo-Chinese dining, catering, and private events.</p></div>
+      <div class="edition-hero-actions">
+        <button class="btn btn-solid" type="button" data-open-menu aria-haspopup="dialog" aria-controls="bookStage" aria-expanded="false">Explore the menu <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <a class="btn" href="restaurant.html?view=reservations" data-rpx-pass>Reserve a table</a>
+      </div>
+    </div>
+    <figure class="edition-hero-photo"><img src="resimages/rip/dishes-wine.webp" alt="A Palace table of grilled dishes, rice, curries, and naan" width="800" height="800" fetchpriority="high" decoding="async"></figure>
+  </div>
+</section>
+
+<nav class="edition-paths wrap" id="editionPaths" aria-label="Explore the Palace">
+  <a href="#edition-menu" data-rpx-pass><svg class="ico" aria-hidden="true"><use href="#i-nav-menu"/></svg><span>The menu</span><svg class="ico edition-link-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a href="#edition-featured" data-rpx-pass><svg class="ico" aria-hidden="true"><use href="#i-nav-offers"/></svg><span>Offers &amp; specials</span><svg class="ico edition-link-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a href="#plan-events" data-rpx-pass><svg class="ico" aria-hidden="true"><use href="#i-nav-banquets"/></svg><span>Plan a celebration</span><svg class="ico edition-link-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</nav>
+
+<section class="edition-menu wrap" id="edition-menu" aria-labelledby="editionMenuTitle">
+  <header class="edition-section-heading"><h2 id="editionMenuTitle">From the Palace kitchen</h2>
+    <a class="text-link" href="restaurant.html?view=menu" data-rpx-pass>View the full menu <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></header>
+  <ul class="edition-dishes" id="editionDishes"></ul>
+  <button type="button" class="edition-assist" data-edition-menu-assist aria-haspopup="dialog" aria-controls="chatPanel">Ask MenuAssist about the menu <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</section>
+
+<section class="hero edition-offers wrap" id="edition-featured" data-before="upcoming" aria-labelledby="editionOffersTitle">
+  <header class="edition-section-heading"><h2 id="editionOffersTitle">Featured offers</h2>
+    <a class="text-link" href="restaurant.html?view=offers" data-rpx-pass>See all offers <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></header>
+  <div class="hero-stage" id="offerStage" role="group" aria-roledescription="carousel" aria-label="Offers at the Palace"></div>
+  <div class="hero-rail">
+    <ol id="offerRail" aria-label="Choose an offer"></ol>
+    <div class="hero-rail-controls" role="group" aria-label="Offer controls">
+      <button type="button" data-offer-step="-1" aria-label="Previous offer" aria-controls="offerStage"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button type="button" id="offerPause" aria-label="Pause the offers" aria-controls="offerStage"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="when-playing" d="M8.5 5v14M15.5 5v14"/><path class="when-stopped" d="M8 5l11 7-11 7z"/></svg></button>
+      <button type="button" data-offer-step="1" aria-label="Next offer" aria-controls="offerStage"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <p class="sr-only" id="offerStatus" role="status"></p>
+</section>
+
+<ul class="wrap hero-jewels" id="heroJewels" aria-label="Restaurant highlights"></ul>
+
+<!-- The interactive signatures wheel remains available alongside the menu cards. -->
+<section class="sig" id="signature" aria-labelledby="sigTitle" aria-roledescription="carousel">
+  <div class="sig-pin">
+    <div class="wrap sig-grid">
+      <div class="sig-head" data-rv><p class="eyebrow">Signatures</p><h2 class="display" id="sigTitle">Plates we're known for.</h2></div>
+      <div class="sig-stage">
+        <div class="thali" id="thali" aria-hidden="true"></div>
+        <div class="sig-plates" id="sigTrack"></div>
+      </div>
+      <div class="sig-feat" id="sigFeat" aria-live="polite"></div>
+      <div class="sig-nav">
+        <button class="sig-arw" type="button" data-sig-step="-1" aria-label="Previous plate"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <ol class="sig-rail" id="sigRail" aria-label="Choose a plate"></ol>
+        <button class="sig-arw" type="button" data-sig-step="1" aria-label="Next plate"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <p class="sig-count" aria-hidden="true"><b id="sigNo">01</b> of <span id="sigTot">05</span></p>
+      </div>
+    </div>
+    <div class="sig-bar" id="sigProg" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- Experiences: six rooms as cards that stack while you scroll -->
+<section class="exp" id="rooms" aria-labelledby="roomsTitle" data-room="rooms-bar">
+  <header class="wrap exp-head" data-rv>
+    <div><p class="eyebrow">Discover Our Experiences</p>
+    <h2 class="display" id="roomsTitle">Explore the Palace</h2></div>
+    <p class="exp-lede">Enjoy authentic Indian cuisine, refreshing drinks, private events, and catering for every occasion.</p>
+  </header>
+  <div class="wrap">
+    <div class="chambers" id="stack">
+    <article class="chamber" id="rooms-bar">
+      <figure class="chamber-photo"><img src="resimages/interior-bar.webp" alt="Bar with brass fittings" width="1400" height="933" decoding="async"></figure>
+      <div class="chamber-copy">
+        <p class="eyebrow">Bar &amp; Drinks</p>
+        <h3>Relax with a Drink</h3>
+        <p class="chamber-story">Enjoy traditional masala chai, refreshing lassi, or choose from our selection of beer, wine, and spirits.</p>
+        <ul class="chamber-facts"><li>Chai &amp; Lassi</li><li>Beer &amp; Wine</li><li>Spirits</li></ul>
+        <a class="btn" href="restaurant.html?view=menu&amp;category=bar" data-rpx-pass>View Drinks Menu <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
+    <article class="chamber" id="rooms-dining">
+      <figure class="chamber-photo"><img src="resimages/rip/tables-mural.webp" alt="Candlelit dining room at Royal India Palace" width="1400" height="933" loading="lazy"></figure>
+      <div class="chamber-copy">
+        <p class="eyebrow">Dine With Us</p>
+        <h3>Authentic Indian Cuisine</h3>
+        <p class="chamber-story">Enjoy traditional Indian curries, tandoori specialties, freshly baked breads, and Indo-Chinese favorites with family and friends.</p>
+        <ul class="chamber-facts"><li>Indian Cuisine</li><li>Indo-Chinese Cuisine</li><li>Family Dining</li></ul>
+        <a class="btn" href="restaurant.html?view=menu" data-rpx-pass>Explore Our Menu <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
+    <article class="chamber" id="rooms-counter">
+      <figure class="chamber-photo"><img src="resimages/rip/tandoori-chicken.webp" alt="Tandoori chicken from Royal India Palace" width="780" height="1200" loading="lazy"></figure>
+      <div class="chamber-copy">
+        <p class="eyebrow">Palace Specialties</p>
+        <h3>Fresh from the Tandoor</h3>
+        <p class="chamber-story">Discover our signature tandoori dishes, prepared with traditional Indian spices and authentic flavors.</p>
+        <ul class="chamber-facts"><li>Chicken Tikka</li><li>Seekh Kebab</li><li>Mixed Grill</li></ul>
+        <a class="btn" href="restaurant.html?view=menu&amp;category=tandoor" data-rpx-pass>View Signature Dishes <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
+    <article class="chamber" id="experiences">
+      <figure class="chamber-photo"><img src="resimages/rip/galaxy2.webp" alt="Galaxy Hall set for an event" width="1267" height="950" loading="lazy"></figure>
+      <div class="chamber-copy">
+        <p class="eyebrow">Galaxy Hall</p>
+        <h3>Host Your Next Event With Us</h3>
+        <p class="chamber-story">Celebrate your special occasions at Galaxy Hall, from weddings and birthday parties to family gatherings and corporate events.</p>
+        <ul class="chamber-facts"><li>Weddings &amp; Receptions</li><li>Private Parties</li><li>Corporate Events</li></ul>
+        <a class="btn" href="restaurant.html?view=ballroom&amp;venue=galaxy" data-rpx-pass>See Open Dates <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
+    <article class="chamber" id="rooms-catering">
+      <figure class="chamber-photo"><img src="resimages/rip/dishes-wine.webp" alt="Catering trays laid out on a long table" width="1400" height="933" loading="lazy"></figure>
+      <div class="chamber-copy">
+        <p class="eyebrow">Catering Services</p>
+        <h3>Catering for Every Occasion</h3>
+        <p class="chamber-story">Bring your favorite Palace dishes to your next event. Explore catering options for office lunches, private parties, family gatherings, and weddings.</p>
+        <ul class="chamber-facts"><li>Corporate Catering</li><li>Private Party Catering</li><li>Wedding Catering</li></ul>
+        <a class="btn" href="restaurant.html?view=catering" data-rpx-pass>Build Your Catering Order <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
+    <article class="chamber" id="rooms-reserve">
+      <figure class="chamber-photo"><img src="resimages/rip/dining-booths.webp" alt="Dining booths at Royal India Palace" width="1400" height="933" loading="lazy"></figure>
+      <div class="chamber-copy">
+        <p class="eyebrow">Reservations</p>
+        <h3>Join Us at the Palace</h3>
+        <p class="chamber-story">Get together with family and friends over great food and warm hospitality.</p>
+        
+        <a class="btn" href="restaurant.html?view=reservations" data-rpx-pass>Reserve a Table <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
+    </div>
+  </div>
+
+  <!-- The menus as a set table: names on the left, the dish being served in the middle, its menu card on the right -->
+  <section class="gal" id="gallery" aria-labelledby="galTitle">
+    <header class="wrap gal-head" data-rv>
+      <p class="eyebrow">From the kitchens</p>
+      <h2 class="display" id="galTitle">A taste of every kitchen.</h2>
+      <p class="gal-sub">Browse signature dishes, the regular menu, drinks, platters, and seasonal offers.</p>
+    </header>
+    <div class="wrap gal-stage" id="galStage">
+      <ol class="gal-plane" aria-label="Choose a menu"></ol>
+      <div class="gal-table" id="galFeature" data-open-menu data-cat="signature">
+        <span class="gal-ring" aria-hidden="true"></span>
+        <span class="gal-disc" aria-hidden="true"></span>
+        <div class="gal-dishes" id="galDishes"></div>
+      </div>
+      <div class="gal-cap" id="galCard">
+        <div class="gal-copy">
+          <p class="gal-k gal-a" id="galCuisine">House Specials</p>
+          <h3 class="gal-a" id="galName">Signature Dishes</h3>
+          <p class="gal-line gal-a" id="galLine">Plates the Palace is known for, from tandoori chicken to chaat.</p>
+          <p class="gal-sig gal-a" id="galSigWrap"><span>House signature</span><b id="galSig">Tandoori Chicken</b></p>
+          <div class="gal-go">
+            <button class="btn btn-solid" type="button" id="galOpen" data-open-menu data-cat="signature">Open this menu</button>
+            <a class="text-link" href="restaurant.html?view=menu" data-rpx-pass>View Full Menu <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- Offers, in four sections. data-before and data-after keep them beside #upcoming when sections are reordered. -->
+<section class="table-offer evening" id="hundred" data-before="upcoming" aria-label="Sharing tables at one price">
+  <div class="wrap" id="hundredTables"></div>
+</section>
+
+<section class="combo-meals" id="combo-meals" data-before="upcoming" aria-label="Combo meals"></section>
+
+<section class="palace-offers" id="upcoming" aria-labelledby="offersTitle">
+  <div class="wrap">
+    <h2 class="display offers-title" id="offersTitle">Offers &amp; Events</h2>
+    <div class="offer-tabs" role="tablist" aria-label="Offers and events" hidden>
+      <button type="button" role="tab" id="offersTodayTab" aria-controls="offersToday" aria-selected="true">Today’s Specials</button>
+      <button type="button" role="tab" id="offersUpcomingTab" aria-controls="offersUpcoming" aria-selected="false" tabindex="-1">Upcoming Offers</button>
+      <button type="button" role="tab" id="offersEventsTab" aria-controls="offersEvents" aria-selected="false" tabindex="-1">Upcoming Events</button>
+    </div>
+    <div class="offer-panel" id="offersToday" role="tabpanel" aria-labelledby="offersTodayTab" tabindex="0" hidden></div>
+    <div class="offer-panel" id="offersUpcoming" role="tabpanel" aria-labelledby="offersUpcomingTab" tabindex="0" hidden></div>
+    <div class="offer-panel" id="offersEvents" role="tabpanel" aria-labelledby="offersEventsTab" tabindex="0" hidden></div>
+    <noscript><a class="btn" href="restaurant.html?view=offers">View events and offers</a></noscript>
+  </div>
+</section>
+
+<section class="sx-gold-band" id="palace-rewards" data-after="upcoming" aria-label="Palace Rewards">
+  <div class="wrap" id="homeRewards"></div>
+</section>
+
+<section class="wrap sx-gift sx-gift-feature" id="palace-gift-cards" data-after="upcoming" aria-labelledby="homeGiftTitle">
+  <div class="sx-gift-make">
+    <h2 id="homeGiftTitle">Give them a night at the Palace</h2>
+    <p>Choose a gift card amount and a picture, then make it personal with a note.</p>
+    <a class="btn btn-solid" id="homeGiftAction" href="restaurant.html?view=gift-cards" aria-haspopup="dialog" aria-controls="giftPopup" data-gift-popup data-rpx-pass>Make a gift card <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div id="homeGiftPreview"></div>
+</section>
+
+<!-- Event planning: everything lines up to the same four columns, occasions above and agents below -->
+<section class="event-planning" id="plan-events" aria-labelledby="eventPlanningTitle">
+  <div class="wrap">
+    <header class="planning-head" data-rv>
+      <div>
+        <h2 class="display" id="eventPlanningTitle">Plan Your Events With Us</h2>
+        <p>Choose an occasion, see the price and book it online.</p>
+      </div>
+      <a class="btn btn-solid" href="restaurant.html?view=celebrate" data-rpx-pass>Book Your Celebration <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </header>
+    <div class="occasions">
+      <a class="occasion" href="restaurant.html?view=ballroom&amp;occasion=Wedding" data-rpx-pass data-rv>
+        <img src="resimages/rip/galaxy1.webp" alt="" width="800" height="800" loading="lazy" decoding="async">
+        <div><h3>Ballroom Weddings</h3><p>Plan your ceremony and reception around the ballroom, dinner service, and dance floor.</p></div>
+      </a>
+      <a class="occasion" href="restaurant.html?view=decor" data-rpx-pass data-rv>
+        <img src="resimages/rip/hall-gold.webp" alt="" width="800" height="800" loading="lazy" decoding="async">
+        <div><h3>Décor &amp; Styling</h3><p>Explore stage backdrops, draping, lighting, florals, and table settings.</p></div>
+      </a>
+      <a class="occasion" href="restaurant.html?view=banquets&amp;occasion=Birthday" data-rpx-pass data-rv>
+        <img src="resimages/rip/x5.webp" alt="" width="800" height="800" loading="lazy" decoding="async">
+        <div><h3>Birthdays &amp; Anniversaries</h3><p>Bring friends and family together for a milestone celebration.</p></div>
+      </a>
+      <a class="occasion" href="restaurant.html?view=banquets&amp;occasion=Baby%20or%20bridal%20shower" data-rpx-pass data-rv>
+        <img src="resimages/rip/buffet.webp" alt="" width="800" height="800" loading="lazy" decoding="async">
+        <div><h3>Showers &amp; Engagements</h3><p>Plan a seated meal or buffet for your closest guests.</p></div>
+      </a>
+      <a class="occasion" href="restaurant.html?view=banquets&amp;occasion=Corporate%20event" data-rpx-pass data-rv>
+        <img src="resimages/rip/hall-banquet.webp" alt="" width="800" height="800" loading="lazy" decoding="async">
+        <div><h3>Corporate &amp; Community Events</h3><p>Explore layouts for office parties, community gatherings, and fundraisers.</p></div>
+      </a>
+      <a class="occasion" href="restaurant.html?view=catering" data-rpx-pass data-rv>
+        <img src="resimages/rip/dishes-wine.webp" alt="" width="800" height="800" loading="lazy" decoding="async">
+        <div><h3>Event Catering</h3><p>Discuss tray sizes and menu choices for your gathering.</p></div>
+      </a>
+    </div>
+    <div class="agents" id="plan-agents">
+      <header><h3>Start with an agent</h3><p class="planning-hold" id="homeDeposit"></p></header>
+      <div class="agent-row">
+        <a href="restaurant.html?view=banquets#planner" data-rpx-pass data-chat="banquets"><b>Banquet agent</b><span>Halls, dates and room for your guests</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="restaurant.html?view=ballroom#planner" data-rpx-pass data-chat="ballroom"><b>Ballroom agent</b><span>Receptions, buffet and the bar</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="restaurant.html?view=decor#planner" data-rpx-pass data-chat="decor"><b>Décor agent</b><span>Draping, lighting, stage and florals</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="restaurant.html?view=catering#planner" data-rpx-pass data-chat="catering"><b>Catering agent</b><span>Trays, menus, pickup and delivery</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="palace-photos" id="palace-gallery" aria-labelledby="palaceGalleryTitle">
+  <div class="wrap">
+    <h2 class="display" id="palaceGalleryTitle">Palace Gallery</h2>
+    <div class="offer-tabs photo-tabs" role="tablist" aria-label="Gallery categories" hidden>
+      <button type="button" role="tab" id="photosKitchenTab" aria-controls="photosKitchen" aria-selected="true">Chef Stories</button>
+      <button type="button" role="tab" id="photosDiningTab" aria-controls="photosDining" aria-selected="false" tabindex="-1">Dining Room</button>
+      <button type="button" role="tab" id="photosHallsTab" aria-controls="photosHalls" aria-selected="false" tabindex="-1">Banquet Halls</button>
+      <button type="button" role="tab" id="photosDishesTab" aria-controls="photosDishes" aria-selected="false" tabindex="-1">Dishes</button>
+    </div>
+    <div class="photo-panel" id="photosKitchen" role="tabpanel" aria-labelledby="photosKitchenTab" tabindex="0" hidden></div>
+    <div class="photo-panel" id="photosDining" role="tabpanel" aria-labelledby="photosDiningTab" tabindex="0" hidden></div>
+    <div class="photo-panel" id="photosHalls" role="tabpanel" aria-labelledby="photosHallsTab" tabindex="0" hidden></div>
+    <div class="photo-panel" id="photosDishes" role="tabpanel" aria-labelledby="photosDishesTab" tabindex="0" hidden></div>
+    <dialog class="photo-viewer" aria-labelledby="photoViewerCaption">
+      <form method="dialog" class="photo-viewer-close">
+        <button type="submit" aria-label="Close photo" autofocus><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </form>
+      <figure>
+        <img id="photoViewerImage" alt="">
+        <figcaption id="photoViewerCaption" aria-live="polite"></figcaption>
+      </figure>
+      <div class="photo-viewer-controls">
+        <button type="button" data-photo-step="-1" aria-label="Previous photo"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button type="button" data-photo-step="1" aria-label="Next photo"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </dialog>
+  </div>
+</section>
+
+<section class="quotes" id="reviews" aria-labelledby="qTitle">
+  <div class="wrap">
+    <header class="quotes-head" data-rv>
+      <h2 class="display" id="qTitle">Said at the table</h2>
+      <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Royal+India+Palace+118-06+Atlantic+Ave" data-rpx-pass>Read Google reviews <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </header>
+    <div class="q-stage" id="qStage"></div>
+  </div>
+</section>
+</main>
+
+<dialog class="edition-account" id="editionAccount" aria-labelledby="editionAccountTitle" aria-describedby="editionAccountDescription">
+  <form method="dialog" class="edition-account-close"><button type="submit" aria-label="Close account" autofocus><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+  <img class="edition-account-logo" src="resimages/rip/logo.webp" width="1400" height="1008" alt="">
+  <h2 id="editionAccountTitle">Your Palace account</h2>
+  <p id="editionAccountDescription">Find your orders, saved addresses, and favorites.</p>
+  <a class="btn btn-solid" id="editionAccountPrimary" data-rpx-pass hidden></a>
+  <div id="editionAccountOptions"></div>
+</dialog>
+
+<dialog class="gift-popup" id="giftPopup" aria-labelledby="giftPopupTitle" aria-describedby="giftPopupDescription">
+  <form method="dialog" class="gift-popup-close">
+    <button type="submit" aria-label="Close gift card preview" autofocus><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </form>
+  <div class="gift-popup-content">
+    <div class="gift-popup-logo"><img src="resimages/rip/logo.webp" width="1400" height="1008" alt="Royal India Palace"></div>
+    <h2 id="giftPopupTitle">Give a night at the Palace</h2>
+    <p id="giftPopupDescription">Choose an amount, pick a picture, and add a personal note to your gift card.</p>
+    <a class="btn btn-solid" id="giftPopupContinue" href="restaurant.html?view=gift-cards" data-rpx-pass>Continue to gift cards <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <form method="dialog"><button class="gift-popup-dismiss" type="submit">Maybe later</button></form>
+  </div>
+</dialog>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="palace-updates">
+      <section class="updates-card updates-app" id="download-app" aria-labelledby="appTitle">
+        <h2 id="appTitle">Download the Palace app</h2>
+        <div class="updates-stores">
+          <a class="store-badge" data-app-store="apple" role="link" aria-disabled="true" data-rpx-pass>
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
+            <span><small>iPhone</small>App Store</span>
+          </a>
+          <a class="store-badge" data-app-store="android" role="link" aria-disabled="true" data-rpx-pass>
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3.5v17l15-8.5L5 3.5Z"/><path d="m5 3.5 10 11.8m-10 5.2 10-11.8"/></svg>
+            <span><small>Android</small>Google Play</span>
+          </a>
+        </div>
+        <p class="updates-status" id="appStatus">Download links for our Richmond Hill location are currently unavailable.</p>
+        <div class="updates-qr" id="appOrderingQr" hidden>
+          <img width="122" height="122" alt="QR code for mobile ordering" loading="lazy">
+          <div>
+            <span class="updates-qr-logo"><img class="brand-mark" src="resimages/rip/logo.webp" width="1400" height="1008" alt="" loading="lazy"></span>
+            <p>Scan to order in your phone’s browser.</p>
+            <a data-rpx-pass>Open online ordering</a>
+          </div>
+        </div>
+      </section>
+      <section class="updates-card updates-newsletter" id="newsletter" aria-labelledby="newsletterTitle">
+        <h2 id="newsletterTitle">Letters from the kitchen</h2>
+        <p>Get updates on menus, special offers, and events at the Palace.</p>
+        <div class="updates-actions">
+          <a class="btn btn-solid" id="newsletterSignup" data-rpx-pass hidden>Sign up for the newsletter <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-solid" id="newsletterEvents" href="#upcoming" data-rpx-pass>See offers &amp; events <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <p class="updates-status" id="newsletterStatus">Email signup is currently unavailable.</p>
+      </section>
+    </div>
+    <div class="foot-grid">
+      <section aria-labelledby="footerLocation">
+        <h3 id="footerLocation">Location</h3>
+        <address data-branch-address>118-06 Atlantic Ave, South Richmond Hill, NY 11419</address>
+        <a class="foot-directions" data-directions-link href="https://www.google.com/maps/search/?api=1&amp;query=118-06+Atlantic+Ave+South+Richmond+Hill+NY+11419" target="_blank" rel="noopener" data-rpx-pass>Get directions <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </section>
+      <section aria-labelledby="footerHours">
+        <h3 id="footerHours">Hours</h3>
+        <p id="footerHoursText">See location details for hours.</p>
+      </section>
+      <section aria-labelledby="footerSocial">
+        <h3 id="footerSocial">Find us on</h3>
+        <ul class="foot-social" data-restaurant-social>
+          <li><a href="https://www.facebook.com/61591272161763" target="_blank" rel="noopener" data-rpx-pass>Facebook</a></li>
+          <li><a href="https://www.instagram.com/royalindiaqueens" target="_blank" rel="noopener" data-rpx-pass>Instagram</a></li>
+          <li><a href="https://www.google.com/search?q=Royal+India+Palace+South+Richmond+Hill#lrd=0x89c260b2c97fa78d:0xdfc8b8e1fbbf38ff,1,,,," target="_blank" rel="noopener" data-rpx-pass>Google Reviews</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footerContact">
+        <h3 id="footerContact">Contact us</h3>
+        <ul>
+          <li><a href="tel:+17188461800" data-branch-phone>(718) 846-1800</a></li>
+          <li><a href="mailto:royalindiamgmt@gmail.com" data-branch-email>royalindiamgmt@<wbr>gmail.com</a></li>
+        </ul>
+      </section>
+    </div>
+    <nav class="foot-nav" aria-label="Footer navigation">
+      <button type="button" data-open-menu>Menus</button>
+      <button type="button" data-open-menu data-cat="daypart">Sunrise to Supper</button>
+      <a href="#rooms">Experiences</a>
+      <a href="#gallery">From the kitchens</a>
+      <a href="restaurant.html?view=offers">Offers</a>
+      <a href="restaurant.html?view=events">Events</a>
+      <a href="restaurant.html?view=rewards">Rewards</a>
+      <a href="restaurant.html?view=gift-cards">Gift cards</a>
+      <a href="#plan-events" data-rpx-pass>Plan an event</a>
+      <a href="restaurant.html?view=my-events">My Royal Events</a>
+      <a href="#palace-gallery" data-rpx-pass>Photo gallery</a>
+      <a href="#experiences" data-rpx-pass>Private dining</a>
+      <a href="#rooms-catering" data-rpx-pass>Catering</a>
+      <a href="restaurant.html?view=locations">Find a location</a>
+      <a href="restaurant.html?view=about">Our story</a>
+      <a href="#download-app" data-rpx-pass>Download the app</a>
+      <a href="#newsletter" data-rpx-pass>Newsletter</a>
+      <a href="restaurant.html?view=help">Help</a>
+      <a href="restaurant.html?view=careers">Careers</a>
+    </nav>
+    <div class="wordmark" aria-hidden="true">Royal India Palace</div>
+    <div class="legal"><span>© 2026 Royal India Palace</span><span id="currentPalette">Marble &amp; Pomegranate</span></div>
+  </div>
+</footer>
+
+<button class="menu-tab" id="menuTab" type="button" data-open-menu aria-haspopup="dialog" aria-controls="bookStage" aria-expanded="false">
+  <span class="menu-tab-dish" aria-hidden="true"><svg viewBox="0 0 48 48">
+    <g class="mt-steam"><path d="M12.5 25c-2.4-3 2.4-5 0-8.2"/><path d="M18.5 21c-2.4-3 2.4-5 0-8.2"/></g>
+    <path class="mt-food" d="M12.5 33.7c.6-5.2 3.6-7 6.4-6.5 1.4-2.3 6.4-2.7 8.2-.3 3.4-.5 6.5 1.9 7.2 6.8z"/>
+    <g class="mt-dome"><circle cx="24" cy="13.8" r="2.7"/><path d="M7.5 33.700a16.5 17.3 0 0 1 33 0z"/><path class="mt-shine" d="M12.5 30a12 12.6 0 0 1 7.3-8.8"/></g>
+    <path class="mt-tray" d="M4 35.300h40a1 1 0 0 1 .9 1.500c-1 1.9-2.9 2.7-5.2 2.700H8.300c-2.3 0-4.2-.8-5.2-2.700a1 1 0 0 1 .9-1.500z"/>
+  </svg></span>
+  <span>Explore Menu</span></button>
+<div class="book-stage" id="bookStage" role="dialog" aria-labelledby="bookTitle" hidden>
+  <div class="book-dim" data-close-book></div>
+  <header class="book-toolbar">
+    <h2 class="sr-only" id="bookTitle">Royal India Palace menu</h2>
+    <button class="book-back" type="button" data-book-back aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>Back</span></button>
+    <div class="book-tools">
+      <label class="book-search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search the menu</span><input type="search" id="bookSearch" placeholder="Search dishes" autocomplete="off"></label>
+      <button class="book-filter-toggle" id="bookFilterToggle" type="button" aria-expanded="false" aria-controls="bookFilterFields"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h3m5 0h8"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg><span>Filters</span><i id="bookFilterCount" hidden></i></button>
+      <div class="book-filter-fields" id="bookFilterFields" role="group" aria-label="Menu filters" inert>
+        <div class="book-choices" id="bookChoices"></div>
+        <p class="book-filter-foot"><button class="book-show" type="button" id="bookShow">Show dishes</button><button class="book-clear" type="button" id="bookClear" disabled>Clear all</button>
+          <button class="book-pdf" type="button" data-take-menu aria-haspopup="dialog" hidden>Download or scan the menu</button></p>
+      </div>
+      <button class="book-take" type="button" data-take-menu aria-haspopup="dialog" hidden><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM20 14v3M17.5 20H20M14 20h.5"/></svg><span>Download or scan</span></button>
+      <a class="book-bag" id="bookBag" href="restaurant.html?view=bag" data-rpx-pass aria-haspopup="dialog" aria-controls="bagDrawer"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span>Bag</span><i id="bookBagCount">0</i></a>
+      <button class="book-x" type="button" id="bookClose" data-close-book aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="book-navigation">
+      <nav class="book-bar" aria-label="Menu sections">
+        <button type="button" id="bookPrev" aria-label="Previous menu section"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg> <span>Prev</span></button>
+        <div class="book-kitchens" id="bookKitchens" role="tablist" aria-label="Menus"></div>
+        <button type="button" id="bookNext" aria-label="Next menu section"><span>Next</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </nav>
+    </div>
+    <p class="sr-only" id="bookResultStatus" role="status"></p>
+    <p class="sr-only" id="bookBagStatus" role="status"></p>
+  </header>
+  <div class="book" id="book">
+    <div class="book-inner">
+      <div class="book-leaf" id="bookLeaf">
+        <div class="book-page" id="bookDishPage"></div>
+        <div class="book-page" id="bookMenuPage" role="tabpanel"></div>
+      </div>
+      <div class="bk-info is-off" id="bkInfo" role="region" aria-label="Dish details" aria-live="polite"></div>
+      <div class="book-sheen" aria-hidden="true"></div>
+    </div>
+    <div class="book-cover" id="bookCover">
+      <div class="book-cover-front" aria-hidden="true">
+        <div>
+          <img class="brand-mark book-cover-logo" src="resimages/rip/logo.webp" width="1400" height="1008" alt="">
+          <p class="book-cover-title">The Menu</p>
+        </div>
+      </div>
+      <div class="book-cover-back" aria-hidden="true"><img id="bookCoverDish" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<script src="restaurant-planner.js"></script>
+<script src="restaurant-offers.js"></script>
+<script src="restaurant-services.js"></script>
+<script src="restaurant-concierge.js"></script>
+<script src="restaurant-chat.js"></script>
+<script src="restaurant-menu-card.js"></script>
+<script src="palace-hero.js"></script>
+<script src="palace.js"></script>
+<link rel="stylesheet" href="royal-drawer.css" data-rpx-css>
+<script src="royal-drawer.js" data-skin="noir" data-scope="all" data-event-details data-planner defer></script>
+<script src="restaurant-header.js" defer></script>
+<script src="restaurant-bag.js" defer></script>
+<script src="restaurant-home.js" defer></script>
+<script src="restaurant-ordering.js" defer></script>
+<script src="restaurant-connect.js" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const R = window.Restaurant;
+    const find = selector => document.querySelector(selector);
+    const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    const dishList = find('#editionDishes');
+    const dishIds = ['tandoori-chicken', 'punjabi-chole-bhature', 'pani-puri', 'aloo-tikki'];
+    const fullMenu = 'restaurant.html?view=menu' + (R.preview ? '&amp;preview=1' : '');
+
+    function paintDishes() {
+      const menu = new Map(R.menuFor().filter(dish => !dish.sample && dish.dishPhoto).map(dish => [dish.id, dish]));
+      dishList.innerHTML = dishIds.map(id => menu.get(id)).filter(Boolean).map(dish => `<li class="edition-dish">
+        <div class="edition-dish-photo"><img src="resimages/${escape(dish.image)}.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></div>
+        <div class="edition-dish-copy"><h3>${escape(dish.name)}</h3>${dish.description ? `<p>${escape(dish.description)}</p>` : ''}
+          <div class="edition-dish-actions"><span class="edition-dish-price">${dish.price == null ? 'Ask for price' : escape(R.money(dish.price))}</span>
+            <a href="${fullMenu}&amp;dish=${encodeURIComponent(dish.id)}" data-open-menu data-dish="${escape(dish.id)}" data-rpx-pass aria-haspopup="dialog" aria-controls="bookStage" aria-label="View ${escape(dish.name)}">View dish</a></div>
+        </div></li>`).join('');
+      dishList.hidden = !dishList.children.length;
+    }
+
+    const flow = ['top', 'editionPaths', 'edition-menu', 'edition-featured', 'hundred', 'combo-meals', 'upcoming', 'plan-events', 'rooms', 'signature', 'palace-rewards', 'palace-gift-cards', 'palace-gallery', 'heroJewels', 'reviews'];
+    const main = find('#mainContent');
+    flow.forEach(id => {
+      const section = document.getElementById(id);
+      if (section?.parentElement === main) main.append(section);
+    });
+    const offersLink = find('[data-home-offers]');
+    if (!find('#upcoming').hidden && offersLink) offersLink.href = '#edition-featured';
+
+    find('[data-edition-menu-assist]').addEventListener('click', () => window.RestaurantChat.open('', { menuAssist: true }));
+    document.addEventListener('restaurant:branch', paintDishes);
+    paintDishes();
+
+    const account = find('#customerAccount');
+    const accountMenu = find('#customerAccountMenu');
+    const accountTrigger = account?.querySelector('summary');
+    const dialog = find('#editionAccount');
+    if (!accountTrigger || !accountMenu || !dialog.showModal) return;
+    find('#editionAccountOptions').append(accountMenu);
+    accountTrigger.setAttribute('aria-haspopup', 'dialog');
+    accountTrigger.setAttribute('aria-controls', dialog.id);
+    const primary = find('#editionAccountPrimary');
+    const description = find('#editionAccountDescription');
+    function accountUrl(raw) {
+      try {
+        const url = new URL(raw);
+        return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+      } catch { return ''; }
+    }
+    accountTrigger.addEventListener('click', event => {
+      event.preventDefault();
+      if (dialog.open) return;
+      const hostedSignIn = accountUrl(R.branch?.accountUrl || R.data.accountUrl);
+      const ordering = accountUrl(R.branch?.orderUrl);
+      const signedIn = window.RestaurantCustomer?.authenticated === true && window.RestaurantCustomer.tenantId === R.data.id;
+      const url = signedIn ? '' : hostedSignIn || ordering;
+      primary.hidden = !url;
+      if (url) primary.href = url;
+      else primary.removeAttribute('href');
+      primary.textContent = hostedSignIn ? 'Continue to sign in' : 'Open online ordering';
+      description.textContent = signedIn || hostedSignIn ? 'Find your orders, saved addresses, and favorites.' : 'Use online ordering or choose an account option below.';
+      account.open = true;
+      dialog.showModal();
+    });
+    dialog.addEventListener('close', () => {
+      account.open = false;
+      accountTrigger.focus({ preventScroll: true });
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    });
+  });
+</script>
+
+</body>
+</html>
