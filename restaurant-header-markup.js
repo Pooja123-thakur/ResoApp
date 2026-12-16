@@ -5,29 +5,45 @@ const restaurantNavIcon = name => restaurantIcon('nav-' + name);
 /* In main headings the Palace's name is written the way the logo writes it. Takes text that is already escaped. */
 window.palaceScript = text => text.replace(/\b(?:India )?Palace\b/, '<span class="palace-script">$&</span>');
 
-/* The site menu: the food categories as plates, then every page in plain lists. Every link in the lists has an icon. */
-window.restaurantSiteMenu = ({ servicePage = '', home = '' } = {}) => {
+/* The site drawer groups destinations under expandable branches. */
+window.restaurantSiteMenu = ({ servicePage = '' } = {}) => {
   const R = window.Restaurant;
   const at = view => servicePage === view ? ' aria-current="page"' : '';
   const page = (view, label, icon, attrs = '') => `<li><a href="restaurant.html?view=${view}"${at(view)} ${attrs}>${restaurantIcon(icon)}${label}</a></li>`;
   const pass = 'data-rpx-pass', branch = R.branch || {};
-  const plates = [['signature', ['Signatures']], ...Object.entries(R.data.categories).filter(([id]) => R.menuFor().some(dish => dish.category === id))]
-    .map(([id, [name]], i) => `<li style="--i:${i}"><a href="restaurant.html?view=menu&amp;category=${id}" ${servicePage ? '' : `data-open-menu data-cat="${id}" aria-haspopup="dialog"`} ${pass}>${R.categoryPhoto(id)}<span>${name.replace('&', '&amp;')}</span></a></li>`).join('');
+  const group = (label, icon, items) => `<details>
+      <summary>${restaurantIcon(icon)}<span>${label}</span><svg class="ico site-menu-chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></summary>
+      <ul>${items}</ul></details>`;
   return `<nav class="site-menu" aria-label="Main navigation">
-    <section class="site-menu-food" aria-labelledby="siteMenuFood">
-      <header><h2 id="siteMenuFood">The menu</h2>
-        <a href="restaurant.html?view=menu"${servicePage ? at('menu') : ' data-open-menu aria-haspopup="dialog" aria-controls="bookStage" aria-expanded="false"'} ${pass}>${restaurantNavIcon('menu')}Open the full menu</a></header>
-      <ul class="site-menu-plates">${plates}</ul>
-    </section>
-    <div class="site-menu-lists">
-      <section style="--i:7" aria-labelledby="siteMenuEvents"><h2 id="siteMenuEvents">Celebrate</h2><ul>
-        ${page('celebrate', 'Build your celebration', 'nav-celebrate', pass)}${page('banquets', 'Banquets &amp; Events', 'nav-banquets')}${page('ballroom', 'Ballroom Packages', 'nav-ballroom', pass)}${page('decor', 'Décor Packages', 'nav-decor', pass)}${page('catering', 'Catering', 'nav-catering')}${page('my-events', 'My Royal Events', 'nav-my-events', pass)}</ul></section>
-      <section style="--i:8" aria-labelledby="siteMenuOffers"><h2 id="siteMenuOffers">Offers</h2><ul>
-        ${page('offers', 'Offers', 'nav-offers')}<li><a href="${servicePage ? 'restaurant.html?view=offers#offers-combos' : '#combo-meals'}" ${pass}>${restaurantNavIcon('combos')}Combo Meals</a></li>${page('events', 'Events', 'nav-events')}${page('rewards', 'Rewards', 'nav-rewards')}${page('gift-cards', 'Gift Cards', 'nav-gift-cards')}</ul></section>
-      <section style="--i:9" aria-labelledby="siteMenuTable"><h2 id="siteMenuTable">Dine</h2><ul>
-        ${page('reservations', 'Reserve a table', 'nav-reservations')}${branch.orderUrl ? `<li><a href="${branch.orderUrl}" data-order-link ${pass}>${restaurantIcon('delivery')}Order online</a></li>` : ''}${R.data.drinks ? `<li><a href="${R.data.drinks}" target="_blank" rel="noopener" ${pass}>${restaurantNavIcon('drinks')}Drink Menu</a></li>` : ''}</ul></section>
-      <section style="--i:10" aria-labelledby="siteMenuVisit"><h2 id="siteMenuVisit">Visit</h2><ul>
-        ${page('contact', 'Contact us', 'phone')}${page('locations', 'Find a location', 'pin')}${page('help', 'Restaurant help', 'nav-help')}${page('about', 'Our story', 'nav-story')}<li><a href="${branch.careersUrl || R.data.careers}" target="_blank" rel="noopener" ${pass}>${restaurantNavIcon('careers')}Careers</a></li></ul></section>
+    <a class="site-menu-full" href="restaurant.html?view=menu"${servicePage ? at('menu') : ' data-open-menu aria-haspopup="dialog" aria-controls="bookStage" aria-expanded="false"'} ${pass}>${restaurantNavIcon('menu')}<span>Open the full menu</span>${restaurantIcon('arrow')}</a>
+    <div class="site-menu-tree">
+      ${group('Dine', 'nav-reservations', `
+        ${page('reservations', 'Reserve a table', 'nav-reservations')}${branch.orderUrl ? `
+        <li><a href="${branch.orderUrl}" data-order-link ${pass}>${restaurantIcon('delivery')}Order online</a></li>` : ''}${R.data.drinks ? `
+        <li><a href="${R.data.drinks}" target="_blank" rel="noopener" ${pass}>${restaurantNavIcon('drinks')}Drink Menu</a></li>` : ''}
+      `)}
+      ${group('Celebrate', 'nav-celebrate', `
+        ${page('celebrate', 'Build your celebration', 'nav-celebrate', pass)}
+        ${page('banquets', 'Banquets &amp; Events', 'nav-banquets')}
+        ${page('ballroom', 'Ballroom Packages', 'nav-ballroom', pass)}
+        ${page('decor', 'Décor Packages', 'nav-decor', pass)}
+        ${page('catering', 'Catering', 'nav-catering')}
+        ${page('my-events', 'My Royal Events', 'nav-my-events', pass)}
+      `)}
+      ${group('Offers &amp; events', 'nav-offers', `
+        ${page('offers', 'Offers', 'nav-offers')}
+        <li><a href="${servicePage ? 'restaurant.html?view=offers#offers-combos' : '#combo-meals'}" ${pass}>${restaurantNavIcon('combos')}Combo Meals</a></li>
+        ${page('events', 'Events', 'nav-events')}
+        ${page('rewards', 'Rewards', 'nav-rewards')}
+        ${page('gift-cards', 'Gift Cards', 'nav-gift-cards')}
+      `)}
+      ${group('Visit', 'pin', `
+        ${page('contact', 'Contact us', 'phone')}
+        ${page('locations', 'Find a location', 'pin')}
+        ${page('help', 'Restaurant help', 'nav-help')}
+        ${page('about', 'Our story', 'nav-story')}
+        <li><a href="${branch.careersUrl || R.data.careers}" target="_blank" rel="noopener" ${pass}>${restaurantNavIcon('careers')}Careers</a></li>
+      `)}
     </div>
   </nav>`;
 };
@@ -140,7 +156,7 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
   <div class="site-menu-top"><span>Royal India Palace</span>
     <form method="dialog"><button class="site-menu-close" type="submit" aria-label="Close menu" autofocus><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></form>
   </div>
-  ${restaurantSiteMenu({ servicePage, home })}
+  ${restaurantSiteMenu({ servicePage })}
   <div class="site-menu-foot"><a href="tel:${window.Restaurant.branch?.phone || ''}">${window.Restaurant.branch?.phoneLabel || ''}</a><button id="serviceTheme" type="button">Theme</button></div>
 </dialog>` : ''}`);
   header.insertAdjacentHTML('beforebegin', `

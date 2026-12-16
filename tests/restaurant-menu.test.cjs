@@ -23,12 +23,16 @@ test('every category has a round photo that exists', () => {
   }
 });
 
-test('the site menu lists every category and opens it on both kinds of page', () => {
-  const home = w.restaurantSiteMenu(), service = w.restaurantSiteMenu({ servicePage: 'catering', home: 'index.html' });
-  for (const id of Object.keys(w.Restaurant.data.categories)) {
-    assert.ok(home.includes(`data-open-menu data-cat="${id}"`), id);
-    assert.ok(service.includes(`view=menu&amp;category=${id}"`), id);
+test('the site drawer groups destinations and opens the full menu on both kinds of page', () => {
+  const home = w.restaurantSiteMenu(), service = w.restaurantSiteMenu({ servicePage: 'catering' });
+  for (const menu of [home, service]) {
+    assert.equal((menu.match(/<details>/g) || []).length, 4);
+    assert.match(menu, /Open the full menu/);
+    assert.match(menu, /view=reservations/);
+    assert.match(menu, /view=catering/);
+    assert.doesNotMatch(menu, /view=menu&amp;category=/);
   }
+  assert.match(home, /data-open-menu aria-haspopup="dialog"/);
   assert.ok(!service.includes('data-open-menu'));
 });
 

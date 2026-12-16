@@ -63,6 +63,20 @@
      Each one has a first choice that means "no filter". A choice that fits no dish on the menu is left out,
      so heat and nutrition disappear when the menu has no such values. */
   const amount = (dish, label) => parseFloat(String(dish.nutrition?.[label] ?? '').replace(/,/g, ''));
+  const highlights = dish => {
+    const spice = heat(dish);
+    const nutrition = [['Protein', 'g protein'], ['Calories', 'cal'], ['Carbs', 'g carbs']].flatMap(([key, unit]) => {
+      const value = amount(dish, key);
+      return Number.isFinite(value) && value >= 0 ? [`${value} ${unit}`] : [];
+    });
+    const labels = [
+      diet(dish), spice && `${spice} heat`, ...nutrition,
+      dish.featured >= 0 && 'House signature', dish.category === 'tandoor' && 'Cooked in the tandoor',
+      dish.category === 'desserts' && 'Dessert'
+    ].filter(Boolean);
+    if (!labels.length) return '';
+    return `<div class="mn-highlights">${labels.map(label => `<span>${e(label)}</span>`).join('')}${dish.sampleNutrition && nutrition.length ? `<small>Sample nutrition${spice ? ' &amp; heat' : ''}</small>` : ''}</div>`;
+  };
   const under = limit => dish => dish.price != null && dish.price < limit * R.minorUnits();
   const last = value => Number.isFinite(value) ? value : Infinity;
   const FILTERS = [
@@ -132,5 +146,5 @@
     });
     return { go, to, mark };
   }
-  window.RestaurantMenu = { rail, group, mark, title, key, facts, allergenDetails, allergenHelp, follow, dishes, vegetarian, diet, heat, choices, narrow, active };
+  window.RestaurantMenu = { rail, group, mark, title, key, facts, highlights, allergenDetails, allergenHelp, follow, dishes, vegetarian, diet, heat, choices, narrow, active };
 })();

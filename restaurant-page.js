@@ -202,7 +202,7 @@
   }
   function menu({ showRequestedDish = true } = {}) {
     const menuItems = R.menuFor().filter(dish => !dish.sample);
-    const { rail, group, mark, title, key, facts, follow, dishes, diet: dietOf, choices, narrow, active } = window.RestaurantMenu;
+    const { rail, group, mark, title, key, facts, highlights, follow, dishes, diet: dietOf, choices, narrow, active } = window.RestaurantMenu;
     const categories = [['signature', ['Signatures']], ...Object.entries(data.categories)]
       .map(([id, [name]]) => ({ id, name, all: menuItems.filter(dish => id === 'signature' ? dish.featured >= 0 : dish.category === id) }))
       .filter(category => category.all.length);
@@ -229,7 +229,7 @@
         ${signed ? `<span class="dish-round" aria-hidden="true">${image('resimages/' + dish.image + '.webp')}</span>` : ''}
         <div class="mn-top">${signed ? '' : mark(dietOf(dish))}<h3 class="mn-name">${title(dish)}</h3><span class="mn-price">${dish.price == null ? 'Ask for price' : amount(dish.price)}</span></div>
         ${dish.description || dish.ingredients?.length ? `<p class="mn-text">${e(dish.description || dish.ingredients.join(', '))}</p>` : ''}
-        ${signed ? '' : `<p class="mn-facts">${facts(dish)}</p>`}
+        <div class="mn-facts">${highlights(dish)}${facts(dish)}</div>
         <div class="mn-acts">
           <button class="${dish.price != null && dish.modifiers?.length ? 'mn-add' : 'mn-more'}" type="button" data-detail="${e(dish.id)}" aria-label="${dish.modifiers?.length ? 'Choose options for' : 'Details for'} ${e(dish.name)}">${dish.price != null && dish.modifiers?.length ? 'Choose options' : 'Details'}</button>
           ${dish.price != null && !dish.modifiers?.length ? `<button class="mn-add" type="button" data-add-menu-item="${e(dish.id)}" aria-label="Add ${e(dish.name)} to bag">Add to bag</button>` : ''}

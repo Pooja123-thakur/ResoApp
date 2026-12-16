@@ -273,7 +273,7 @@
     <div class="mn-top">${window.RestaurantMenu.mark(dietLabel(it))}<button class="mn-name bk-row" type="button" data-dish="${esc(it.id)}" aria-label="See ${esc(it.name)}${it.featured >= 0 ? ', signature dish' : ''}" aria-pressed="false">${dishTitle(it)}</button>
       <span class="mn-price">${it.price == null ? 'Ask for price' : money(it.price)}</span></div>
     ${it.desc || it.includes.length ? `<p class="mn-text">${esc(it.desc || it.includes.join(', '))}</p>` : ''}
-    <p class="mn-facts">${window.RestaurantMenu.facts(it)}</p>
+    <div class="mn-facts">${window.RestaurantMenu.highlights(it)}${window.RestaurantMenu.facts(it)}</div>
     <div class="mn-acts">
       <button class="mn-more" type="button" data-row-details="${esc(it.id)}" aria-controls="bkInfo" aria-expanded="false" aria-label="Details for ${esc(it.name)}">Details</button>
       ${it.price == null ? '' : `<button class="mn-add bk-add" type="button" data-row-order="${esc(it.id)}"
