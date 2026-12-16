@@ -265,13 +265,12 @@
   const categoryOf = (section, dish) => section.groupByDish?.get(dish.id) || dish.k;
   const dishById = id => DISHES.find(d => d.id === id);
   const pagesOf = () => SECTIONS.map(s => s.id);
-  const signatureBadge = dish => dish?.featured >= 0
-    ? '<span class="signature-badge"><span aria-hidden="true">✦</span> House Signature</span>' : '';
+  const dishTitle = window.RestaurantMenu.title;
   const dietLabel = window.RestaurantMenu.diet;
   const nutritionEntries = dish => Object.entries(dish.nut || {}).filter(([, value]) => value != null && value !== '');
   // Every row keeps the same columns: mark, name, price, details, add.
   const rowHTML = it => `<li class="mn-dish bk-dish-card">
-    <div class="mn-top">${window.RestaurantMenu.mark(dietLabel(it))}<button class="mn-name bk-row" type="button" data-dish="${esc(it.id)}" aria-label="See ${esc(it.name)}" aria-pressed="false">${esc(it.name)}</button>
+    <div class="mn-top">${window.RestaurantMenu.mark(dietLabel(it))}<button class="mn-name bk-row" type="button" data-dish="${esc(it.id)}" aria-label="See ${esc(it.name)}${it.featured >= 0 ? ', signature dish' : ''}" aria-pressed="false">${dishTitle(it)}</button>
       <span class="mn-price">${it.price == null ? 'Ask for price' : money(it.price)}</span></div>
     ${it.desc || it.includes.length ? `<p class="mn-text">${esc(it.desc || it.includes.join(', '))}</p>` : ''}
     <p class="mn-facts">${window.RestaurantMenu.facts(it)}</p>
@@ -352,10 +351,9 @@
   };
   const photoPage = (img, k, d) => `<figure class="bk-shot">
       <div class="bk-imgs"><img class="on" src="resimages/${esc(img)}.webp" alt="${d?.hasDishPhoto ? esc(d.name) : ''}"></div>
-      <div class="bk-photo-signature" id="bkPhotoSignature"></div>
       <figcaption>
         <p class="eyebrow">${esc(k.name)}</p>
-        <h3 id="bkCapName">${esc(d ? d.name : k.name)}</h3>
+        <h3 id="bkCapName">${d ? dishTitle(d) : esc(k.name)}</h3>
         <p id="bkCapMeta">${d ? money(d.price) + ' · ' + esc(d.cat) : esc(k.cuisine)}</p>
         <p class="bk-photo-note" hidden>Illustrative menu photo</p>
         <div class="bk-photo-controls" role="group" aria-label="Dish photo slideshow" hidden>
@@ -383,8 +381,8 @@
     return `<button class="bi-x" type="button" data-info-hide aria-label="Close dish details">${ico('i-x')}</button>
       <div class="bi-scroll">
         <header ${a('bi-hero')}><img src="resimages/${esc(d.img)}.webp" alt="" width="300" height="300">
-          <div><p class="eyebrow">${esc(d.cat)}</p><h3>${esc(d.name)}</h3><b class="bi-price">${money(d.price)}</b></div></header>
-        <div ${a()}>${signatureBadge(d)}${d.desc ? `<p class="bi-desc">${esc(d.desc)}</p>` : ''}
+          <div><p class="eyebrow">${esc(d.cat)}</p><h3>${dishTitle(d)}</h3><b class="bi-price">${money(d.price)}</b></div></header>
+        <div ${a()}>${d.desc ? `<p class="bi-desc">${esc(d.desc)}</p>` : ''}
           ${tags.length ? `<p class="bi-tags">${tags.map(tag => `<span>${tag}</span>`).join('')}</p>` : ''}</div>
         <section ${a('bi-sec')}><h4 class="bi-h">Nutrition <small>per serving${d.sampleNutrition ? ', sample values' : ''}</small></h4>
           ${nutrients.length ? `<div class="bi-nut">${main.map(([label, value]) => `<div class="is-${esc(label.toLowerCase())}"><b>${esc(value)}</b><span>${esc(label)}</span></div>`).join('')}</div>${energyBar(d.nut)}
@@ -501,8 +499,7 @@
         });
         im.decode ? im.decode().then(go, () => im.remove()) : go();
       }
-      $('#bkCapName').textContent = d.name; $('#bkCapMeta').textContent = `${money(d.price)} · ${d.cat}`;
-      $('#bkPhotoSignature').innerHTML = signatureBadge(d);
+      $('#bkCapName').innerHTML = dishTitle(d); $('#bkCapMeta').textContent = `${money(d.price)} · ${d.cat}`;
       $('.bk-photo-note', bookDishPage).hidden = d.dishPhoto;
     }
     paintPhotoControls();
@@ -908,12 +905,12 @@
   let sigI = -1;
   function featHTML(d, i) {
     const k = kitchenById(d.k), veg = /veg/i.test(d.diet) && !/non/i.test(d.diet);
-    const tags = [`<li class="sf-signature">${signatureBadge(d)}</li>`, d.diet ? `<li class="${veg ? 'v' : ''}">${esc(d.diet)}</li>` : '', `<li>${esc(d.cat)}</li>`];
+    const tags = [d.diet ? `<li class="${veg ? 'v' : ''}">${esc(d.diet)}</li>` : '', `<li>${esc(d.cat)}</li>`];
     const popularity = restaurant.popularity(d);
     if (popularity) tags.push(`<li>${esc(popularity)}</li>`);
     if (d.spice && d.spice !== 'None') tags.push(`<li class="${/hot|medium/i.test(d.spice) ? 'h' : ''}">${esc(d.spice)} spice</li>`);
     return `<p class="sf-k sf-a" style="--k:0"><b>${pad2(i + 1)}</b><i></i>${esc(k.name)} · ${esc(k.cuisine)}</p>
-      <h3 class="sf-name sf-a" style="--k:1">${esc(d.name)}</h3>
+      <h3 class="sf-name sf-a" style="--k:1">${dishTitle(d)}</h3>
       <p class="sf-desc sf-a" style="--k:2">${esc(d.desc)}</p>
       <ul class="sf-tags sf-a" style="--k:3" aria-label="About this dish">${tags.join('')}</ul>
       <div class="sf-buy sf-a" style="--k:4"><span class="sf-price">${money(d.price)}</span><button ${d.price == null ? 'hidden' : ''} class="btn btn-solid sf-add" type="button" data-add="${d.id}" aria-label="Add ${esc(d.name)} to bag">${ico('i-plus')}<span>Add to bag</span></button><button class="sf-more" type="button" data-open-menu data-dish="${d.id}">Inclusions &amp; options</button></div>`;
@@ -982,7 +979,8 @@
   });
 
   /* quotes */
-  $('#qStage').innerHTML = QUOTES.map(([quote, guest]) => `<figure class="q"><div class="stars" role="img" aria-label="5 stars">★★★★★</div><blockquote>“${esc(quote)}”</blockquote><figcaption>${esc(guest)}</figcaption></figure>`).join('');
+  // index.html writes its reviews in the page (palace-reviews.css)
+  if ($('#qStage')) $('#qStage').innerHTML = QUOTES.map(([quote, guest]) => `<figure class="q"><div class="stars" role="img" aria-label="5 stars">★★★★★</div><blockquote>“${esc(quote)}”</blockquote><figcaption>${esc(guest)}</figcaption></figure>`).join('');
 
   addEventListener('load', () => {
     if (location.hash === '#reserve') window.RoyalPanel?.open('reserve');

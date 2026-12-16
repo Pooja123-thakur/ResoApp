@@ -111,7 +111,9 @@ window.PalaceHero = (() => {
   const hero = stage?.closest('.hero');
 
   // Set twice: in ink on the paper, then in light letters that show only over the photograph.
-  const words = slide => `${slide.lines.map((line, i) => `<span class="hs-line" style="--l:${i}"><span>${e(line)}</span></span>`).join(' ')}`;
+  // Where the page writes the name as the logo does, the headlines do too.
+  const named = document.querySelector('#house .palace-script') ? window.palaceScript : text => text;
+  const words = slide => `${slide.lines.map((line, i) => `<span class="hs-line" style="--l:${i}"><span>${named(e(line))}</span></span>`).join(' ')}`;
   function paint(facts) {
     if (!stage) return;
     const order = data.heroOffers || ['limited', ...Object.keys(builders)];

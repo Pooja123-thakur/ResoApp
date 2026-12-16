@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap");
 /* Shared by the homepage and the service pages: full header, $100 tables, rewards, gift cards, events,
    and the event planner. Colours come from restaurant-theme.css. */
 @media(prefers-reduced-motion:no-preference){
@@ -669,3 +670,15 @@ body .sx :is(.sx-field input:not([type="checkbox"]),.sx-say input){border:1px so
 
 :root[data-motion="off"] :is(.sx,.sx-tables,.sx-rewards,.sx-combos) *{animation:none!important;transition-duration:.01ms!important}
 @media(prefers-reduced-motion:reduce){:is(.sx,.sx-tables,.sx-rewards,.sx-combos) *{animation:none!important;transition-duration:.01ms!important}}
+
+/* ---------- "India Palace" as the logo writes it ----------
+   One use only: the Palace's name inside a main heading. Not for labels, buttons, menus or running text. */
+.palace-script{
+  display:inline-block;padding-inline:.02em .07em;color:var(--gold);font-family:"Great Vibes",var(--f-d);font-size:1.26em;font-weight:400;font-style:normal;
+  line-height:.8;letter-spacing:0;white-space:nowrap
+}
+/* Headings that rise into view have the name written a moment later */
+.reveals [data-rv] .palace-script{clip-path:inset(-45% 105% -45% -10%)}
+.reveals [data-rv].in .palace-script{clip-path:inset(-45% -10%);transition:clip-path 1.3s .45s cubic-bezier(.45,.1,.3,1)}
+:root[data-motion="off"] .palace-script{clip-path:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.reveals [data-rv] .palace-script{clip-path:none;transition:none}}

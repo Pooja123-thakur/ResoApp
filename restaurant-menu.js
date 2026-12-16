@@ -16,11 +16,16 @@
 
   // A shape and a colour before each name, so a list can be scanned. The key says what they mean.
   const mark = diet => `<span class="mn-mark${!diet ? '' : /^non/i.test(diet) ? ' is-meat' : ' is-veg'}"${diet ? ` title="${e(diet)}"` : ''}>${diet ? `<span class="rp-sr-only">${e(diet)}</span>` : ''}</span>`;
+  // A signature dish wears the crown on the first letter of its name. Nothing else on the site does.
+  const title = dish => {
+    if (!(dish?.featured >= 0)) return e(dish.name);
+    const [first, ...rest] = dish.name;
+    return `<span class="crowned" title="Signature dish"><svg class="dish-crown" aria-hidden="true"><use href="#i-crown"/></svg>${e(first)}</span>${e(rest.join(''))}<span class="rp-sr-only">, signature dish</span>`;
+  };
   const key = diets => `<p class="mn-key" aria-hidden="true">${diets.map(diet => `<span>${mark(diet).replace(/<span class="rp-sr-only">.*?<\/span>/, '')}${e(diet)}</span>`).join('')}</p>`;
 
   // What else each dish says about itself, in one quiet line.
   const facts = (dish, diet = '') => [
-    dish.featured >= 0 ? '<b class="mn-house">House signature</b>' : '',
     dish.sample ? '<b class="mn-sample">Sample dish</b>' : '',
     diet ? `<span class="mn-diet${/^non/i.test(diet) ? '' : ' is-veg'}">${e(diet)}</span>` : '',
     dish.allergens?.length ? `<span>Contains ${e(dish.allergens.join(', '))}</span>`
@@ -127,5 +132,5 @@
     });
     return { go, to, mark };
   }
-  window.RestaurantMenu = { rail, group, mark, key, facts, allergenDetails, allergenHelp, follow, dishes, vegetarian, diet, heat, choices, narrow, active };
+  window.RestaurantMenu = { rail, group, mark, title, key, facts, allergenDetails, allergenHelp, follow, dishes, vegetarian, diet, heat, choices, narrow, active };
 })();

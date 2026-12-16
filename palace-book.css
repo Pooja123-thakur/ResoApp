@@ -168,8 +168,6 @@ html.book-open{overflow:hidden}
 .book-cover-back img{width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 14px 20px #12090c8c)}
 .book-page.is-photo{padding:0;overflow:hidden;background:var(--book-photo-bg)}
 .bk-shot{margin:0;height:100%;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto}
-.bk-photo-signature{position:absolute;inset:12px auto auto 12px;z-index:1}
-.bk-photo-signature:empty{display:none}
 .bk-shot figcaption{position:relative;padding:12px 26px 24px;color:var(--on-photo)}
 .bk-shot figcaption h3{font:400 clamp(28px,3.2vw,46px)/1.1 var(--f-d);margin:6px 0 4px}
 .bk-shot figcaption p{margin:0;color:color-mix(in srgb,var(--on-photo) 78%,transparent)}
@@ -361,7 +359,6 @@ html.book-open .chat-hello{display:none}
   .bk-shot{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:minmax(0,1fr);align-items:center}
   .bk-imgs{align-self:stretch}
   .bk-imgs img{padding:5px}
-  .bk-photo-signature{display:none}
   .bk-shot figcaption{padding:5px 7px}
   .bk-shot figcaption h3{font-size:clamp(21px,4.8vw,28px);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .bk-shot figcaption .eyebrow{display:none}

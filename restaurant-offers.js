@@ -218,7 +218,7 @@
     const checkout = R.giftCardUrl();
     host.classList.add('sx-gift');
     host.innerHTML = `${giftArtwork(design, amount)}
-      <div class="sx-gift-make"><h1 id="giftTitle">Give them a night at the Palace</h1>
+      <div class="sx-gift-make"><h1 id="giftTitle">Give them a night at the <span class="palace-script">Palace</span></h1>
         <fieldset><legend>Amount</legend><div class="sx-row">${cards.amounts.map(value => `<label class="sx-pill"><input type="radio" name="giftAmount" value="${value}"${value === amount ? ' checked' : ''}><span>${money(value)}</span></label>`).join('')}</div></fieldset>
         <fieldset><legend>Picture</legend><div class="sx-row">${cards.designs.map((item, i) => `<label class="sx-swatch"><input type="radio" name="giftDesign" value="${e(item.id)}"${i ? '' : ' checked'}><span><img src="${e(item.image)}" alt="${e(item.name)}" loading="lazy"></span></label>`).join('')}</div></fieldset>
         <label class="sx-gift-note">Your note<input type="text" maxlength="60" placeholder="Dinner’s on me" autocomplete="off"></label>
@@ -328,7 +328,7 @@
     const themes = { christmas: '•', 'new-year': '✦', 'mardi-gras': '▪', valentines: '♥' };
     const chevron = direction => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${direction < 0 ? 'm15 6-6 6 6 6' : 'm9 6 6 6-6 6'}"/></svg>`;
     main.innerHTML = `<section class="sx-wrap sx-calendar-page" aria-labelledby="eventsTitle">
-      <header class="sx-calendar-intro"><h1 id="eventsTitle">Events at the Palace</h1></header>
+      <header class="sx-calendar-intro"><h1 id="eventsTitle">Events at the <span class="palace-script">Palace</span></h1></header>
       <div class="sx-calendar-layout">
         <section class="sx-calendar" aria-labelledby="eventsMonth">
             <div class="sx-calendar-top"><button type="button" data-events-month="-1" aria-label="Previous month" aria-controls="eventsGrid">${chevron(-1)}</button>

@@ -1,0 +1,107 @@
+/* Homepage footer, set like the back page of the menu.
+   Five columns: two lists, the Palace crest, two lists. The crest breaks the gold rule at the top; ordering and letters sit
+   under the lists on the same column edges, and the closing line repeats left, centre, right. */
+.pf{
+  --soft:color-mix(in srgb,var(--on-photo) 82%,var(--wine-2));--wall:color-mix(in srgb,var(--wine-2) 42%,var(--ink));
+  --rule:color-mix(in srgb,var(--champagne) 34%,transparent);--brand-mark-ink:url(#ornament-ink);
+  position:relative;isolation:isolate;overflow:clip;padding:clamp(42px,3.6vw,56px) 0 calc(12px + var(--bar));
+  background:radial-gradient(38% 74% at 50% 34%,color-mix(in srgb,var(--wine-2) 78%,var(--champagne) 6%),transparent),var(--wall);color:var(--on-photo);font-size:16px;line-height:1.45
+}
+/* The logo's scrollwork, faint on the outer walls and clear of the words in the middle */
+.pf::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.07;background:var(--champagne);
+  -webkit-mask:var(--scroll-paper) 50% 0/260px 338px,linear-gradient(90deg,#000,transparent 34% 66%,#000);-webkit-mask-composite:source-in;
+  mask:var(--scroll-paper) 50% 0/260px 338px,linear-gradient(90deg,#000,transparent 34% 66%,#000);mask-composite:intersect
+}
+.pf :focus-visible{outline-color:var(--champagne)}
+.pf :is(h2,h3,p,ul,address){margin:0;padding:0;font-style:normal}
+.pf ul{list-style:none}
+.pf li{display:flex}
+.pf a[href],.pf button{color:inherit;transition:color .2s}
+.pf h3,.pf h2{font:400 23px/1.2 var(--f-d);color:var(--champagne)}
+
+.pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(290px,1.55fr) repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:clamp(22px,3vw,48px)}
+
+/* Crest */
+.pf-crest{grid-area:1/3/span 2;display:grid;align-content:start;justify-items:center;text-align:center}
+.pf-crest .brand-mark{width:min(100%,264px);aspect-ratio:1400/1008;object-fit:contain;margin:-26px 0 10px}
+.pf-crest address{max-width:228px;font:400 20px/1.3 var(--f-d)}
+.pf-crest a{display:inline-flex;align-items:center;gap:8px;min-height:36px}
+.pf-crest .pf-way{color:var(--champagne);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pf-crest .pf-way .ico{width:16px;height:16px;transition:translate .3s var(--ease)}
+.pf-crest .pf-way:hover .ico{translate:4px 0}
+.pf-hours{color:var(--soft)}
+.pf-call{display:grid;justify-items:center;margin-top:2px!important;color:var(--soft)}
+.pf-call a[data-branch-phone]{color:var(--on-photo);font:400 23px/1.2 var(--f-d)}
+.pf-call a:hover{color:var(--champagne)}
+
+/* Link lists: four names each, so the two sides balance */
+.pf-links{display:contents}
+.pf-links>section{grid-row:1;position:relative;padding:22px 0 18px}
+.pf-links>section:nth-child(1){grid-column:1}
+.pf-links>section:nth-child(2){grid-column:2}
+.pf-links>section:nth-child(3){grid-column:4}
+.pf-links>section:nth-child(4){grid-column:5}
+.pf-links h3{margin-bottom:6px!important}
+.pf-links :is(a,button){display:inline-flex;align-items:center;min-height:35px;color:var(--soft);font:400 17px/1.25 var(--f-b);text-align:start;background:linear-gradient(var(--champagne),var(--champagne)) 0 calc(50% + 13px)/0 1px no-repeat;transition:background-size .45s var(--ease),color .2s}
+.pf-links :is(a,button):is(:hover,:focus-visible){color:var(--on-photo);background-size:100% 1px}
+.pf-links [hidden]{display:none}
+
+/* The gold rule on each side runs from the edge to the crest */
+.pf-links>section::before,.pf-wing::before{content:"";position:absolute;top:0;height:1px;inset-inline:0 calc(-1 * clamp(22px,3vw,48px));background:var(--rule)}
+.pf-links>section:nth-child(2)::before{right:0;background:linear-gradient(90deg,var(--rule),var(--champagne))}
+.pf-links>section:nth-child(3)::before{background:linear-gradient(90deg,var(--champagne),var(--rule))}
+.pf-links>section:nth-child(4)::before{right:0}
+
+/* Ordering and the app on the left, letters on the right */
+.pf-wing{grid-row:2;position:relative;display:grid;align-content:start;gap:8px;padding:20px 0 24px}
+.pf-wing::before{right:0}
+.pf-app{grid-column:1/3}
+.pf-letters{grid-column:4/6}
+.pf-wing p{color:var(--soft);max-width:44ch}
+.pf-wing [hidden]{display:none}
+.pf-app:has(.pf-qr:not([hidden])){grid-template-columns:112px minmax(0,1fr);column-gap:20px}
+.pf-app:has(.pf-qr:not([hidden]))>:not(.pf-qr){grid-column:2}
+.pf-qr{display:contents}
+.pf-qr>img{grid-area:1/1/span 4;width:112px;height:112px;padding:5px;background:#fffdf8;box-shadow:0 0 0 1px var(--champagne)}
+.pf-qr>p{grid-column:2}
+.pf-qr a{display:inline-flex;align-items:center;min-height:30px;color:var(--champagne);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pf-stores{display:flex;flex-wrap:wrap;gap:4px 24px}
+.pf-stores a{display:inline-flex;align-items:center;gap:8px;min-height:34px;font-weight:600}
+.pf-stores a[aria-disabled="true"]{color:var(--soft);font-weight:500;cursor:default}
+.pf-stores .ico{width:19px;height:19px;color:var(--champagne)}
+.pf-stores small{font-size:15px;font-weight:400;color:var(--soft)}
+.pf .updates-status{font-size:15px}
+.pf-letters .btn{justify-self:start;min-height:46px;margin-top:4px;background:var(--champagne);border-color:var(--champagne);color:var(--ink)}
+.pf-letters .btn:hover{background:var(--on-photo);border-color:var(--on-photo);color:var(--ink)}
+
+/* Closing line */
+.pf-close{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px 28px;padding-top:8px;border-top:1px solid var(--rule);color:var(--soft);font-size:15px}
+.pf-close ul{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px}
+.pf-close a{display:inline-flex;align-items:center;gap:9px;min-height:44px}
+.pf-close .connect-icon{color:var(--champagne)}
+.pf-close a:hover{color:var(--champagne)}
+/* The chat button sits bottom right, so this end keeps clear of it */
+.pf-close>:last-child{text-align:end;padding-inline-end:max(0px,min(96px - var(--content-gutter),96px - (100vw - 1360px) / 2))}
+
+@media(max-width:1040px){
+  .pf-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none}
+  .pf-crest{grid-area:1/1/auto/-1;padding-bottom:24px}
+  .pf-links>section:nth-child(n){grid-row:2;grid-column:auto}
+  .pf-links>section:nth-child(n)::before{background:var(--rule)}
+  .pf-links>section:nth-child(2)::before{right:calc(-1 * clamp(22px,3vw,48px))}
+  .pf-wing{grid-row:3}
+  .pf-app{grid-column:1/3}
+  .pf-letters{grid-column:3/5}
+  .pf-close{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .pf-close>:nth-child(n){padding:0;text-align:center}
+}
+@media(max-width:680px){
+  .pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf-links>section:nth-child(n){grid-row:auto;padding:18px 0 14px}
+  .pf-links>section:nth-child(even)::before{right:0}
+  .pf-links :is(a,button){min-height:42px}
+  .pf-wing:nth-child(n){grid-row:auto;grid-column:1/-1}
+  .pf-crest .brand-mark{width:224px}
+  .pf-close{padding-bottom:76px}
+}

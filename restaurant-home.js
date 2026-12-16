@@ -63,7 +63,9 @@
     set('[data-branch-address]', R.address(branch));
     set('[data-branch-phone]', branch?.phoneLabel || branch?.phone || '');
     set('[data-branch-email]', branch?.email || '');
-    set('#house h1', data.name);
+    const name = $('#house h1');
+    if (name?.querySelector('.palace-script')) name.innerHTML = window.palaceScript(escape(data.name));
+    else set('#house h1', data.name);
     set('#house .hh-aside', data.description);
     updateLinks('[data-directions-link]', branch ? R.mapUrl(branch,true) : '');
     updateLinks('[data-branch-phone]', branch?.phone ? 'tel:' + branch.phone : '');

@@ -13,6 +13,9 @@
 <link rel="stylesheet" href="restaurant-menu.css">
 <link rel="stylesheet" href="palace.css">
 <link rel="stylesheet" href="palace-scroll.css">
+<link rel="stylesheet" href="palace-welcome.css">
+<link rel="stylesheet" href="palace-reviews.css">
+<link rel="stylesheet" href="palace-footer.css">
 <script src="restaurant-data.js"></script>
 <script src="restaurant-plans.js"></script>
 <script src="restaurant-sample-menu.js"></script><!-- sample dishes and nutrition: remove to go live -->
@@ -26,7 +29,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fbf6eb'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23703246' font-family='serif'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" overflow="visible">
@@ -83,7 +86,7 @@
 <!-- The offer stage: palace-hero.js fills it from the menu, events and plans -->
 <section class="hero" id="top" aria-labelledby="homeHeroTitle">
   <div class="hero-name" id="house">
-    <h1 id="homeHeroTitle">Royal India Palace</h1>
+    <h1 id="homeHeroTitle">Royal <span class="palace-script">India Palace</span></h1>
     <p class="hh-aside">Indian and Indo-Chinese dining, catering, and private events.</p>
   </div>
   <div class="hero-stage" id="offerStage" role="group" aria-roledescription="carousel" aria-label="Offers at the Palace"></div>
@@ -105,7 +108,7 @@
 <section class="sig" id="signature" aria-labelledby="sigTitle" aria-roledescription="carousel">
   <div class="sig-pin">
     <div class="wrap sig-grid">
-      <div class="sig-head" data-rv><p class="eyebrow">Signatures</p><h2 class="display" id="sigTitle">Plates we're known for.</h2></div>
+      <div class="sig-head" data-rv><p class="palace-script sig-name">Signatures</p><h2 class="display" id="sigTitle">Plates we're known for.</h2></div>
       <div class="sig-stage">
         <div class="thali" id="thali" aria-hidden="true"></div>
         <div class="sig-plates" id="sigTrack"></div>
@@ -126,7 +129,7 @@
 <section class="exp" id="rooms" aria-labelledby="roomsTitle" data-room="rooms-bar">
   <header class="wrap exp-head" data-rv>
     <div><p class="eyebrow">Discover Our Experiences</p>
-    <h2 class="display" id="roomsTitle">Explore the Palace</h2></div>
+    <h2 class="display" id="roomsTitle">Explore the <span class="palace-script">Palace</span></h2></div>
     <p class="exp-lede">Enjoy authentic Indian cuisine, refreshing drinks, private events, and catering for every occasion.</p>
   </header>
   <div class="wrap">
@@ -185,7 +188,7 @@
       <figure class="chamber-photo"><img src="resimages/rip/dining-booths.webp" alt="Dining booths at Royal India Palace" width="1400" height="933" loading="lazy"></figure>
       <div class="chamber-copy">
         <p class="eyebrow">Reservations</p>
-        <h3>Join Us at the Palace</h3>
+        <h3>Join Us at the <span class="palace-script">Palace</span></h3>
         <p class="chamber-story">Get together with family and friends over great food and warm hospitality.</p>
         
         <a class="btn" href="restaurant.html?view=reservations" data-rpx-pass>Reserve a Table <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -252,7 +255,7 @@
 
 <section class="wrap sx-gift sx-gift-feature" id="palace-gift-cards" data-after="upcoming" aria-labelledby="homeGiftTitle">
   <div class="sx-gift-make">
-    <h2 id="homeGiftTitle">Give them a night at the Palace</h2>
+    <h2 id="homeGiftTitle">Give them a night at the <span class="palace-script">Palace</span></h2>
     <p>Choose a gift card amount and a picture, then make it personal with a note.</p>
     <a class="btn btn-solid" id="homeGiftAction" href="restaurant.html?view=gift-cards" aria-haspopup="dialog" aria-controls="giftPopup" data-gift-popup data-rpx-pass>Make a gift card <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
@@ -309,7 +312,7 @@
 
 <section class="palace-photos" id="palace-gallery" aria-labelledby="palaceGalleryTitle">
   <div class="wrap">
-    <h2 class="display" id="palaceGalleryTitle">Palace Gallery</h2>
+    <h2 class="display" id="palaceGalleryTitle"><span class="palace-script">Palace</span> Gallery</h2>
     <div class="offer-tabs photo-tabs" role="tablist" aria-label="Gallery categories" hidden>
       <button type="button" role="tab" id="photosKitchenTab" aria-controls="photosKitchen" aria-selected="true">Chef Stories</button>
       <button type="button" role="tab" id="photosDiningTab" aria-controls="photosDining" aria-selected="false" tabindex="-1">Dining Room</button>
@@ -336,13 +339,15 @@
   </div>
 </section>
 
-<section class="quotes" id="reviews" aria-labelledby="qTitle">
-  <div class="wrap">
-    <header class="quotes-head" data-rv>
-      <h2 class="display" id="qTitle">Said at the table</h2>
-      <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Royal+India+Palace+118-06+Atlantic+Ave" data-rpx-pass>Read Google reviews <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<section class="gr" id="reviews" aria-labelledby="qTitle">
+  <div class="wrap gr-row">
+    <header class="gr-head" data-rv>
+      <h2 id="qTitle">Said at the table</h2>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Royal+India+Palace+118-06+Atlantic+Ave" target="_blank" rel="noopener" data-rpx-pass><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Read Google reviews<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </header>
-    <div class="q-stage" id="qStage"></div>
+    <figure class="gr-said" data-rv><figcaption>BreakingR <span class="gr-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption><blockquote>“<b>The food was delicious and the service was great!</b> Highly recommend if you are in the mood for comfort Indian food”</blockquote></figure>
+    <figure class="gr-said" data-rv><figcaption>Y. David <span class="gr-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption><blockquote>“Best Indian buffet on Atlantic ave. <b>The butter Chicken is amazing!</b>”</blockquote></figure>
+    <figure class="gr-said" data-rv><figcaption>Mya G <span class="gr-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption><blockquote>“<b>The food was amazing and inexpensive!</b> The service was great.”</blockquote></figure>
   </div>
 </section>
 </main>
@@ -353,97 +358,80 @@
   </form>
   <div class="gift-popup-content">
     <div class="gift-popup-logo"><img src="resimages/rip/logo.webp" width="1400" height="1008" alt="Royal India Palace"></div>
-    <h2 id="giftPopupTitle">Give a night at the Palace</h2>
+    <h2 id="giftPopupTitle">Give a night at the <span class="palace-script">Palace</span></h2>
     <p id="giftPopupDescription">Choose an amount, pick a picture, and add a personal note to your gift card.</p>
     <a class="btn btn-solid" id="giftPopupContinue" href="restaurant.html?view=gift-cards" data-rpx-pass>Continue to gift cards <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <form method="dialog"><button class="gift-popup-dismiss" type="submit">Maybe later</button></form>
   </div>
 </dialog>
 
-<footer class="foot" id="contact">
+<footer class="pf" id="contact">
   <div class="wrap">
-    <div class="palace-updates">
-      <section class="updates-card updates-app" id="download-app" aria-labelledby="appTitle">
+    <div class="pf-grid">
+      <section class="pf-crest" aria-label="Location, hours and contact" data-rv>
+        <img class="brand-mark header-mark" src="resimages/rip/logo.webp" width="1400" height="1008" alt="Royal India Palace" loading="lazy">
+        <address data-branch-address>118-06 Atlantic Ave, South Richmond Hill, NY 11419</address>
+        <a class="pf-way" data-directions-link href="https://www.google.com/maps/search/?api=1&amp;query=118-06+Atlantic+Ave+South+Richmond+Hill+NY+11419" target="_blank" rel="noopener" data-rpx-pass>Get directions <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="pf-hours" id="footerHoursText">See location details for hours.</p>
+        <p class="pf-call"><a href="tel:+17188461800" data-branch-phone>(718) 846-1800</a><a href="mailto:royalindiamgmt@gmail.com" data-branch-email>royalindiamgmt@gmail.com</a></p>
+      </section>
+      <nav class="pf-links foot-nav" aria-label="Footer navigation">
+        <section aria-labelledby="footDine"><h3 id="footDine">Dine</h3><ul>
+          <li><button type="button" data-open-menu>Menus</button></li>
+          <li><button type="button" data-open-menu data-cat="daypart">Sunrise to Supper</button></li>
+          <li><a href="#gallery">From the kitchens</a></li>
+          <li><a href="#rooms">Experiences</a></li>
+        </ul></section>
+        <section aria-labelledby="footCelebrate"><h3 id="footCelebrate">Celebrate</h3><ul>
+          <li><a href="#plan-events" data-rpx-pass>Plan an event</a></li>
+          <li><a href="#experiences" data-rpx-pass>Private dining</a></li>
+          <li><a href="#rooms-catering" data-rpx-pass>Catering</a></li>
+          <li><a href="restaurant.html?view=my-events">My Royal Events</a></li>
+        </ul></section>
+        <section aria-labelledby="footOffers"><h3 id="footOffers">Offers &amp; gifts</h3><ul>
+          <li><a href="restaurant.html?view=offers">Offers</a></li>
+          <li><a href="restaurant.html?view=events">Events</a></li>
+          <li><a href="restaurant.html?view=rewards">Rewards</a></li>
+          <li><a href="restaurant.html?view=gift-cards">Gift cards</a></li>
+        </ul></section>
+        <section aria-labelledby="footPalace"><h3 id="footPalace">The Palace</h3><ul>
+          <li><a href="restaurant.html?view=about">Our story</a></li>
+          <li><a href="#palace-gallery" data-rpx-pass>Photo gallery</a></li>
+          <li><a href="restaurant.html?view=locations">Find a location</a></li>
+          <li><a href="restaurant.html?view=careers">Careers</a></li>
+        </ul></section>
+      </nav>
+      <section class="pf-wing pf-app" id="download-app" aria-labelledby="appTitle">
         <h2 id="appTitle">Download the Palace app</h2>
-        <div class="updates-stores">
-          <a class="store-badge" data-app-store="apple" role="link" aria-disabled="true" data-rpx-pass>
-            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
-            <span><small>iPhone</small>App Store</span>
-          </a>
-          <a class="store-badge" data-app-store="android" role="link" aria-disabled="true" data-rpx-pass>
-            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3.5v17l15-8.5L5 3.5Z"/><path d="m5 3.5 10 11.8m-10 5.2 10-11.8"/></svg>
-            <span><small>Android</small>Google Play</span>
-          </a>
+        <div class="pf-qr" id="appOrderingQr" hidden>
+          <img width="122" height="122" alt="QR code for mobile ordering" loading="lazy">
+          <p>Scan to order in your phone’s browser. <a data-rpx-pass>Open online ordering</a></p>
+        </div>
+        <div class="pf-stores">
+          <a data-app-store="apple" role="link" aria-disabled="true" data-rpx-pass><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span>App Store <small>iPhone</small></span></a>
+          <a data-app-store="android" role="link" aria-disabled="true" data-rpx-pass><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3.5v17l15-8.5L5 3.5Z"/><path d="m5 3.5 10 11.8m-10 5.2 10-11.8"/></svg><span>Google Play <small>Android</small></span></a>
         </div>
         <p class="updates-status" id="appStatus">Download links for our Richmond Hill location are currently unavailable.</p>
-        <div class="updates-qr" id="appOrderingQr" hidden>
-          <img width="122" height="122" alt="QR code for mobile ordering" loading="lazy">
-          <div>
-            <span class="updates-qr-logo"><img class="brand-mark" src="resimages/rip/logo.webp" width="1400" height="1008" alt="" loading="lazy"></span>
-            <p>Scan to order in your phone’s browser.</p>
-            <a data-rpx-pass>Open online ordering</a>
-          </div>
-        </div>
       </section>
-      <section class="updates-card updates-newsletter" id="newsletter" aria-labelledby="newsletterTitle">
+      <section class="pf-wing pf-letters" id="newsletter" aria-labelledby="newsletterTitle">
         <h2 id="newsletterTitle">Letters from the kitchen</h2>
         <p>Get updates on menus, special offers, and events at the Palace.</p>
-        <div class="updates-actions">
-          <a class="btn btn-solid" id="newsletterSignup" data-rpx-pass hidden>Sign up for the newsletter <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-solid" id="newsletterEvents" href="#upcoming" data-rpx-pass>See offers &amp; events <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
+        <a class="btn" id="newsletterSignup" data-rpx-pass hidden>Sign up for the newsletter <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn" id="newsletterEvents" href="#upcoming" data-rpx-pass>See offers &amp; events <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <p class="updates-status" id="newsletterStatus">Email signup is currently unavailable.</p>
       </section>
     </div>
-    <div class="foot-grid">
-      <section aria-labelledby="footerLocation">
-        <h3 id="footerLocation">Location</h3>
-        <address data-branch-address>118-06 Atlantic Ave, South Richmond Hill, NY 11419</address>
-        <a class="foot-directions" data-directions-link href="https://www.google.com/maps/search/?api=1&amp;query=118-06+Atlantic+Ave+South+Richmond+Hill+NY+11419" target="_blank" rel="noopener" data-rpx-pass>Get directions <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </section>
-      <section aria-labelledby="footerHours">
-        <h3 id="footerHours">Hours</h3>
-        <p id="footerHoursText">See location details for hours.</p>
-      </section>
-      <section aria-labelledby="footerSocial">
-        <h3 id="footerSocial">Find us on</h3>
-        <ul class="foot-social" data-restaurant-social>
-          <li><a href="https://www.facebook.com/61591272161763" target="_blank" rel="noopener" data-rpx-pass>Facebook</a></li>
+    <div class="pf-close">
+      <span>© 2026 Royal India Palace</span>
+      <section aria-label="Find us on">
+        <ul data-restaurant-social>
           <li><a href="https://www.instagram.com/royalindiaqueens" target="_blank" rel="noopener" data-rpx-pass>Instagram</a></li>
+          <li><a href="https://www.facebook.com/61591272161763" target="_blank" rel="noopener" data-rpx-pass>Facebook</a></li>
           <li><a href="https://www.google.com/search?q=Royal+India+Palace+South+Richmond+Hill#lrd=0x89c260b2c97fa78d:0xdfc8b8e1fbbf38ff,1,,,," target="_blank" rel="noopener" data-rpx-pass>Google Reviews</a></li>
         </ul>
       </section>
-      <section aria-labelledby="footerContact">
-        <h3 id="footerContact">Contact us</h3>
-        <ul>
-          <li><a href="tel:+17188461800" data-branch-phone>(718) 846-1800</a></li>
-          <li><a href="mailto:royalindiamgmt@gmail.com" data-branch-email>royalindiamgmt@<wbr>gmail.com</a></li>
-        </ul>
-      </section>
+      <span><a href="restaurant.html?view=help">Help</a> · <span id="currentPalette">Marble &amp; Pomegranate</span></span>
     </div>
-    <nav class="foot-nav" aria-label="Footer navigation">
-      <button type="button" data-open-menu>Menus</button>
-      <button type="button" data-open-menu data-cat="daypart">Sunrise to Supper</button>
-      <a href="#rooms">Experiences</a>
-      <a href="#gallery">From the kitchens</a>
-      <a href="restaurant.html?view=offers">Offers</a>
-      <a href="restaurant.html?view=events">Events</a>
-      <a href="restaurant.html?view=rewards">Rewards</a>
-      <a href="restaurant.html?view=gift-cards">Gift cards</a>
-      <a href="#plan-events" data-rpx-pass>Plan an event</a>
-      <a href="restaurant.html?view=my-events">My Royal Events</a>
-      <a href="#palace-gallery" data-rpx-pass>Photo gallery</a>
-      <a href="#experiences" data-rpx-pass>Private dining</a>
-      <a href="#rooms-catering" data-rpx-pass>Catering</a>
-      <a href="restaurant.html?view=locations">Find a location</a>
-      <a href="restaurant.html?view=about">Our story</a>
-      <a href="#download-app" data-rpx-pass>Download the app</a>
-      <a href="#newsletter" data-rpx-pass>Newsletter</a>
-      <a href="restaurant.html?view=help">Help</a>
-      <a href="restaurant.html?view=careers">Careers</a>
-    </nav>
-    <div class="wordmark" aria-hidden="true">Royal India Palace</div>
-    <div class="legal"><span>© 2026 Royal India Palace</span><span id="currentPalette">Marble &amp; Pomegranate</span></div>
   </div>
 </footer>
 
@@ -518,5 +506,6 @@
 <script src="restaurant-home.js" defer></script>
 <script src="restaurant-ordering.js" defer></script>
 <script src="restaurant-connect.js" defer></script>
+<script src="palace-welcome.js" defer></script>
 </body>
 </html>

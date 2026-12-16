@@ -19,14 +19,12 @@
   const home = 'index.html' + (R.preview ? '?preview=1' : '');
   const link = (label, url, primary = false) => url ? `<a class="rp-btn${primary ? ' rp-primary' : ''}" href="${href(url)}">${e(label)}</a>` : '';
   const image = (url, alt = '', css = '') => url ? `<img class="${css}" src="${href(url)}" alt="${e(alt)}" loading="lazy">` : '';
-  const signatureBadge = dish => dish.featured >= 0
-    ? `<span class="signature-badge">${image(data.logo || 'resimages/rip/logo.webp', '', 'brand-mark')}Signature</span>` : '';
   const amount = value => e(R.money(value));
   const statusMarkup = branch => {
     const status = R.status(branch);
     return `<span class="rp-status" data-state="${status.state}">${e(status.label)}</span>`;
   };
-  const heading = (label, title, copy = '') => `<header class="rp-lead"><span class="rp-kicker">${e(label)}</span><h1>${e(title)}</h1>${copy ? `<p>${e(copy)}</p>` : ''}</header>`;
+  const heading = (label, title, copy = '') => `<header class="rp-lead"><span class="rp-kicker">${e(label)}</span><h1>${window.palaceScript(e(title))}</h1>${copy ? `<p>${e(copy)}</p>` : ''}</header>`;
   const empty = copy => `<p class="rp-tools">${e(copy)}</p>`;
   const options = values => values.map(value => `<option value="${e(value)}">${e(value)}</option>`).join('');
   const liveOrder = branch => link('Order online', branch?.orderUrl, true);
@@ -177,8 +175,8 @@
     const nutrients = Object.entries(dish.nutrition || {});
     const modifiers = dish.modifiers || [];
     dialog.dataset.style = ['left','right','center','sheet','full'].includes(data.detailStyle) ? data.detailStyle : 'sheet';
-    dialog.innerHTML = `<div class="rp-actions"><button type="button" class="rp-btn" id="closeDish">Close</button><span class="rp-kicker">${e(category)}</span>${signatureBadge(dish)}</div>
-      <h2 id="detailTitle">${e(dish.name)}</h2>${dish.dishPhoto ? image('resimages/' + dish.image + '.webp', dish.name, 'rp-cover') : ''}
+    dialog.innerHTML = `<div class="rp-actions"><button type="button" class="rp-btn" id="closeDish">Close</button><span class="rp-kicker">${e(category)}</span></div>
+      <h2 id="detailTitle">${window.RestaurantMenu.title(dish)}</h2>${dish.dishPhoto ? image('resimages/' + dish.image + '.webp', dish.name, 'rp-cover') : ''}
       ${dish.description ? `<p>${e(dish.description)}</p>` : ''}
       ${R.popularity(dish) ? `<p>${e(R.popularity(dish))}</p>` : ''}
       <dl><dt><strong>Ingredients</strong></dt><dd>${dish.ingredients?.length ? e(dish.ingredients.join(', ')) : 'Full ingredients unavailable.'}</dd>
@@ -204,7 +202,7 @@
   }
   function menu({ showRequestedDish = true } = {}) {
     const menuItems = R.menuFor().filter(dish => !dish.sample);
-    const { rail, group, mark, key, facts, follow, dishes, diet: dietOf, choices, narrow, active } = window.RestaurantMenu;
+    const { rail, group, mark, title, key, facts, follow, dishes, diet: dietOf, choices, narrow, active } = window.RestaurantMenu;
     const categories = [['signature', ['Signatures']], ...Object.entries(data.categories)]
       .map(([id, [name]]) => ({ id, name, all: menuItems.filter(dish => id === 'signature' ? dish.featured >= 0 : dish.category === id) }))
       .filter(category => category.all.length);
@@ -229,7 +227,7 @@
     const field = id => document.querySelector('#' + id);
     const rowHTML = (dish, signed) => `<li class="mn-dish">
         ${signed ? `<span class="dish-round" aria-hidden="true">${image('resimages/' + dish.image + '.webp')}</span>` : ''}
-        <div class="mn-top">${signed ? '' : mark(dietOf(dish))}<h3 class="mn-name">${e(dish.name)}</h3><span class="mn-price">${dish.price == null ? 'Ask for price' : amount(dish.price)}</span></div>
+        <div class="mn-top">${signed ? '' : mark(dietOf(dish))}<h3 class="mn-name">${title(dish)}</h3><span class="mn-price">${dish.price == null ? 'Ask for price' : amount(dish.price)}</span></div>
         ${dish.description || dish.ingredients?.length ? `<p class="mn-text">${e(dish.description || dish.ingredients.join(', '))}</p>` : ''}
         ${signed ? '' : `<p class="mn-facts">${facts(dish)}</p>`}
         <div class="mn-acts">

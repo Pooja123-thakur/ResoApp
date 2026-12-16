@@ -75,6 +75,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .hero-name{grid-area:1/1;z-index:3;align-self:end;width:45%;padding:0 24px var(--foot) var(--edge);color:var(--on-paper);pointer-events:none;transition:translate var(--sweep),color var(--sweep)}
 .hero.is-left .hero-name{translate:55cqw 0}
 .hero-name h1{margin:0;font:400 clamp(25px,2.1vw,34px)/1.1 var(--f-d)}
+.hero-name .palace-script{font-size:1.55em;line-height:.7;color:inherit}
 .hero-name p{margin:5px 0 0;max-width:34ch;font-size:16px;line-height:1.4}
 
 .hs{
@@ -93,6 +94,11 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .hs-words p{margin:0;max-width:38ch;font-size:clamp(17px,1.35vw,21px);line-height:1.42;text-wrap:balance}
 .hs-line{display:block;overflow:hidden;padding:.06em .06em .16em;margin-bottom:-.16em}
 .hs-line>span{display:block}
+/* the tall P of the logo hand needs headroom inside the masked line, and takes the colour of whichever side it crosses */
+.hs-line:has(.palace-script){padding-top:.24em;margin-top:-.18em}
+.hs-words .palace-script{color:inherit}
+/* The script leans into the next word, so a name that opens a heading gets a little room. */
+#palaceGalleryTitle .palace-script{margin-right:.1em}
 .hs-words.is-lit{z-index:2;color:#fff5e7;pointer-events:none}
 .hs-photo,.hs-words.is-lit{clip-path:inset(-20% var(--pr) -20% var(--pl))}
 .hs-photo{position:absolute;inset:0;z-index:1;overflow:hidden}
@@ -225,7 +231,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
   grid-template-areas:"head stage" "feat stage" "nav stage";align-content:center;column-gap:clamp(20px,4vw,72px);row-gap:clamp(16px,3svh,34px)
 }
 .sig-head{grid-area:head;align-self:end}
-.sig-head .display{margin-top:8px;font-size:clamp(40px,min(5.6vw,10svh),84px)}
+.sig-name{margin:0;font-size:clamp(38px,3.5vw,56px);line-height:1}
+.sig-head .display{margin-top:4px;font-size:clamp(40px,min(5.6vw,10svh),84px)}
 .sig-feat{grid-area:feat;min-height:262px;padding-top:clamp(14px,2.4svh,24px);border-top:1px solid var(--line)}
 .sig-nav{grid-area:nav;align-self:start;display:flex;align-items:center;gap:12px;min-width:0}
 .is-pinned .sig-pin{position:sticky;top:0;height:100svh;display:grid;align-items:center;padding-block:calc(var(--hdr-h,120px) - var(--util-h,0px)) var(--bar)}
@@ -417,6 +424,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
   overflow:auto;overscroll-behavior:contain;border:1px solid #98734e;border-radius:19px;outline:1px solid #a47b515e;outline-offset:-9px;
   background:radial-gradient(ellipse at 50% 0,#4c2031,#231116 74%);color:#fff4e8;box-shadow:0 26px 80px #13070a99
 }
+.gift-popup .palace-script{color:var(--gift-gold)}
 .gift-popup[open]{animation:gift-popup-enter .31s var(--ease) both}
 .gift-popup::backdrop{background:#10070bc2}
 :root:has(.gift-popup[open]){overflow:hidden}

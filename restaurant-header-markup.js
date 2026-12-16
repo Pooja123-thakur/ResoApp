@@ -1,12 +1,15 @@
 /* The homepage header and its dialogs are also used on service pages. */
 
-const restaurantNavIcon = name => `<svg class="ico nav-ico" aria-hidden="true"><use href="#i-nav-${name}"/></svg>`;
+const restaurantIcon = id => `<svg class="ico nav-ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const restaurantNavIcon = name => restaurantIcon('nav-' + name);
+/* In main headings the Palace's name is written the way the logo writes it. Takes text that is already escaped. */
+window.palaceScript = text => text.replace(/\b(?:India )?Palace\b/, '<span class="palace-script">$&</span>');
 
-/* The site menu: the food categories as plates, then every page in plain lists. */
+/* The site menu: the food categories as plates, then every page in plain lists. Every link in the lists has an icon. */
 window.restaurantSiteMenu = ({ servicePage = '', home = '' } = {}) => {
   const R = window.Restaurant;
   const at = view => servicePage === view ? ' aria-current="page"' : '';
-  const page = (view, label, attrs = '', icon = '') => `<li><a href="restaurant.html?view=${view}"${at(view)} ${attrs}>${icon ? restaurantNavIcon(icon) : ''}${label}</a></li>`;
+  const page = (view, label, icon, attrs = '') => `<li><a href="restaurant.html?view=${view}"${at(view)} ${attrs}>${restaurantIcon(icon)}${label}</a></li>`;
   const pass = 'data-rpx-pass', branch = R.branch || {};
   const plates = [['signature', ['Signatures']], ...Object.entries(R.data.categories).filter(([id]) => R.menuFor().some(dish => dish.category === id))]
     .map(([id, [name]], i) => `<li style="--i:${i}"><a href="restaurant.html?view=menu&amp;category=${id}" ${servicePage ? '' : `data-open-menu data-cat="${id}" aria-haspopup="dialog"`} ${pass}>${R.categoryPhoto(id)}<span>${name.replace('&', '&amp;')}</span></a></li>`).join('');
@@ -18,13 +21,13 @@ window.restaurantSiteMenu = ({ servicePage = '', home = '' } = {}) => {
     </section>
     <div class="site-menu-lists">
       <section style="--i:7" aria-labelledby="siteMenuEvents"><h2 id="siteMenuEvents">Celebrate</h2><ul>
-        ${page('celebrate', 'Build your celebration', pass)}${page('banquets', 'Banquets &amp; Events', '', 'banquets')}${page('ballroom', 'Ballroom Packages', pass)}${page('decor', 'Décor Packages', pass)}${page('catering', 'Catering', '', 'catering')}${page('my-events', 'My Royal Events', pass)}</ul></section>
+        ${page('celebrate', 'Build your celebration', 'nav-celebrate', pass)}${page('banquets', 'Banquets &amp; Events', 'nav-banquets')}${page('ballroom', 'Ballroom Packages', 'nav-ballroom', pass)}${page('decor', 'Décor Packages', 'nav-decor', pass)}${page('catering', 'Catering', 'nav-catering')}${page('my-events', 'My Royal Events', 'nav-my-events', pass)}</ul></section>
       <section style="--i:8" aria-labelledby="siteMenuOffers"><h2 id="siteMenuOffers">Offers</h2><ul>
-        ${page('offers', 'Offers', '', 'offers')}<li><a href="${servicePage ? 'restaurant.html?view=offers#offers-combos' : '#combo-meals'}" ${pass}>Combo Meals</a></li>${page('events', 'Events', '', 'events')}${page('rewards', 'Rewards', '', 'rewards')}${page('gift-cards', 'Gift Cards', '', 'gift-cards')}</ul></section>
+        ${page('offers', 'Offers', 'nav-offers')}<li><a href="${servicePage ? 'restaurant.html?view=offers#offers-combos' : '#combo-meals'}" ${pass}>${restaurantNavIcon('combos')}Combo Meals</a></li>${page('events', 'Events', 'nav-events')}${page('rewards', 'Rewards', 'nav-rewards')}${page('gift-cards', 'Gift Cards', 'nav-gift-cards')}</ul></section>
       <section style="--i:9" aria-labelledby="siteMenuTable"><h2 id="siteMenuTable">Dine</h2><ul>
-        ${page('reservations', 'Reserve a table', '', 'reservations')}${branch.orderUrl ? `<li><a href="${branch.orderUrl}" data-order-link ${pass}>Order online</a></li>` : ''}${R.data.drinks ? `<li><a href="${R.data.drinks}" target="_blank" rel="noopener" ${pass}>Drink Menu</a></li>` : ''}</ul></section>
+        ${page('reservations', 'Reserve a table', 'nav-reservations')}${branch.orderUrl ? `<li><a href="${branch.orderUrl}" data-order-link ${pass}>${restaurantIcon('delivery')}Order online</a></li>` : ''}${R.data.drinks ? `<li><a href="${R.data.drinks}" target="_blank" rel="noopener" ${pass}>${restaurantNavIcon('drinks')}Drink Menu</a></li>` : ''}</ul></section>
       <section style="--i:10" aria-labelledby="siteMenuVisit"><h2 id="siteMenuVisit">Visit</h2><ul>
-        ${page('contact', 'Contact us')}${page('locations', 'Find a location')}${page('help', 'Restaurant help')}${page('about', 'Our story')}<li><a href="${branch.careersUrl || R.data.careers}" target="_blank" rel="noopener" ${pass}>Careers</a></li></ul></section>
+        ${page('contact', 'Contact us', 'phone')}${page('locations', 'Find a location', 'pin')}${page('help', 'Restaurant help', 'nav-help')}${page('about', 'Our story', 'nav-story')}<li><a href="${branch.careersUrl || R.data.careers}" target="_blank" rel="noopener" ${pass}>${restaurantNavIcon('careers')}Careers</a></li></ul></section>
     </div>
   </nav>`;
 };
@@ -159,6 +162,8 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
     <feFlood flood-color="#f4d18a"/>
     <feComposite in2="header-logo-alpha" operator="in"/>
   </filter>
+  <linearGradient id="crown-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf5e" stop-opacity=".62"/><stop offset="1" stop-color="#ffcf5e" stop-opacity="0"/></linearGradient>
+  <symbol id="i-crown" viewBox="0 0 48 40"><path fill="currentColor" fill-rule="evenodd" d="M8.6 28.6C7.8 22.8 6 17.4 3.6 13C6 16.8 8.6 19.2 11.6 19.8C13 16.4 13.3 12.2 13 8C14.2 12.6 16 16.6 19 18C21.6 14.6 23.4 10 24 4.6C24.6 10 26.4 14.6 29 18C32 16.6 33.8 12.6 35 8C34.7 12.2 35 16.4 36.4 19.8C39.4 19.2 42 16.8 44.4 13C42 17.4 40.2 22.8 39.4 28.6Q24 32.6 8.6 28.6ZM15.2 22.4L16.9 25L15.2 27.6L13.5 25ZM32.8 22.4L34.5 25L32.8 27.6L31.1 25ZM8.9 30.9Q24 34.9 39.1 30.9L38.6 35.8Q24 39.8 9.4 35.8ZM13.45 34.3a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM18.25 35.1a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM23.05 35.4a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM27.85 35.1a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM32.65 34.3a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0z"/><path fill="currentColor" d="M1.8 11.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM11.1 6.6a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM21.6 3.2a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0zM33.1 6.6a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM42.6 11.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/><path fill="url(#crown-light)" fill-rule="evenodd" d="M8.6 28.6C7.8 22.8 6 17.4 3.6 13C6 16.8 8.6 19.2 11.6 19.8C13 16.4 13.3 12.2 13 8C14.2 12.6 16 16.6 19 18C21.6 14.6 23.4 10 24 4.6C24.6 10 26.4 14.6 29 18C32 16.6 33.8 12.6 35 8C34.7 12.2 35 16.4 36.4 19.8C39.4 19.2 42 16.8 44.4 13C42 17.4 40.2 22.8 39.4 28.6Q24 32.6 8.6 28.6ZM15.2 22.4L16.9 25L15.2 27.6L13.5 25ZM32.8 22.4L34.5 25L32.8 27.6L31.1 25ZM8.9 30.9Q24 34.9 39.1 30.9L38.6 35.8Q24 39.8 9.4 35.8ZM13.45 34.3a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM18.25 35.1a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM23.05 35.4a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM27.85 35.1a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM32.65 34.3a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0z"/><path fill="url(#crown-light)" d="M1.8 11.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM11.1 6.6a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM21.6 3.2a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0zM33.1 6.6a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM42.6 11.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/><path fill="#a8143f" d="M24 18.6L27 23.4L24 28.2L21 23.4Z"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.2 8.5h13.6l-1 11.5H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
@@ -179,6 +184,15 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
   <symbol id="i-nav-rewards" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.3-2 7 5.5-2.6 5.5 2.6-2-7M10 9l1.2 1.2L14 7.5"/></symbol>
   <symbol id="i-nav-gift-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 12h18M12 7v13m0-13H9a2 2 0 1 1 2-2c0 1 1 2 1 2Zm0 0h3a2 2 0 1 0-2-2c0 1-1 2-1 2Z"/></symbol>
   <symbol id="i-nav-reservations" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 6 2 2 4-4"/></symbol>
+  <symbol id="i-nav-celebrate" viewBox="0 0 24 24"><path d="M3 20.5h18M5 20.5V13h14v7.5M5 16.2c1.2 1.3 2.3 1.3 3.5 0 1.2 1.3 2.3 1.3 3.5 0 1.2 1.3 2.3 1.3 3.5 0 1.2 1.3 2.3 1.3 3.5 0M12 13V9m0-2.2c-1.5-1.3-.6-2.5 0-3.8.6 1.3 1.5 2.5 0 3.8Z"/></symbol>
+  <symbol id="i-nav-ballroom" viewBox="0 0 24 24"><path d="M12 3v17.5M10 20.5h4M2.8 10.5h4m10.4 0h4M4.8 10.5c0 4.2 3 6 7.2 6s7.2-1.8 7.2-6M4.8 7.8V6m14.4 1.8V6"/></symbol>
+  <symbol id="i-nav-decor" viewBox="0 0 24 24"><path d="M12 13c-3.3 0-5-2-5-5V4l2.7 2L12 3l2.3 3L17 4v4c0 3-1.7 5-5 5Zm0 0v8c-.5-2.8-2.5-4.2-5.5-4.2M12 21c.5-2.8 2.5-4.2 5.5-4.200"/></symbol>
+  <symbol id="i-nav-my-events" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 2.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></symbol>
+  <symbol id="i-nav-combos" viewBox="0 0 24 24"><circle cx="8.5" cy="14" r="6.5"/><circle cx="8.5" cy="14" r="3"/><path d="M17 7h5l-.8 13.5h-3.4zM17.3 11h4.4M19.5 7l1-4"/></symbol>
+  <symbol id="i-nav-drinks" viewBox="0 0 24 24"><path d="M4 4h16l-8 9zM6.7 7h10.6M12 13v7.5M8 20.5h8"/></symbol>
+  <symbol id="i-nav-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.5a2.7 2.7 0 1 1 4 2.4c-.9.5-1.3 1-1.3 1.9m0 2.9v.2"/></symbol>
+  <symbol id="i-nav-story" viewBox="0 0 24 24"><path d="m4.8 15.5-1.8-8.5 5 3.5 4-5.5 4 5.5 5-3.5-1.8 8.5zM5 19h14"/></symbol>
+  <symbol id="i-nav-careers" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12.5h18m-9-1v2"/></symbol>
 </svg>`);
 
   const storageKey = 'royal-india-header-layout';

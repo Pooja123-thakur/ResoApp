@@ -31,7 +31,9 @@
 .site-menu-lists h2{margin-bottom:5px;font:600 15px/1.4 var(--f-b);color:var(--gold)}
 .site-menu-lists a{display:inline-flex;align-items:center;min-height:38px;color:var(--text);font:400 20px/1.15 var(--f-d);background:linear-gradient(var(--gold),var(--gold)) 0 calc(50% + 14px)/0 1px no-repeat;transition:background-size .45s var(--ease),color .2s}
 .site-menu-lists a:is(:hover,:focus-visible,[aria-current]){color:var(--wine);background-size:100% 1px}
-.site-menu :is(.site-menu-food>header,.site-menu-lists) a{gap:7px}
+.site-menu-food>header a{gap:7px}
+.site-menu-lists a{gap:11px}
+.site-menu-lists .nav-ico{flex:none;width:20px;height:20px;color:var(--gold)}
 .site-menu-foot,.drawer .site-menu-foot{
   display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;margin-top:auto;padding-block:8px 18px;border-top:1px solid var(--line);color:var(--text-muted);font:500 15px/1.4 var(--f-b)
 }
@@ -117,7 +119,6 @@
 .mn-facts{grid-area:facts;display:flex;flex-wrap:wrap;gap:1px 14px;margin:-4px 0 5px;padding-inline-start:var(--in);color:var(--text-muted);font-size:15px;line-height:1.45}
 .mn-text+.mn-facts{margin-top:-3px}
 .mn-facts:empty{display:none}
-.mn-house{color:var(--gold);font-weight:600}
 .mn-sample{font-weight:600}
 .mn-acts{grid-area:acts;display:grid;grid-template-columns:auto 132px;align-items:center;align-self:start;gap:0 14px;min-height:44px}
 .mn-acts button{min-height:44px;font:600 15px/1.15 var(--f-b);transition:color .2s,background-color .2s}
@@ -144,6 +145,27 @@
   .mn-rail small{margin-inline-start:auto}
 }
 @container mn (min-width:1240px){.mn-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- A signature dish wears the crown on its first letter ----------
+   The crown is measured from the letter: capitals stand .7em above the line, and the line sits .28em above the foot of the box. */
+.crowned{position:relative;white-space:nowrap}
+.dish-crown{
+  position:absolute;left:50%;bottom:.975em;width:var(--wear,.84em);height:calc(var(--wear,.84em) * .8333);margin-left:calc(var(--wear,.84em) * -.5);
+  color:var(--gold);stroke:none;pointer-events:none;rotate:-11deg;transform-origin:50% 100%
+}
+.mn-name .dish-crown{--wear:1.02em}
+:is(.bk-info,.bk-shot) .dish-crown{color:var(--champagne)}
+/* headroom, so the crown clears whatever stands above the name */
+:is(.sf-name,.bi-hero h3,.bk-shot h3,#detailTitle):has(.crowned){padding-top:.52em}
+.mn-signed .mn-name:has(.crowned){padding-top:.42em}
+@media(max-width:1000px){.bk-shot figcaption h3:has(.crowned){margin-inline-start:-.3em;padding-inline-start:.3em}}
+@container mn (max-width:600px){.mn-list:not(.mn-signed) .mn-dish:has(.crowned){padding-top:14px}}
+/* It is set on the name as the dish arrives */
+@keyframes crown-set{from{opacity:0;translate:0 -.6em;rotate:18deg}60%{opacity:1}}
+.sig-feat.swap .dish-crown{animation:crown-set .8s .35s var(--ease) both}
+.mn-dish.is-on .dish-crown,.bk-info .dish-crown{animation:crown-set .7s var(--ease) both}
+:root[data-motion="off"] .dish-crown{animation:none!important}
+@media(prefers-reduced-motion:reduce){.dish-crown{animation:none!important}}
 
 /* ---------- The menu page ---------- */
 .mn-allergen-note{margin:6px 0 0;line-height:1.5}
