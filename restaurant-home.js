@@ -475,7 +475,7 @@
       : 'App downloads are currently unavailable.';
     const panel = $('#appOrderingQr');
     const qr = branch?.orderQr;
-    panel.hidden = appStatus.hidden || !qr?.image || qr.url !== branch.orderUrl || !safeUrl(qr.url);
+    panel.hidden = !qr?.image || qr.url !== branch.orderUrl || !safeUrl(qr.url);
     if (panel.hidden) return;
     panel.querySelector('img:not(.brand-mark)').src = qr.image;
     panel.querySelector('a').href = qr.url;

@@ -30,6 +30,9 @@
     badge.textContent = 'Local configuration preview';
     header.prepend(badge);
   }
+  // On a phone the links are one sliding row: bring this page's link into it
+  const links = header.querySelector('.platform-nav'), here = links?.querySelector('[aria-current]');
+  if (here && links.scrollWidth > links.clientWidth) links.scrollLeft = here.offsetLeft - 24;
   const locationDialog = $('#locationPanel');
   const locationTrigger = $('#locationNav');
   const locationList = $('#locationList');

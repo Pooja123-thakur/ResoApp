@@ -286,7 +286,7 @@
       },
       {
         id: 'holiday-catering', kind: 'limited', enabled: true,
-        title: 'Holiday catering package',
+        title: 'Holiday catering package', figure: '$600',
         description: 'Eight Palace dishes for 20 people, for $600. Made for office lunches, family gatherings and celebrations.',
         headline: ['Holiday parties,', 'catered by the Palace'], image: 'resimages/rip/dishes-wine.webp', detailImage: 'resimages/rip/buffet.webp', cta: 'Plan catering'
       }

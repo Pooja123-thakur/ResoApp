@@ -55,12 +55,10 @@
 
 /* Opening: the paper half of the hero is hung with a trellis made only of the scrollwork.
    It is quietest behind the headline and the name. The photograph slides over it. */
-@property --paper{syntax:"<color>";inherits:true;initial-value:#fdf7ee}
-.hero{--thread:#a67c38;transition:--paper var(--sweep)}
+.hero{--thread:#a67c38}
 :root[data-theme="dark"] .hero{--thread:#ecc069}
-.hero-stage{transition:none}
 .hero-stage::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
+  content:"";position:absolute;inset:0;pointer-events:none;will-change:transform;
   background:radial-gradient(46% 56% at 50% 40%,color-mix(in srgb,var(--thread) 20%,transparent) 35%,color-mix(in srgb,var(--thread) 46%,transparent));
   -webkit-mask:var(--scroll-paper) 50% 0/300px 390px;mask:var(--scroll-paper) 50% 0/300px 390px
 }
@@ -86,7 +84,7 @@
 .book-scroll{--scroll-w:min(230px,62%);margin:14px auto}
 
 /* It opens from the middle: on arrival for page openings, as it comes into view further down */
-@keyframes scroll-open{from{clip-path:inset(0 50%);opacity:0}}
+@keyframes scroll-open{from{opacity:0;scale:.55 1}}
 @media(prefers-reduced-motion:no-preference){
   :root:not([data-motion="off"]) .sx-hero-copy::before,
   :root:not([data-motion="off"]) .careers-hero-copy::before,

@@ -1,0 +1,25 @@
+/* Two round buttons, bottom left: to the top of the page and to the foot of it.
+   Each shows only when there is somewhere to go. They stand aside for the menu, the chat, windows and the welcome note. */
+.ends{
+  position:fixed;z-index:52;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(var(--connect-bar-height,0px) + 18px);
+  display:grid;gap:8px;transition:opacity .35s,translate .5s cubic-bezier(.16,1,.3,1),visibility 0s
+}
+.ends button{
+  display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#4a0b1f;color:#ecc069;cursor:pointer;
+  box-shadow:0 0 0 1px #ecc069,0 12px 24px -10px #1c0610b3;transition:opacity .35s,translate .5s cubic-bezier(.16,1,.3,1),background-color .25s,color .25s,visibility 0s
+}
+.ends button:hover{background:#ecc069;color:#2b0a15}
+.ends button:focus-visible{outline:2px solid #ecc069;outline-offset:4px}
+.ends svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ends svg g{transition:translate .35s cubic-bezier(.16,1,.3,1)}
+.ends [data-end="top"]:hover g{translate:0 -2px}
+.ends [data-end="foot"]:hover g{translate:0 2px}
+.ends button.is-off{opacity:0;visibility:hidden;translate:0 10px;transition-delay:0s,0s,0s,0s,.35s}
+:root:is(.menu-open,.book-open,.chat-open,.rpx-open) .ends,:root:has(dialog[open],.welcome.is-on) .ends{opacity:0;visibility:hidden;translate:-14px 0;transition-delay:0s,0s,.35s}
+.has-ev-bar .ends{bottom:calc(var(--connect-bar-height,0px) + 96px)}
+@media(max-width:1000px){html:has(.ev-builder) .ends{bottom:calc(var(--connect-bar-height,0px) + 82px)}}
+/* On a phone the chat greeting reaches this side, so the buttons move above it */
+@media(max-width:700px){:root:has(.chat-hello:not([hidden])) .ends{bottom:calc(var(--connect-bar-height,0px) + 100px)}}
+@media(max-width:600px){.ends{left:12px}.ends button{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.ends,.ends *{transition-duration:.01ms!important}}
+@media print{.ends{display:none}}

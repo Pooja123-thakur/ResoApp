@@ -30,7 +30,7 @@ window.PalaceHero = (() => {
     const table = (R.feastsFor?.(branch) || []).find(item => item.id === id);
     if (!table) return null;
     return { key: id, wall, figure: money(table.price), title: table.title, lines: lines(table.serves, money(table.price)), copy: table.line,
-      note: table.saving ? `<s>${money(table.menuPrice)}</s> on the menu. You save ${money(table.saving)}.` : `Feeds ${e(table.serves)}.`,
+      unit: 'for ' + table.serves, note: table.saving ? `<s>${money(table.menuPrice)}</s> on the menu. You save ${money(table.saving)}.` : `Feeds ${e(table.serves)}.`,
       image: 'resimages/' + table.image + '.webp', detail,
       action: `<button type="button" class="btn btn-solid" data-hero-feast="${e(id)}">Add to bag</button>` + more('See what’s in it', '#hundredTables', `data-rpx-pass data-hero-table="${e(id)}"`) };
   }
@@ -110,6 +110,18 @@ window.PalaceHero = (() => {
   let slides = [], index = 0, print = '', stopped = false, photoLeft = false, bagTimer;
   const hero = stage?.closest('.hero');
 
+  /* index.html dresses these slides with palace-candle.css, which always has a line under the headline.
+     The other layouts in palace-heroes.js also use the offer's name and price on their own, and the second picture large. */
+  const looks = Boolean(hero?.hasAttribute('data-look')), trying = Boolean(hero?.hasAttribute('data-look-picker'));
+  const firstSentence = text => /^.*?[.!?](?=\s|$)/.exec(text || '')?.[0] || '';
+  function parts(slide) {
+    const [, before = '', big = slide.figure || '', after = ''] = /^(From )?(\$[\d,.]+|\d+%)(.*)$/.exec(slide.figure || '') || [];
+    const unit = after.trim() || slide.unit || '';
+    return `${big ? `<p class="hs-figure" aria-hidden="true" style="--m:${big.length}">${before ? `<small>${e(before.trim())}</small>` : ''}<b>${e(big)}</b>${unit ? `<small>${e(unit)}</small>` : ''}</p>` : ''}
+      <p class="hs-name" aria-hidden="true">${e(slide.short || slide.title)}</p>
+      <div class="hs-second"><img src="${e(slide.detail)}" alt="" loading="lazy" decoding="async"></div>`;
+  }
+
   // Set twice: in ink on the paper, then in light letters that show only over the photograph.
   // Where the page writes the name as the logo does, the headlines do too.
   const named = document.querySelector('#house .palace-script') ? window.palaceScript : text => text;
@@ -128,18 +140,19 @@ window.PalaceHero = (() => {
     index = Math.max(0, slides.findIndex(slide => slide.key === current));
     stage.innerHTML = slides.map((slide, i) => {
       const focus = slide.focus ? ` style="object-position:${slide.focus}"` : '';
-      return `<article class="hs" style="--wall-now:${slide.wall};--n:${Math.max(...slide.lines.map(line => line.length))}" role="group" aria-label="Offer ${i + 1} of ${slides.length}" inert>
+      return `<article class="hs" style="--wall-now:${slide.wall};--i:${i};--n:${Math.max(...slide.lines.map(line => line.length))}" role="group" aria-label="Offer ${i + 1} of ${slides.length}" inert>
       <div class="hs-words"><h2>${words(slide)}</h2>${slide.copy ? `<p>${e(slide.copy)}</p>` : ''}</div>
       <div class="hs-photo"><img src="${e(slide.image)}" alt="" width="800" height="800"${focus}${i ? '' : ' fetchpriority="high"'} decoding="async"></div>
-      <div class="hs-words is-lit" aria-hidden="true"><div class="hs-h">${words(slide)}</div>${slide.copy ? `<p>${e(slide.copy)}</p>` : ''}</div>
+      <div class="hs-lit" aria-hidden="true"><div class="hs-words is-lit"><div class="hs-h">${words(slide)}</div>${slide.copy ? `<p>${e(slide.copy)}</p>` : ''}</div></div>
       <div class="hs-card">
-        <span class="hs-thumb"><img src="${e(slide.detail)}" alt="" width="800" height="800" decoding="async"></span>
-        <div class="hs-about"><h3>${e(slide.title)}</h3>${slide.note ? `<p>${slide.note}</p>` : ''}<div class="hs-actions">${slide.action}</div></div>
-      </div>
+        <span class="hs-thumb"><img src="${e(slide.detail)}" alt="" width="800" height="800"${looks ? ' loading="lazy"' : ''} decoding="async"></span>
+        <div class="hs-about"><h3>${e(slide.title)}</h3>${slide.note ? `<p>${slide.note}</p>` : looks && slide.copy ? `<p class="is-spare">${e(firstSentence(slide.copy))}</p>` : ''}<div class="hs-actions">${slide.action}</div></div>
+      </div>${trying ? parts(slide) : ''}
     </article>`;
     }).join('');
-    rail.innerHTML = slides.map((slide, i) => `<li><button type="button" data-hero-go="${i}" aria-controls="offerStage"><img src="${e(slide.image)}" alt="" width="52" height="52"${slide.focus ? ` style="object-position:${slide.focus}"` : ''}>
+    rail.innerHTML = slides.map((slide, i) => `<li style="--i:${i}"><button type="button" data-hero-go="${i}" aria-controls="offerStage"><img src="${e(slide.image)}" alt="" width="52" height="52"${slide.focus ? ` style="object-position:${slide.focus}"` : ''}>
       <span><strong>${e(slide.short || slide.title)}</strong>${slide.figure ? `<small>${e(slide.figure)}</small>` : ''}</span><i class="hs-time" aria-hidden="true"></i></button></li>`).join('');
+    hero.style.setProperty('--count', slides.length);
     railShell.hidden = slides.length < 2;
     show(index);
   }
@@ -154,6 +167,13 @@ window.PalaceHero = (() => {
     [...stage.children].forEach((slide, i) => {
       slide.classList.toggle('is-out', i === from && from !== index);
       slide.classList.toggle('is-on', i === index);
+      if (looks) {
+        // How far this offer is from the one on show, going the short way round
+        const half = Math.floor(slides.length / 2);
+        slide.style.setProperty('--d', (i - index + half + slides.length) % slides.length - half);
+        slide.classList.toggle('is-before', slides.length > 2 && i === (index - 1 + slides.length) % slides.length);
+        slide.classList.toggle('is-after', slides.length > 1 && i === (index + 1) % slides.length);
+      }
       slide.inert = i !== index;
     });
     [...rail.children].forEach((item, i) => {
@@ -214,5 +234,5 @@ window.PalaceHero = (() => {
     }, { passive: true });
     new IntersectionObserver(([entry]) => railShell.classList.toggle('is-away', !entry.isIntersecting)).observe(stage);
   }
-  return { paint };
+  return { paint, step: by => show(index + by, true) };
 })();

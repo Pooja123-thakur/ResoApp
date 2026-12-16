@@ -1,0 +1,96 @@
+/* The homepage opening, "Candlelight": each offer's photograph glows out of a dark room in that offer's own colour,
+   on the right for one offer and on the left for the next. palace-hero.js fills it; only transforms and opacity move.
+   .hero.lk marks this layout, .is-night its dark wall. The base rules for the stage are in palace.css.
+   The nine other layouts that were tried are kept in palace-heroes.css and palace-heroes.js, which no page loads.
+   To try them again, load both in index.html and put data-look-picker on the .hero section. */
+
+/* ---------- The words, the buttons and the list of offers ---------- */
+/* The room is dark in both the light and the dark theme, so its words are always light.
+   --title is the small gold line above the headline. --halo lifts the words off the photograph. */
+.hero.lk{--gap:clamp(10px,1.9svh,20px);--title:color-mix(in srgb,var(--champagne) 66%,#fff5e7);--halo:0 1px 3px #14060acc,0 0 18px #14060a99;transition:none}
+/* Dark walls: the offer's own colour, deepened */
+.hero.lk.is-night{--paper:color-mix(in srgb,var(--wall-now,var(--wine)) 72%,#10050a);--on-paper:#fff5e7;--thread:#ecc069}
+.hero.lk .hero-stage{min-height:min(560px,calc(100svh - 240px));transition:background-color .9s linear}
+.hero.lk .hero-stage::before{opacity:.34}
+.hero.lk .hero-name{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);translate:none}
+
+.hero.lk .hs{--col:44cqw;padding:0;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;justify-items:start;color:var(--on-paper)}
+.hero.lk :is(.hs-card,.hs-about){display:contents}
+.hero.lk :is(.hs-thumb,.hs-lit){display:none}
+.hero.lk .hs-words p{display:none}
+.hero.lk .hs-about h3{grid-row:2;margin:0;color:var(--title);font:400 clamp(22px,1.8cqw,29px)/1.2 var(--f-d)}
+.hero.lk .hs :is(h3,h2,.hs-about p,.offer-action){text-shadow:var(--halo)}
+.hero.lk .hs-words:not(.is-lit){grid-area:3/1;display:block;margin-top:calc(var(--gap) * .5);padding:0;color:inherit;text-align:inherit}
+.hero.lk .hs-words h2{font-size:clamp(34px,min(calc(var(--col) * 1.86 / var(--n)),13svh),104px);line-height:1.05;text-wrap:balance}
+.hero.lk .hs-about p{grid-row:4;max-width:40ch;margin:var(--gap) 0 0;color:inherit;font-size:clamp(18px,1.3cqw,21px);font-weight:500;line-height:1.4;text-wrap:balance}
+.hero.lk .hs-about p s{opacity:.8}
+.hero.lk .hs-actions{grid-row:5;gap:4px 24px;margin:var(--gap) 0 0;padding:0}
+.hero.lk .hs-actions .btn-solid{min-height:50px;padding:8px 26px;border-radius:2px;font-size:17px}
+.hero.lk .hs-actions .offer-action{color:inherit;font-size:17px;font-weight:600}
+.hero.lk .hs-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.hero.lk .hs-photo::after{display:none}
+.hero.lk.is-night .btn-solid{background:var(--champagne);border-color:var(--champagne);color:#1c0a11}
+.hero.lk.is-night .btn-solid:hover{background:#fff5e7;border-color:#fff5e7;color:#1c0a11}
+
+/* Arrivals and departures: words rise one after another, what leaves fades */
+.hero.lk .hs-photo,.hero.lk .hs-photo img{animation:none}
+.hero.lk .is-on .hs-about h3{animation:fade-up .8s .2s var(--ease) both}
+.hero.lk .is-on .hs-line>span{animation:hs-up .95s calc(.28s + var(--l) * .1s) cubic-bezier(.16,1,.3,1) both}
+.hero.lk .is-on .hs-about p{animation:fade-up .8s .55s var(--ease) both}
+.hero.lk .is-on .hs-actions{animation:fade-up .8s .65s var(--ease) both}
+.hero.lk .is-out :is(h3,.hs-about p,.hs-actions,.hs-words){animation:hs-fade .28s both}
+.hero.lk .is-out .hs-line>span{animation:none}
+@keyframes lk-in{from{opacity:0}}
+@keyframes lk-zoom{from{scale:1.09}}
+
+/* The offers underneath, as one quiet line of names */
+.hero.lk .hero-rail{padding:0 var(--edge);border:0;background:var(--bg);gap:clamp(16px,2.4cqw,36px)}
+.hero.lk .hero-rail ol{gap:clamp(12px,1.6cqw,24px);grid-auto-columns:minmax(118px,1fr)}
+.hero.lk .hero-rail li button{display:block;min-height:68px;padding:13px 0 10px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--text)}
+.hero.lk .hero-rail li img{display:none}
+.hero.lk .hero-rail strong{font:400 19px/1.15 var(--f-d)}
+.hero.lk .hero-rail small{font-size:16px;line-height:1.25}
+.hero.lk .hero-rail li button:hover{background:none;color:var(--wine)}
+.hero.lk .hero-rail li button[aria-current]{background:none;color:var(--wine)}
+.hero.lk .hero-rail button[aria-current] small{color:var(--gold)}
+.hero.lk .hero-rail .hs-time{inset:-1px 0 auto;height:3px;background:var(--gold)}
+.hero.lk .hero-rail-controls{border:0;background:none;padding:0}
+.hero.lk.is-night .hero-rail{background:#1c0a11;--line:#ecc06952;--text:#fff5e7;--wine:#ecc069;--gold:#ecc069;--text-muted:#e0c9c1;--rose:#ffffff1c}
+
+/* ---------- The photograph ---------- */
+.lk[data-look="candle"]{--deep:color-mix(in srgb,var(--wall-now,var(--wine)) 38%,#0e0408)}
+.hero.lk.is-night[data-look="candle"]{--paper:var(--deep)}
+.lk[data-look="candle"] .hero-stage::before{display:none}
+.lk[data-look="candle"] .hs{--col:52cqw;grid-template-rows:1fr auto auto auto auto;padding:30px var(--edge) clamp(28px,6svh,64px)}
+.lk[data-look="candle"] .hs.is-left{justify-items:end;text-align:end}
+.lk[data-look="candle"] .hs-words h2{font-size:clamp(36px,min(calc(var(--col) * 1.86 / var(--n)),15svh),116px)}
+.lk[data-look="candle"] .is-left .hs-actions{justify-content:flex-end}
+.lk[data-look="candle"] .hs-photo{inset:0 0 0 auto;width:64cqw;z-index:-1}
+.lk[data-look="candle"] .is-left .hs-photo{inset:0 auto 0 0}
+/* Shade in the room's own colour, painted once: cheaper than masking a moving picture */
+.lk[data-look="candle"] .hs-photo::after{display:block;inset:-1px;background:linear-gradient(to right,var(--fade),transparent 72%),linear-gradient(to top,var(--fade) 4%,transparent 66%)}
+.lk[data-look="candle"] .hs{--fade:color-mix(in srgb,var(--wall-now,var(--wine)) 38%,#0e0408)}
+.lk[data-look="candle"] .is-left .hs-photo::after{background:linear-gradient(to left,var(--fade),transparent 72%),linear-gradient(to top,var(--fade) 4%,transparent 66%)}
+.lk[data-look="candle"] .is-on .hs-photo{animation:lk-in 1.4s linear both}
+.lk[data-look="candle"] .is-on .hs-photo img{animation:lk-zoom 8s cubic-bezier(.16,.8,.3,1) both}
+.lk[data-look="candle"] .is-out .hs-photo{animation:hs-fade .9s linear both}
+
+/* ---------- Phones and small tablets: picture first, then the words, then the names of the offers ---------- */
+@media(max-width:900px){
+  .hero.lk{--gap:12px}
+  .hero.lk .hero-stage{min-height:0}
+  .hero.lk .hs,.hero.lk .hs.is-left{--col:88cqw;--pic:64cqw;padding:0 var(--content-gutter) 24px;grid-template-rows:var(--pic) auto auto auto auto 1fr;justify-items:start;text-align:start}
+  .hero.lk .hs-words h2{font-size:clamp(31px,min(calc(var(--col) * 1.9 / var(--n)),11cqw),68px)}
+  .hero.lk .hs-about h3{margin-top:20px}
+  .hero.lk .hs-actions{gap:2px 22px}
+  .hero.lk .hero-rail{gap:4px 12px;padding:8px var(--content-gutter) 12px}
+  .hero.lk .hero-rail ol{gap:18px;grid-auto-columns:max-content}
+  .hero.lk .hero-rail li button{min-width:104px;min-height:62px}
+  .hero.lk.is-night .hero-rail-heading{color:#ecc069}
+
+  .hero.lk[data-look="candle"] .hs,.hero.lk[data-look="candle"] .hs.is-left{--pic:78cqw;padding-bottom:26px}
+  .lk[data-look="candle"] .hs .hs-photo,.lk[data-look="candle"] .is-left .hs-photo{inset:0 0 auto;width:100%;height:98cqw}
+  .lk[data-look="candle"] .hs .hs-photo::after{background:linear-gradient(to top,var(--fade) 6%,transparent 66%)}
+  .lk[data-look="candle"] .is-left .hs-actions{justify-content:flex-start}
+  .lk[data-look="candle"] .hs-about h3{margin-top:0}
+}

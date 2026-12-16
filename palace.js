@@ -1078,14 +1078,21 @@
   const stacked = matchMedia('(min-width:901px) and (min-height:620px)');
   const cardStep = () => chambers[0].offsetHeight + (parseFloat(getComputedStyle(deck).rowGap) || 0);
   const roomTop = room => deck.getBoundingClientRect().top + scrollY + chambers.indexOf(room) * cardStep() - parseFloat(getComputedStyle(room).top || 0);
-  function paintChambers() {
-    if (!stacked.matches) return;
+  // Positions are measured when the layout changes, never while scrolling, so a scroll only moves things.
+  const place = { deckTop: 0, deckBottom: 0, step: 1, stick: 0, sigTop: 0, sigRun: 1, view: 1 }, shade = [];
+  function measure() {
     const box = deck.getBoundingClientRect();
-    if (box.bottom < 0 || box.top > innerHeight) return;
-    const step = cardStep(), passed = parseFloat(getComputedStyle(chambers[0]).top || 0) - box.top;
+    place.view = innerHeight; place.deckTop = box.top + scrollY; place.deckBottom = box.bottom + scrollY;
+    place.step = chambers.length ? cardStep() : 1; place.stick = chambers.length ? parseFloat(getComputedStyle(chambers[0]).top) || 0 : 0;
+    place.sigTop = sigSec.offsetTop; place.sigRun = Math.max(1, sigSec.offsetHeight - innerHeight); place.rim = thali.offsetWidth * .36;
+  }
+  function paintChambers(y) {
+    if (!stacked.matches || y > place.deckBottom + place.view || y + place.view * 2 < place.deckTop) return;
+    const passed = place.stick - (place.deckTop - y);
     chambers.forEach((room, index) => {
-      const covered = Math.max(0, Math.min(1, passed / step - index));
-      room.style.setProperty('--covered', index === chambers.length - 1 ? 0 : covered.toFixed(3));
+      const covered = index === chambers.length - 1 ? 0 : Math.round(clamp(passed / place.step - index) * 1000) / 1000;
+      if (shade[index] === covered) return;
+      shade[index] = covered; room.style.setProperty('--covered', covered);
     });
   }
 
@@ -1108,13 +1115,14 @@
     if (!SIG.length || sig.hidden) return;
     const N = SIG.length, f = dwell(sp * (N - 1)), step = Math.PI * 2 / N;
     prog.style.setProperty('--p', sp.toFixed(4));
-    const size = thali.offsetWidth, rim = size * .36;
+    const rim = place.rim;
     plates().forEach((plate, j) => {
       const o = ((j - f + N / 2) % N + N) % N - N / 2, near = Math.min(1, Math.abs(o)), angle = o * step;
       const [x, y] = wide.matches ? [-rim * Math.cos(angle), rim * Math.sin(angle)] : [rim * Math.sin(angle), rim * Math.cos(angle)];
-      plate.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${(1 - near * .52).toFixed(4)})`;
-      plate.style.zIndex = 20 - Math.round(near * 10);
-      plate.firstElementChild.firstElementChild.style.setProperty('--r', (o * -14).toFixed(1) + 'deg');
+      plate.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${(1 - near * .52).toFixed(4)})`;
+      const z = 20 - Math.round(near * 10);
+      if (plate.depth !== z) plate.style.zIndex = plate.depth = z;
+      plate.firstElementChild.firstElementChild.style.rotate = (o * -14).toFixed(2) + 'deg';
     });
     setSig(Math.max(0, Math.min(N - 1, Math.round(f))));
   }
@@ -1122,7 +1130,8 @@
   function frameLoop(now) {
     raf = 0;
     const dt = Math.min(64, now - (last || now - 16.7)); last = now;
-    const k = motionOn() ? 1 - Math.pow(1 - .14, dt / 16.7) : 1;
+    readScroll();
+    const k = motionOn() ? 1 - Math.pow(1 - .12, dt / 16.7) : 1;
     const distance = signatureTarget - signatureProgress;
     const moving = signatureProgress >= 0 && Math.abs(distance) > .0004;
     signatureProgress = moving ? signatureProgress + distance * k : signatureTarget;
@@ -1130,21 +1139,32 @@
     if (moving) raf = requestAnimationFrame(frameLoop); else last = 0;
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frameLoop); };
-  function onScroll() {
-    hdr.classList.toggle('stuck', scrollY > 40);
-    root.classList.toggle('at-top', scrollY < innerHeight * .6);
+  // One reading for each frame drawn, however many scroll events arrive
+  const onScroll = kick, phone = matchMedia('(max-width:700px)'), flags = {};
+  const flag = (el, name, on) => { if (flags[name] !== on) { flags[name] = on; el.classList.toggle(name, on); } };
+  let lastY = scrollY, turnY = scrollY;
+  function readScroll() {
+    const y = scrollY;
+    flag(hdr, 'stuck', y > 40);
+    flag(root, 'at-top', y < place.view * .6);
+    // On a phone the header steps aside on the way down and comes back on the way up
+    if (y !== lastY && (y > lastY) !== (lastY > turnY)) turnY = lastY;
+    if (!phone.matches || y < 160 || hdr.contains(document.activeElement)) flag(hdr, 'is-away', false);
+    else if (y - turnY > 24) flag(hdr, 'is-away', true);
+    else if (turnY - y > 24) flag(hdr, 'is-away', false);
+    lastY = y;
     const pinned = sigPinned();
-    if (pinned !== sig.classList.contains('is-pinned')) sizeSig();
-    signatureTarget = pinned ? clamp((scrollY - sig.offsetTop) / Math.max(1, sig.offsetHeight - innerHeight))
-      : sigManual / Math.max(1, SIG.length - 1);
+    if (pinned !== sig.classList.contains('is-pinned')) { sizeSig(); measure(); }
+    signatureTarget = pinned ? clamp((y - place.sigTop) / place.sigRun) : sigManual / Math.max(1, SIG.length - 1);
     if (pinned) sigManual = Math.round(signatureTarget * (SIG.length - 1));
-    paintChambers();
-    kick();
+    paintChambers(y);
   }
-  const refresh = () => { setHdrH(); sizeSig(); onScroll(); };
+  const refresh = () => { setHdrH(); sizeSig(); measure(); readScroll(); kick(); };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', refresh);
-  new ResizeObserver(() => { setHdrH(); onScroll(); }).observe(hdr);
+  new ResizeObserver(() => { setHdrH(); measure(); kick(); }).observe(hdr);
+  // Photographs and tabs change the height of the page above a section, so its place is taken again
+  new ResizeObserver(() => { measure(); kick(); }).observe(document.body);
   refresh();
   addEventListener('load', refresh);
 

@@ -11,6 +11,8 @@
   --bar:var(--connect-bar-height,0px);
 }
 :root[data-theme="dark"]{--wall-evening:color-mix(in srgb,var(--secondary-accent) 20%,var(--ink))}
+/* Phones: sections sit closer, so the page is a shorter swipe */
+@media(max-width:700px){:root{--section-space:54px}}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;font-synthesis:none}
@@ -53,13 +55,16 @@ button{cursor:pointer;background:none;border:0;padding:0}
 :is(.chamber,.evening) .btn:not(.btn-solid):hover{background:var(--champagne);border-color:var(--champagne);color:var(--ink)}
 
 /* ---------- Reveals: content rises as it comes into view ---------- */
-.reveals [data-rv]{opacity:0;translate:0 36px;transition:opacity .9s var(--ease),translate 1.1s var(--ease)}
+.reveals [data-rv]{opacity:0;translate:0 28px;transition:opacity .8s cubic-bezier(.33,0,.2,1),translate 1.2s cubic-bezier(.16,1,.3,1)}
+.reveals [data-rv]:not(.in){will-change:opacity,translate}
 .reveals [data-rv].in{opacity:1;translate:none}
 :root[data-motion="off"] [data-rv]{opacity:1;translate:none}
 
 /* ---------- Header position ---------- */
-.hdr{transition:translate .4s var(--ease),background-color .4s,box-shadow .4s}
+.hdr{will-change:translate;transition:translate .55s cubic-bezier(.16,1,.3,1),background-color .4s}
 .hdr.stuck:not(:focus-within){translate:0 calc(-1 * var(--util-h,0px))}
+.hdr.is-away:not(:focus-within){translate:0 -101%}
+:root:is(.menu-open,.book-open) .hdr.is-away{translate:0 calc(-1 * var(--util-h,0px))}
 
 /* ---------- Opening: a paper panel slides across and the photograph changes sides ---------- */
 @keyframes fade-up{from{opacity:0;translate:0 18px}}
@@ -79,10 +84,10 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .hero-name p{margin:5px 0 0;max-width:34ch;font-size:16px;line-height:1.4}
 
 .hs{
-  --pl:45%;--pr:0%;--cl:100%;--cr:0%;--shade:rgb(22 9 12/.7),rgb(22 9 12/.56) 60%,rgb(22 9 12/.42) 82%,rgb(22 9 12/.12);
+  --wide:.55;--away:100%;--shade:rgb(22 9 12/.78),rgb(22 9 12/.7) 60%,rgb(22 9 12/.6) 82%,rgb(22 9 12/.2);
   grid-area:1/1;position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;visibility:hidden
 }
-.hs.is-left{--pl:0%;--pr:45%;--cl:0%;--cr:100%}
+.hs.is-left{--away:-100%}
 .hs.is-out{visibility:visible;z-index:1}
 .hs.is-on{visibility:visible;z-index:2}
 .hs-words{
@@ -99,12 +104,21 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .hs-words .palace-script{color:inherit}
 /* The script leans into the next word, so a name that opens a heading gets a little room. */
 #palaceGalleryTitle .palace-script{margin-right:.1em}
-.hs-words.is-lit{z-index:2;color:#fff5e7;pointer-events:none}
-.hs-photo,.hs-words.is-lit{clip-path:inset(-20% var(--pr) -20% var(--pl))}
-.hs-photo{position:absolute;inset:0;z-index:1;overflow:hidden}
-.hs-photo img{position:absolute;inset-block:0;left:var(--pl);width:55%;height:100%;object-fit:cover}
+/* Two windows over the photograph's side: one holds the picture, one the light copy of the headline.
+   The windows slide and what is inside them slides back by the same amount, so the edge travels and the contents hold still. */
+.hs-photo{position:absolute;inset:0 0 0 auto;z-index:1;width:calc(var(--wide) * 100%);overflow:hidden}
+.hs-lit{grid-area:1/1;position:relative;z-index:2;justify-self:end;width:calc(var(--wide) * 100%);overflow:hidden;pointer-events:none}
+.hs-words.is-lit{position:absolute;inset:0 0 0 auto;width:calc(100% / var(--wide));color:#fff5e7}
+.is-left .hs-photo{inset:0 auto 0 0}
+/* new.html sets the same slides as a still card */
+.edition-offers .hs-photo{width:auto}
+.edition-offers .hs-lit{display:none}
+.edition-offers .hs :is(.hs-photo,.hs-photo img){animation:none}
+.is-left .hs-lit{justify-self:start}
+.is-left .hs-words.is-lit{inset:0 auto 0 0}
+.hs-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hs-photo::after{
-  content:"";position:absolute;inset:0 var(--pr) 0 var(--pl);
+  content:"";position:absolute;inset:0;
   background:linear-gradient(to right,var(--shade))
 }
 .is-left .hs-photo::after{background:linear-gradient(to left,var(--shade))}
@@ -126,9 +140,13 @@ button{cursor:pointer;background:none;border:0;padding:0}
 :root[data-theme="dark"] .hs .btn-solid:hover{background:#fff5e7;border-color:#fff5e7}
 
 /* Both photographs keep pace with the paper, so it reads as one panel moving between them. */
-.is-on :is(.hs-photo,.is-lit){animation:hs-open var(--sweep) both}
-.is-out :is(.hs-photo,.is-lit){animation:hs-close var(--sweep) both}
-.is-on .hs-photo img{animation:hs-settle 8.2s cubic-bezier(.16,.8,.3,1) both}
+.is-on :is(.hs-photo,.hs-lit){animation:hs-open var(--sweep) both}
+.is-out :is(.hs-photo,.hs-lit){animation:hs-close var(--sweep) both}
+.is-on .hs-words.is-lit{animation:hs-still-open var(--sweep) both}
+.is-out .hs-words.is-lit{animation:hs-still-close var(--sweep) both}
+.is-on .hs-photo img{animation:hs-back-open var(--sweep) both,hs-settle 8.2s cubic-bezier(.16,.8,.3,1) both}
+.is-out .hs-photo img{animation:hs-back-close var(--sweep) both}
+.hs-photo img,.hs-photo,.hs-lit{backface-visibility:hidden}
 .is-on .hs-line>span{animation:hs-up 1s calc(.42s + var(--l) * .11s) cubic-bezier(.16,1,.3,1) both}
 .is-out .hs-line>span{animation:hs-away .5s calc(var(--l) * .05s) cubic-bezier(.6,0,.9,.4) both}
 .is-on .hs-words p{animation:fade-up .8s .78s var(--ease) both}
@@ -136,8 +154,12 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .is-on .hs-card{animation:hs-card .95s .62s cubic-bezier(.16,1,.3,1) both}
 .is-on .hs-thumb img{animation:hs-settle 1.7s .62s cubic-bezier(.16,.8,.3,1) both}
 .is-out .hs-card{animation:hs-fade .3s both}
-@keyframes hs-open{from{clip-path:inset(-20% var(--cr) -20% var(--cl))}}
-@keyframes hs-close{to{clip-path:inset(-20% var(--cr) -20% var(--cl))}}
+@keyframes hs-open{from{translate:var(--away) 0}}
+@keyframes hs-close{to{translate:var(--away) 0}}
+@keyframes hs-back-open{from{translate:calc(var(--away) * -1) 0}}
+@keyframes hs-back-close{to{translate:calc(var(--away) * -1) 0}}
+@keyframes hs-still-open{from{translate:calc(var(--away) * -1 * var(--wide)) 0}}
+@keyframes hs-still-close{to{translate:calc(var(--away) * -1 * var(--wide)) 0}}
 @keyframes hs-settle{from{scale:1.2}}
 @keyframes hs-up{from{translate:0 112%}}
 @keyframes hs-away{to{translate:0 -118%}}
@@ -191,9 +213,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
   .hero-name,.hero.is-left .hero-name{grid-area:3/1;width:auto;padding:22px var(--content-gutter) 0;translate:none;color:var(--text)}
   .hero-name h1{color:var(--wine)}
   .hero-name p{max-width:none;color:var(--text-muted)}
-  .hs{--pl:36%;--shade:rgb(22 9 12/.68),rgb(22 9 12/.6) 80%,rgb(22 9 12/.34)}
-  .hs.is-left{--pr:36%}
-  .hs-photo img{width:64%}
+  .hs{--wide:.64;--shade:rgb(22 9 12/.78),rgb(22 9 12/.7) 80%,rgb(22 9 12/.5)}
   .hs-words,.is-left .hs-words{padding:26px var(--content-gutter) 22px}
   .hs-words :is(h2,.hs-h){font-size:clamp(42px,12.6cqw,92px);text-wrap:balance}
   .hs-words p{max-width:28ch;font-size:17px}
@@ -274,7 +294,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
   position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;cursor:pointer;
   background:url(resimages/plates/plate.webp) center/100% 100%;box-shadow:0 5px 9px -2px #16040a73,0 30px 44px -14px #16040aa6
 }
-.plate-disc img{width:60%;aspect-ratio:1;border-radius:50%;object-fit:cover;rotate:var(--r,0deg);-webkit-mask:radial-gradient(closest-side,#000 94%,#0000);mask:radial-gradient(closest-side,#000 94%,#0000)}
+.plate-disc img{width:60%;aspect-ratio:1;border-radius:50%;object-fit:cover;will-change:rotate;-webkit-mask:radial-gradient(closest-side,#000 94%,#0000);mask:radial-gradient(closest-side,#000 94%,#0000)}
 .plate-disc .is-served{width:100%;object-fit:contain;-webkit-mask:none;mask:none}
 .sig-bar{display:none}
 .is-pinned .sig-bar{display:block;position:absolute;inset:auto 0 var(--bar);height:3px;background:var(--line)}
@@ -313,9 +333,9 @@ button{cursor:pointer;background:none;border:0;padding:0}
 @media(min-width:901px) and (min-height:620px){
   .chamber{
     position:sticky;top:calc(var(--hdr-h,120px) - var(--util-h,0px) + 14px);height:min(680px,calc(100svh - var(--hdr-h,120px) + var(--util-h,0px) - var(--bar) - 34px));
-    transform:scale(calc(1 - var(--covered) * .07));transform-origin:50% 0
+    transform:scale(calc(1 - var(--covered) * .07));transform-origin:50% 0;will-change:transform
   }
-  .chamber::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:calc(var(--covered) * .5);pointer-events:none}
+  .chamber::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:calc(var(--covered) * .5);pointer-events:none;will-change:opacity}
   .chamber-photo img{height:116%;translate:0 calc(var(--covered) * -12%)}
 }
 :root[data-motion="off"] .chamber{transform:none}
@@ -326,8 +346,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 }
 
 /* ---------- Menus: a set table. Names, the dish being served, and its menu card ---------- */
-@property --menu-wall{syntax:"<color>";inherits:true;initial-value:#5a0b23}
-.gal{padding-block:var(--section-space);background:color-mix(in srgb,var(--menu-wall) 7%,var(--bg));color:var(--text);transition:--menu-wall 1.1s var(--ease);overflow:clip}
+.gal{padding-block:var(--section-space);background:color-mix(in srgb,var(--menu-wall) 7%,var(--bg));color:var(--text);transition:background-color 1s linear;overflow:clip}
 .gal-head{display:grid;justify-items:center;text-align:center}
 .gal-head .display{margin-top:8px}
 .gal-sub{max-width:46ch;margin:16px 0 0;color:var(--text-muted);font-size:18px;text-wrap:balance}
@@ -348,7 +367,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .gal-table{position:relative;justify-self:center;width:min(100%,calc(100svh - var(--hdr-h,120px) - var(--bar) - 24px),680px);aspect-ratio:1;cursor:pointer;touch-action:pan-y}
 .gal-ring,.gal-disc,.gal-dish{position:absolute;inset:0}
 .gal-ring{background:url(resimages/plates/ring.webp) center/100% 100% no-repeat;rotate:calc(var(--turns,0) * 45deg);transition:rotate 1.5s cubic-bezier(.3,.7,.1,1)}
-.gal-disc{inset:9.3%;border-radius:50%;background:url(resimages/plates/charger.webp) center/100% 100%,var(--menu-wall);box-shadow:0 34px 60px -24px #1c061099}
+.gal-disc{inset:9.3%;border-radius:50%;background:url(resimages/plates/charger.webp) center/100% 100%;background-color:var(--menu-wall);box-shadow:0 34px 60px -24px #1c061099;transition:background-color 1s linear}
 .gal-dish{width:100%;height:100%;opacity:0;visibility:hidden}
 .gal-dish.is-on{opacity:1;visibility:visible;z-index:2;animation:dish-serve 1.15s cubic-bezier(.16,1,.3,1) both}
 .gal-dish.is-out{visibility:visible;z-index:1;animation:dish-clear .5s cubic-bezier(.5,0,.9,.5) both}
@@ -474,8 +493,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .occasion>div{position:relative;z-index:1;padding:14px clamp(13px,1.3vw,20px) 15px}
 .occasion h3{margin:0;font:400 clamp(21px,1.75vw,27px)/1.14 var(--f-d);text-wrap:balance}
 .occasion:first-child h3{font-size:clamp(26px,2.5vw,38px)}
-.occasion h3::after{content:"";display:block;width:34px;height:2px;margin-top:8px;background:#ecc069;transition:width .6s var(--ease)}
-.occasion:is(:hover,:focus-visible) h3::after{width:74px}
+.occasion h3::after{content:"";display:block;width:74px;height:2px;margin-top:8px;background:#ecc069;transform:scaleX(.46);transform-origin:0 0;transition:transform .7s var(--ease)}
+.occasion:is(:hover,:focus-visible) h3::after{transform:none}
 .occasion p{margin:7px 0 0;max-width:46ch;font-size:15px;line-height:1.4;color:#fff5e7e6}
 
 .agents{margin-top:clamp(20px,2.2vw,32px);scroll-margin-top:calc(var(--hdr-h,120px) + 16px)}
