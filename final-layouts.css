@@ -354,44 +354,32 @@
 @media(prefers-reduced-motion:reduce){#hdr.hd,.n3 #drawer.lm,.lm-tile img{transition-duration:.01ms!important}}
 
 /* ==================== Join the Palace ====================
-   A navy band from edge to edge under the offers: the invitation and its button together at the left, the dining room
-   at the right, coming out of the navy. Closing it folds the band away. */
-.final #palaceWelcome{
-  display:grid;grid-template-rows:1fr;width:auto;max-width:none;margin:0;padding:0;
-  transition:grid-template-rows .5s var(--ease),opacity .35s,display .5s allow-discrete
+   A compact invitation at the bottom right, clear of the Scan menu tab and the arrows. */
+.join{
+  --jb:calc(var(--dk) + var(--lift,0px) + 24px + env(safe-area-inset-bottom,0px));
+  position:fixed;z-index:54;right:72px;bottom:var(--jb);box-sizing:border-box;width:360px;overflow:hidden;border-radius:12px;background:var(--wine-2);color:#f6efe0;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--brass) 70%,transparent),0 34px 70px -22px color-mix(in srgb,var(--ink) 90%,transparent);font:400 18px/1.45 var(--f-b);
+  opacity:0;visibility:hidden;transform:translateY(36px) scale(.96);transform-origin:100% 100%;transition:opacity .35s,transform .45s var(--ease),visibility 0s .45s
 }
-.final #palaceWelcome[hidden]{display:none;grid-template-rows:0fr;opacity:0}
-.final #palaceWelcome .welcome-inline{
-  position:relative;isolation:isolate;overflow:hidden;display:block;min-height:0;padding:0;border:0;border-radius:0;background:var(--wine-2);color:#f6efe0;box-shadow:none
+.join.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s}
+:root:is(.book-open,.menu-open,.chat-open,.rpx-open) .join,:root:has(dialog[open]) .join{opacity:0;visibility:hidden}
+.join *{box-sizing:border-box}
+.join-room{position:absolute;inset:0 0 0 auto;width:52%;height:100%;object-fit:cover;object-position:50% 30%;mask:linear-gradient(to right,transparent,#000);opacity:.34}
+.join-words{position:relative;padding:15px 54px 15px 18px}
+.join h2{margin:0;color:#f1ca7a;font:400 clamp(31px,8vw,40px)/1.08 "Great Vibes",var(--f-d);letter-spacing:0;text-transform:none}
+.join p{margin:4px 0 10px;color:#f6efe0;font-size:16px;line-height:1.35}
+.join-go{min-height:44px;padding:0 14px;border:0;border-radius:7px;background:var(--brass);color:var(--ink);font:600 16px/1 var(--f-b);cursor:pointer;transition:background-color .2s}
+.join-go:hover{background:color-mix(in srgb,var(--brass) 70%,#fff)}
+.join-x{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:color-mix(in srgb,var(--wine-2) 84%,transparent);color:#f6efe0;cursor:pointer}
+.join-x:hover{background:var(--wine-2);color:var(--spark)}
+.join-x .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.800}
+.join :focus-visible{outline:2px solid var(--spark);outline-offset:2px}
+.final .welcome-dialog{--welcome-edge:72px;--welcome-bottom:calc(var(--dk) + 24px)}
+@media(max-width:600px){
+  .join{left:12px;right:12px;bottom:calc(var(--jb) - 4px);width:auto}
+  .final .welcome-dialog{--welcome-edge:12px;--welcome-bottom:calc(var(--dk) + 20px)}
+  :root:has(.join.is-on) .ends{opacity:0;visibility:hidden}
 }
-.final #palaceWelcome .welcome-inline::before{
-  content:"";position:absolute;z-index:-1;inset:0 0 0 44%;
-  background:linear-gradient(90deg,var(--wine-2),color-mix(in srgb,var(--wine-2) 62%,transparent) 26%,color-mix(in srgb,var(--wine-2) 8%,transparent) 62%),url(resimages/rip/booths-skyline.webp) 50% 43%/cover
-}
-.final #palaceWelcome .welcome-inline>div{
-  display:grid;grid-template:"title action" auto "copy action" auto/auto auto;align-items:center;justify-content:start;gap:2px clamp(34px,4.400vw,68px);
-  box-sizing:border-box;width:var(--wrap);min-height:168px;align-content:center;margin-inline:auto;padding:22px 0
-}
-.final #palaceWelcome .welcome-title{color:var(--brass);font-size:clamp(46px,4.200vw,62px);line-height:1.1;white-space:nowrap}
-.final #palaceWelcome .welcome-title+p{font-size:19px;line-height:1.4;text-wrap:balance}
-.final #palaceWelcome .welcome-go{min-height:52px;padding-inline:26px;border-radius:8px;background:var(--brass);color:var(--ink);font-size:17.500px}
-.final #palaceWelcome .welcome-go:hover{background:color-mix(in srgb,var(--brass) 70%,#fff)}
-/* Clear of the Scan menu tab, which stands at the right edge of the screen */
-.final #palaceWelcome .welcome-x{
-  position:absolute;top:14px;right:max(64px,calc((100% - 1360px) / 2));border:0;background:color-mix(in srgb,var(--wine-2) 82%,transparent);color:#f6efe0
-}
-.final #palaceWelcome .welcome-x:hover{background:var(--wine-2);color:var(--spark)}
-@media(max-width:1000px){
-  .final #palaceWelcome .welcome-inline>div{grid-template:"title" "copy" "action"/auto}
-  .final #palaceWelcome .welcome-go{margin-top:12px}
-}
-@media(max-width:700px){
-  .final #palaceWelcome .welcome-inline::before{inset:0 0 auto;height:190px;background:linear-gradient(to top,var(--wine-2) 2%,color-mix(in srgb,var(--wine-2) 60%,transparent) 34%,color-mix(in srgb,var(--wine-2) 6%,transparent) 74%),url(resimages/rip/booths-skyline.webp) 50% 34%/cover}
-  .final #palaceWelcome .welcome-inline>div{grid-template:"title" "copy" "action"/minmax(0,1fr);gap:6px;min-height:0;padding-block:132px 28px}
-  .final #palaceWelcome .welcome-title{font-size:46px}
-  .final #palaceWelcome .welcome-title+p{font-size:18px}
-  .final #palaceWelcome .welcome-go{margin-top:10px}
-  .final #palaceWelcome .welcome-x{top:10px;right:56px}
-}
-:root.final[data-motion="off"] #palaceWelcome{transition:none}
-@media(prefers-reduced-motion:reduce){.final #palaceWelcome{transition:none}}
+:root[data-motion="off"] :is(.join,.join *){animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.join,.join *{animation:none!important;transition:none!important}}
+@media print{.join{display:none}}

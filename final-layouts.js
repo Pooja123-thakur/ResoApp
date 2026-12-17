@@ -119,11 +119,51 @@ window.finalLayouts = (() => {
     bar.classList.remove('is-long');
     if (bar.offsetHeight) bar.classList.toggle('is-long', label.scrollWidth > say.clientWidth + 1 || label.offsetHeight > bar.clientHeight - 10);
   }
+  /* ---------- Join the Palace ----------
+     A small splash at the bottom right when the homepage opens: the logo first, then the dining room and the invitation.
+     It stays available until dismissed with its close button. The options are in palace-welcome.js. */
+  function splash() {
+    const root = document.documentElement, R = window.Restaurant, rewards = R?.data?.rewards, KEPT = 'royal-india-final-splash';
+    if (!rewards) return;
+    const money = minor => R.money(minor).replace(/\.00$/, '');
+    document.body.insertAdjacentHTML('beforeend', `<aside class="join" id="joinSplash" aria-labelledby="joinTitle" inert>
+      <img class="join-room" src="resimages/rip/booths-skyline.webp" width="800" height="800" alt="">
+      <div class="join-words"><h2 id="joinTitle">Join the Palace</h2><p>${e(rewards.name)} gives you ${money(rewards.back)} back on every ${money(rewards.spend)}.</p>
+        <button type="button" class="join-go" aria-haspopup="dialog">Sign In / Join</button></div>
+      <button type="button" class="join-x" aria-label="Close Join the Palace">${icon('x')}</button></aside>`);
+    const card = $('#joinSplash'), account = $('#customerAccount');
+    const busy = () => document.hidden || root.matches('.book-open,.menu-open,.chat-open,.rpx-open') || $('dialog[open]');
+    let dismissed = false, wait;
+    try { dismissed = Boolean(sessionStorage.getItem(KEPT)); } catch { /* Treated as a first visit. */ }
+    const open = () => {
+      clearTimeout(wait);
+      if (dismissed) return;
+      if (busy()) { wait = setTimeout(open, 800); return; } // after the guest has finished what is open
+      card.inert = false;
+      card.classList.add('is-on');
+    };
+    const shut = () => {
+      clearTimeout(wait);
+      if (card.contains(document.activeElement)) $('summary', account || document)?.focus({ preventScroll: true });
+      card.classList.remove('is-on');
+      card.inert = true;
+      dismissed = true;
+      try { sessionStorage.setItem(KEPT, '1'); } catch { /* It may come again on the next page. */ }
+    };
+    $('.join-x', card).addEventListener('click', shut);
+    $('.join-go', card).addEventListener('click', event => {
+      if ($('#welcomeDialog')) event.currentTarget.dispatchEvent(new Event('palace:join-options', { bubbles: true }));
+      else if (account) account.open = true;
+    });
+    account?.addEventListener('toggle', () => { if (account.open && !card.classList.contains('is-on')) open(); });
+    if (!dismissed) wait = setTimeout(open, 900);
+  }
   function body() {
     menu();
     const ready = () => {
       $('.restaurant-connect')?.setAttribute('data-dock-links', '');
       if (!onHome) foot(); // once the hours and the links to reach us are there
+      if (onHome) splash();
       greeting();
       document.fonts?.ready.then(greeting);
       let wait;

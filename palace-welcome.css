@@ -1,93 +1,65 @@
-/* Homepage welcome: a small "Join the Palace" note, bottom left, and the sign-in window it opens. */
-.welcome{
-  position:fixed;z-index:53;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(var(--connect-bar-height,0px) + 18px);
-  display:grid;grid-template-columns:minmax(0,1fr) 44px;width:min(370px,calc(100vw - 36px));padding:18px 8px 18px 22px;
-  background:#4a0b1f;color:#fff5e7;box-shadow:0 24px 50px -16px #1c0610,inset 0 0 0 1px #ecc069,inset 0 0 0 5px #4a0b1f,inset 0 0 0 6px #ecc06955;
-  font:400 17px/1.45 var(--f-b);transition:opacity .5s,translate .8s cubic-bezier(.2,.8,.2,1),visibility 0s
+/* The AI Assist panel and its rewards drawer open from the same side. */
+#palaceChat .welcome-chat-panel{flex-direction:column}
+:root:not(.book-open) body.n3 #palaceChat .welcome-chat-panel{
+  left:auto;right:var(--chat-edge,16px);width:min(520px,calc(100% - 2 * var(--chat-edge,16px)));
+  translate:18px 0;transform-origin:right center
 }
-.welcome:not(.is-on){opacity:0;translate:-40px 0;visibility:hidden;transition:opacity .3s,translate .3s,visibility 0s .3s}
-.welcome p{margin:0}
-.welcome .welcome-title{font:400 32px/1.15 "Great Vibes",var(--f-d);color:#ecc069}
-.welcome-title+p{margin-top:5px}
-.welcome-x{display:grid;place-items:center;width:44px;height:44px;margin-top:-10px;color:inherit}
-.welcome-x .ico{transition:rotate .35s}
-.welcome-x:hover .ico{rotate:90deg}
-.welcome-go{margin-top:12px;min-height:46px;padding:6px 20px;border-radius:2px;background:#ecc069;color:#1c0610;font:600 17px/1.2 var(--f-b);transition:background-color .25s}
-.welcome-go:hover{background:#fff5e7}
-.welcome :focus-visible{outline:2px solid #ecc069;outline-offset:2px}
-:is(.book-open,.menu-open,.chat-open,.footer-in-view,.rpx-open) .welcome,:root:has(dialog[open]) .welcome{opacity:0;visibility:hidden}
-@media(max-width:700px){
-  /* Clear of the chat button, and of its greeting when that is showing */
-  .welcome{left:12px;bottom:calc(var(--connect-bar-height,0px) + 92px);width:min(340px,calc(100vw - 24px))}
-  :root:has(.chat-hello:not([hidden])) .welcome{bottom:calc(var(--connect-bar-height,0px) + 180px)}
+:root:not(.book-open) body.n3 #palaceChat.is-open .welcome-chat-panel{translate:none}
+@media(max-width:560px){
+  :root:not(.book-open) body.n3 #palaceChat .welcome-chat-panel{right:0;width:100%}
 }
-
-/* The homepage invitation sits in its own row below the featured offers. */
-#palaceWelcome{padding-block:clamp(12px,1.8vw,24px) 0}
-#palaceWelcome .welcome-inline{
-  position:relative;inset:auto;z-index:auto;grid-template-columns:minmax(0,1fr) 44px;align-items:start;gap:10px;
-  width:100%;max-width:none;padding:clamp(12px,1.5vw,20px);border:1px solid #ecc069a0;border-radius:12px;
-  background:radial-gradient(ellipse at 0 0,#ecc06925,transparent 65%),var(--wine-2);
-  color:#fff5e7;box-shadow:0 12px 26px -20px var(--ink);opacity:1;visibility:visible;translate:none
+.welcome-chat-actions{
+  flex:none;padding:6px var(--pad,16px) max(6px,env(safe-area-inset-bottom,0px));
+  border-top:1px solid var(--line);background:var(--bg-3)
 }
-#palaceWelcome .welcome-inline.is-on{animation:welcome-row-in .32s ease both}
-@keyframes welcome-row-in{from{opacity:0;transform:translateY(5px)}}
-#palaceWelcome .welcome-inline>div{
-  display:grid;grid-template:"title action" "copy action"/minmax(0,1fr) auto;align-items:center;gap:2px 18px;
-  min-width:0;padding-inline-start:4px
+.welcome-chat-launch{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;
+  width:100%;min-height:44px;padding-inline:10px;border-radius:7px;color:var(--wine);text-align:start;font-weight:600
 }
-#palaceWelcome .welcome-title{
-  grid-area:title;color:#f1ca7a;font:400 clamp(31px,4vw,44px)/1.08 "Great Vibes",var(--f-d)
-}
-#palaceWelcome .welcome-title+p{grid-area:copy;margin:0;font-size:16px;line-height:1.35}
-#palaceWelcome .welcome-go{
-  grid-area:action;justify-self:start;min-height:44px;margin:0;padding-inline:16px;border-radius:7px;
-  background:#ecc069;color:#20101a
-}
-#palaceWelcome .welcome-go:hover{background:#fff5e7}
-#palaceWelcome .welcome-x{
-  justify-self:end;width:44px;height:44px;margin:0;border:1px solid #ecc06988;border-radius:50%;color:#f1ca7a
-}
-#palaceWelcome .welcome-x:hover{background:#ecc06926}
-@media(max-width:620px){
-  #palaceWelcome .welcome-inline>div{grid-template:"title" "copy" "action"/minmax(0,1fr);row-gap:7px}
-}
-@media(prefers-reduced-motion:reduce){#palaceWelcome .welcome-inline.is-on{animation:none}}
-:root[data-motion="off"] #palaceWelcome .welcome-inline.is-on{animation:none}
+.welcome-chat-launch:hover{background:var(--rose)}
+.welcome-chat-launch .ico{color:var(--gold)}
 
 .welcome-dialog{
-  position:fixed;inset:0;width:min(880px,calc(100% - 28px));max-height:calc(100dvh - 28px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:0;
-  background:var(--bg-3);color:var(--text);font:400 17px/1.5 var(--f-b);box-shadow:0 40px 100px #12050ab3,0 0 0 1px #ecc069
+  --welcome-edge:12px;--welcome-bottom:calc(var(--connect-bar-height,0px) + 16px + env(safe-area-inset-bottom,0px));
+  position:fixed;inset:auto var(--welcome-edge) var(--welcome-bottom) auto;box-sizing:border-box;
+  width:min(368px,calc(100% - 2 * var(--welcome-edge)));height:auto;max-width:none;
+  max-height:calc(100dvh - var(--welcome-bottom) - 12px);margin:0;padding:0;overflow:auto;overscroll-behavior:contain;
+  border:1px solid var(--brass,var(--gold));border-radius:12px;background:var(--bg-3);color:var(--text);
+  font:400 16px/1.35 var(--f-b);box-shadow:0 24px 50px -18px #10091085
 }
-.welcome-dialog::backdrop{background:rgb(18 5 10/.74)}
-.welcome-dialog[open]{animation:welcome-in .5s cubic-bezier(.2,.8,.2,1) both}
-@keyframes welcome-in{from{opacity:0;translate:0 26px;scale:.97}}
+.welcome-dialog::backdrop{background:rgb(10 19 34/.38)}
+.welcome-dialog[open]{animation:welcome-from-right .26s var(--ease) both}
+@keyframes welcome-from-right{from{transform:translateX(100%)}}
 :root:has(.welcome-dialog[open]){overflow:hidden}
-.welcome-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr)}
-.welcome-side{display:grid;align-content:center;justify-items:center;gap:22px;padding:40px 30px;background:radial-gradient(70% 60% at 50% 42%,rgb(255 214 150/.2),transparent),#4a0b1f;color:#fff5e7;text-align:center}
-.welcome-side img{width:min(100%,250px);height:auto;filter:url(#header-gold)}
-.welcome-side p{margin:0;max-width:22ch;font:400 23px/1.28 var(--f-d)}
-.welcome-main{padding:clamp(24px,3.4vw,42px)}
-.welcome-main h2{margin:0 44px 0 0;font:400 clamp(30px,3.2vw,42px)/1.08 var(--f-d)}
-.welcome-main>p{margin:8px 0 16px;color:var(--text-muted)}
-.welcome-main ul{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
-.welcome-main li a{display:grid;grid-template-columns:26px minmax(0,1fr) 18px;align-items:center;gap:0 16px;min-height:72px;padding:10px 6px;border-top:1px solid var(--line);color:var(--text);text-decoration:none;transition:padding .4s,background-color .3s}
-.welcome-main li a:hover{background:var(--rose);padding-inline-start:14px}
-.welcome-main .ico{grid-row:span 2;width:24px;height:24px;color:var(--gold)}
-.welcome-main .ico:last-child{grid-area:1/3/span 2;width:18px;height:18px}
-.welcome-main b{font:400 21px/1.2 var(--f-d)}
-.welcome-main small{grid-column:2;color:var(--text-muted);font-size:15px;line-height:1.35}
-.welcome-main>.welcome-fine{margin:14px 0 0;font-size:15px}
-.welcome-close{position:absolute;z-index:2;right:14px;top:14px;margin:0}
-.welcome-close button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--bg-3);color:var(--text)}
-.welcome-close button:hover{background:var(--rose)}
-@media(max-width:700px){
-  .welcome-in{grid-template-columns:minmax(0,1fr)}
-  .welcome-side{padding:20px;gap:0}
-  .welcome-side img{width:150px}
-  .welcome-side p{display:none}
-  .welcome-main h2{margin-right:0}
+.welcome-panel-head{
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 10px;
+  padding:12px 54px 12px 12px;border-bottom:1px solid var(--brass,var(--gold));
+  background:radial-gradient(ellipse at 25% 0%,#ecc06925,transparent 72%),var(--wine-2);
+  color:#fff5e7
 }
-@media(prefers-reduced-motion:reduce){.welcome,.welcome-dialog[open]{transition:none;animation:none}}
-:root[data-motion="off"] :is(.welcome,.welcome-dialog[open]){transition:none;animation:none}
-@media print{.welcome{display:none}}
+.welcome-panel-head img{grid-row:1;display:block;width:64px;height:auto;filter:url(#header-gold)}
+.welcome-panel-head h2{grid-row:1;margin:0;color:#f1ca7a;font:400 clamp(29px,6vw,38px)/1.05 "Great Vibes",var(--f-d)}
+.welcome-panel-head p{grid-column:1/-1;margin:0;font-size:15px}
+.welcome-panel-head strong{color:#f1ca7a}
+.welcome-panel-main{padding:8px 12px}
+.welcome-panel-main ul{margin:0;padding:0;list-style:none}
+.welcome-panel-main li+li{border-top:1px solid var(--surface-rule)}
+.welcome-panel-main a{
+  display:grid;grid-template-columns:19px minmax(0,1fr) 16px;align-items:center;gap:9px;
+  box-sizing:border-box;min-height:48px;padding:5px 6px;border-radius:6px;color:var(--text);text-decoration:none
+}
+.welcome-panel-main a:hover{background:var(--rose)}
+.welcome-panel-main .ico{color:var(--gold)}
+.welcome-panel-main b,.welcome-panel-main small{display:block}
+.welcome-panel-main b{color:var(--wine);font-weight:600}
+.welcome-panel-main small{color:var(--text-muted);font-size:14px}
+.welcome-close{position:sticky;z-index:1;top:0;display:flex;justify-content:flex-end;height:0;margin:0;padding-inline-end:8px}
+.welcome-close button{
+  display:grid;place-items:center;width:44px;height:44px;margin-top:8px;
+  border:1px solid #ecc06988;border-radius:50%;background:var(--wine-2);color:#f1ca7a
+}
+.welcome-close button:hover{background:#ecc069;color:#20101a}
+.welcome-dialog :focus-visible,.welcome-chat-launch:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.welcome-dialog[open]{animation:none}}
+:root[data-motion="off"] .welcome-dialog[open]{animation:none}
+@media print{.welcome-dialog,.welcome-chat-actions{display:none}}
