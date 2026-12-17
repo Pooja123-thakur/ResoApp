@@ -33,7 +33,7 @@
   function shell() {
     header.id = 'hdr';
     header.className = 'hdr';
-    window.mountRestaurantHeader(header, { servicePage: current, home, links: 'full' });
+    window.mountRestaurantHeader(header, { servicePage: current, home, links: 'full', row: 'one' });
     const drawer = document.querySelector('#drawer');
     const trigger = header.querySelector('#menuBtn');
     trigger.setAttribute('aria-haspopup', 'dialog');
@@ -46,7 +46,7 @@
     });
     drawer.addEventListener('close', () => {
       trigger.setAttribute('aria-expanded', 'false');
-      trigger.focus({ preventScroll: true });
+      if (!document.documentElement.classList.contains('book-open')) trigger.focus({ preventScroll: true });
     });
     footer.innerHTML = `<div class="rp-wrap"><nav aria-label="More about the restaurant"><a href="${route('about')}">Our story</a><a href="${route('offers')}">Offers</a><a href="${route('events')}">Events</a><a href="${route('rewards')}">Rewards</a><a href="${route('gift-cards')}">Gift Cards</a><a href="${home}#download-app">Download the app</a><a href="${home}#newsletter">Newsletter</a><a href="${route('contact')}">Contact</a><a href="${route('help')}">Help</a><a href="${route('careers')}">Careers</a><a href="${href(data.officialMenu)}">Official menu</a></nav><p>${e(R.address(R.branch))}</p></div>`;
     const theme = document.querySelector('#serviceTheme');
@@ -59,12 +59,15 @@
     setTheme(style.theme === 'dark' ? 'dark' : 'light');
     theme.addEventListener('click', () => {
       const mode = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('royal-india-ano-style', JSON.stringify({ ...readStyle(), theme: mode })); } catch { /* Use the current tab. */ }
+      try { localStorage.setItem('royal-india-ano-style', JSON.stringify({ ...readStyle(), theme: mode, daylight: true })); } catch { /* Use the current tab. */ }
       setTheme(mode);
     });
   }
   function readStyle() {
-    try { return JSON.parse(localStorage.getItem('royal-india-ano-style')) || {}; } catch { return {}; }
+    try {
+      const saved = JSON.parse(localStorage.getItem('royal-india-ano-style')) || {};
+      return saved.daylight ? saved : { ...saved, theme: undefined }; // a dark choice from before the light rooms is dropped once (palace.js)
+    } catch { return {}; }
   }
   new ResizeObserver(() => document.documentElement.style.setProperty('--rp-header-height', header.offsetHeight + 'px')).observe(header);
 
@@ -269,7 +272,10 @@
     const reader = follow(result, { offset: () => {
       const bar = result.querySelector('.mn-rail');
       const head = getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
-      return head + (bar && getComputedStyle(bar).borderBottomWidth !== '0px' ? bar.offsetHeight : 0);
+      const style = bar && getComputedStyle(bar);
+      if (!style || style.borderBottomWidth === '0px') return head;
+      // The photos of the row slide under the header, and the names stay.
+      return Math.max(head, (parseFloat(style.top) || 0) + bar.offsetHeight);
     } });
     if (query.has('category')) requestAnimationFrame(() => reader.go(query.get('category'), { smooth: false }));
     if (showRequestedDish && query.has('dish')) openDish(menuItems.find(dish => dish.id === query.get('dish')));

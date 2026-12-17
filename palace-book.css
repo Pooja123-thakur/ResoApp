@@ -286,10 +286,22 @@ html.book-open .chat-hello{display:none}
 }
 #bookMenuPage .mn-rail button[aria-current] small{background:var(--action-bg);color:var(--on-photo)}
 @container mn (min-width:860px){
-  #bookMenuPage .mn-rail ul{gap:3px;padding:5px;border:1px solid var(--surface-rule);border-radius:9px;background:var(--bg-3)}
-  #bookMenuPage .mn-rail button{grid-template-columns:32px minmax(0,1fr) 28px;line-height:1.15}
-  #bookMenuPage .mn-rail button>span:not(.dish-round){text-wrap:balance;overflow-wrap:anywhere}
-  #bookMenuPage .mn-rail button[aria-current]::after{display:block;inset:7px auto 7px 0;border-radius:2px}
+  #bookMenuPage .mn.has-rail{grid-template-columns:minmax(0,1fr)}
+  #bookMenuPage .mn-rail{
+    top:0;margin:0 0 14px;padding-bottom:2px;
+    border:0;border-bottom:1px solid transparent;background:var(--mn-paper,var(--bg))
+  }
+  #bookMenuPage .mn-rail ul{
+    display:flex;gap:6px;padding:5px;overflow-x:auto;
+    border:1px solid var(--surface-rule);border-radius:9px;background:var(--bg-3)
+  }
+  #bookMenuPage .mn-rail li{flex:none}
+  #bookMenuPage .mn-rail button{
+    width:max-content;white-space:nowrap;
+    grid-template-columns:32px max-content 28px;line-height:1.15
+  }
+  #bookMenuPage .mn-rail button>span:not(.dish-round){min-width:max-content;text-wrap:nowrap;overflow-wrap:normal}
+  #bookMenuPage .mn-rail button[aria-current]::after{display:none}
 }
 /* Keep the book's prices and controls in consistent columns, even when a dish wraps. */
 #bookMenuPage .mn-list{grid-template-columns:minmax(0,1fr)}
@@ -318,6 +330,80 @@ html.book-open .chat-hello{display:none}
 @container mn (max-width:620px){
   #bookMenuPage .mn-dish{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "text" "facts" "acts"}
   #bookMenuPage .mn-acts{justify-self:end;margin-top:3px}
+}
+/* Dish cards on the right-hand page share photo, content and order columns. */
+#bookMenuPage .bk-list{container:book-dishes/inline-size;row-gap:10px}
+.bk-dish-card{
+  display:grid;grid-template-columns:minmax(0,21%) minmax(0,1fr) minmax(116px,22%);
+  grid-template-areas:"photo copy actions";gap:clamp(10px,2cqi,24px);align-items:stretch;
+  min-width:0;padding:9px;border:1px solid var(--surface-rule);border-radius:12px;background:var(--bg-3)
+}
+.bk-dish-card.is-on{border-color:var(--gold)}
+.bk-dish-card:not(:has(.bk-card-photo)){
+  grid-template-columns:minmax(0,1fr) minmax(116px,22%);grid-template-areas:"copy actions"
+}
+.bk-card-photo{
+  grid-area:photo;position:relative;min-height:94px;margin:0;
+  overflow:hidden;border-radius:8px;background:var(--bg-2)
+}
+.bk-card-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bk-card-photo figcaption{
+  position:absolute;inset:auto 0 0;padding:4px;background:#1e0f15;color:#fff5e7;
+  text-align:center;font:500 11px/1.2 var(--f-b)
+}
+.bk-card-copy{grid-area:copy;display:grid;align-content:center;justify-items:start;gap:4px;min-width:0}
+.bk-card-tags{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:var(--text);font:600 13px/1.2 var(--f-b)}
+.bk-card-tags>span{display:inline-flex;align-items:center;gap:5px}
+.bk-card-tags>span+span{border-inline-start:1px solid var(--surface-rule);padding-inline-start:8px}
+.bk-card-tags .mn-mark{margin:0}
+.bk-card-tags .bk-card-signature{padding:3px 7px;border:0;border-radius:5px;background:var(--bg-2);color:var(--wine)}
+.bk-card-signature .ico{width:14px;height:12px;color:var(--gold);stroke:none}
+.bk-card-copy .bk-row{color:var(--wine);font-size:clamp(20px,4cqi,31px);line-height:1.08}
+.bk-card-copy .bk-row:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.bk-card-description,.bk-card-notes{margin:0;overflow-wrap:anywhere;color:var(--text-muted);font-size:15px;line-height:1.35}
+.bk-card-notes{display:flex;flex-wrap:wrap;gap:1px 8px;font-size:13px}
+.bk-card-warning{color:#e10600;font-size:16px;line-height:1;font-variant-emoji:text}
+:root[data-theme="dark"] .bk-card-warning{color:#ff4b4b}
+.bk-card-nutrition{
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;
+  margin:3px 0 0;padding-top:5px;border-top:1px solid var(--surface-rule);text-align:center
+}
+.bk-card-nutrition>div{display:flex;flex-direction:column-reverse;min-width:0;padding:0 3px}
+.bk-card-nutrition>div+div{border-inline-start:1px solid var(--surface-rule)}
+.bk-card-nutrition dt,.bk-card-sample{color:var(--text-muted);font-size:12px;line-height:1.2}
+.bk-card-nutrition dd{margin:0;font-size:15px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.bk-card-actions{
+  grid-area:actions;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:3px;
+  min-width:0;padding-inline-start:clamp(8px,2cqi,18px);border-inline-start:1px solid var(--surface-rule)
+}
+#bookMenuPage .bk-card-actions .mn-price{
+  grid-area:auto;order:0;text-align:start;font-size:clamp(22px,4.4cqi,32px);overflow-wrap:anywhere
+}
+.bk-card-actions button{min-height:44px;font:600 14px/1.15 var(--f-b)}
+.bk-card-actions .mn-add{
+  display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 7px;
+  border-radius:var(--control-radius);background:var(--action-bg);color:var(--on-photo)
+}
+.bk-card-actions .mn-add:is(:hover,:focus-visible,.done){background:var(--action-hover)}
+.bk-card-actions .mn-add .ico{width:18px;height:18px;flex:none}
+.bk-card-actions .mn-more{color:var(--wine);text-decoration:none}
+.bk-card-actions .mn-more:hover{text-decoration:underline}
+.bk-card-actions .mn-more span{font-size:1.25em}
+@container book-dishes (max-width:500px){
+  .bk-dish-card{grid-template-columns:minmax(0,23%) minmax(0,1fr);grid-template-areas:"photo copy" "actions actions"}
+  .bk-dish-card:not(:has(.bk-card-photo)){grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "actions"}
+  .bk-card-actions{
+    grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;
+    padding:5px 0 0;border:0;border-top:1px solid var(--surface-rule)
+  }
+  .bk-card-actions .mn-more{grid-column:-2}
+  #bookMenuPage .bk-card-actions .mn-price{font-size:20px}
+}
+@container book-dishes (max-width:340px){
+  .bk-card-nutrition{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:4px}
+  .bk-card-nutrition>div:nth-child(odd){border-inline-start:0}
+  .bk-card-actions button{font-size:13px;padding-inline:4px}
+  .bk-card-actions .mn-add .ico{width:14px;height:14px}
 }
 .bk-list li{opacity:0;transform:translateY(8px)}
 .bk-list.is-in li{animation:bkRowIn .55s cubic-bezier(.22,1,.36,1) both}

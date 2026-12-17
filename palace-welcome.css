@@ -22,6 +22,39 @@
   :root:has(.chat-hello:not([hidden])) .welcome{bottom:calc(var(--connect-bar-height,0px) + 180px)}
 }
 
+/* The homepage invitation sits in its own row below the featured offers. */
+#palaceWelcome{padding-block:clamp(12px,1.8vw,24px) 0}
+#palaceWelcome .welcome-inline{
+  position:relative;inset:auto;z-index:auto;grid-template-columns:minmax(0,1fr) 44px;align-items:start;gap:10px;
+  width:100%;max-width:none;padding:clamp(12px,1.5vw,20px);border:1px solid #ecc069a0;border-radius:12px;
+  background:radial-gradient(ellipse at 0 0,#ecc06925,transparent 65%),var(--wine-2);
+  color:#fff5e7;box-shadow:0 12px 26px -20px var(--ink);opacity:1;visibility:visible;translate:none
+}
+#palaceWelcome .welcome-inline.is-on{animation:welcome-row-in .32s ease both}
+@keyframes welcome-row-in{from{opacity:0;transform:translateY(5px)}}
+#palaceWelcome .welcome-inline>div{
+  display:grid;grid-template:"title action" "copy action"/minmax(0,1fr) auto;align-items:center;gap:2px 18px;
+  min-width:0;padding-inline-start:4px
+}
+#palaceWelcome .welcome-title{
+  grid-area:title;color:#f1ca7a;font:400 clamp(31px,4vw,44px)/1.08 "Great Vibes",var(--f-d)
+}
+#palaceWelcome .welcome-title+p{grid-area:copy;margin:0;font-size:16px;line-height:1.35}
+#palaceWelcome .welcome-go{
+  grid-area:action;justify-self:start;min-height:44px;margin:0;padding-inline:16px;border-radius:7px;
+  background:#ecc069;color:#20101a
+}
+#palaceWelcome .welcome-go:hover{background:#fff5e7}
+#palaceWelcome .welcome-x{
+  justify-self:end;width:44px;height:44px;margin:0;border:1px solid #ecc06988;border-radius:50%;color:#f1ca7a
+}
+#palaceWelcome .welcome-x:hover{background:#ecc06926}
+@media(max-width:620px){
+  #palaceWelcome .welcome-inline>div{grid-template:"title" "copy" "action"/minmax(0,1fr);row-gap:7px}
+}
+@media(prefers-reduced-motion:reduce){#palaceWelcome .welcome-inline.is-on{animation:none}}
+:root[data-motion="off"] #palaceWelcome .welcome-inline.is-on{animation:none}
+
 .welcome-dialog{
   position:fixed;inset:0;width:min(880px,calc(100% - 28px));max-height:calc(100dvh - 28px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:0;
   background:var(--bg-3);color:var(--text);font:400 17px/1.5 var(--f-b);box-shadow:0 40px 100px #12050ab3,0 0 0 1px #ecc069

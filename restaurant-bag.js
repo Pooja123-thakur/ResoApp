@@ -11,6 +11,19 @@ window.RestaurantBag = (() => {
     return `<a class="rp-btn rp-primary" href="${escape(value)}" data-rpx-pass>${label}</a>`;
   }
 
+  // One note for the whole order. MenuAssist carries it; pages without MenuAssist leave it out.
+  let notes = 0;
+  function noteHTML(branch) {
+    if (!window.RestaurantOrder) return '';
+    const id = 'bagNote' + ++notes;
+    const phone = branch?.phone ? `<a href="tel:${escape(branch.phone)}">call the Palace</a>` : 'tell the Palace';
+    return `<section class="bag-note">
+      <label for="${id}">Special notes</label>
+      <textarea id="${id}" data-bag-note rows="3" maxlength="${R.NOTE_LENGTH}" placeholder="Extra napkins, sauce on the side, ring the bell" aria-describedby="${id}Hint">${escape(R.note)}</textarea>
+      <p id="${id}Hint">MenuAssist keeps this with your order. Ordering online? Add it there too. For an allergy, please ${phone}.</p>
+    </section>`;
+  }
+
   function mount(host, { closeButton, count } = {}) {
     let previousLayout;
     function paint() {
@@ -31,13 +44,13 @@ window.RestaurantBag = (() => {
             <button class="rp-btn bag-remove" data-bag-remove="${index}" type="button" aria-label="Remove ${escape(line.name)}">Remove</button>
           </article>`;
           }).join('')}
-          </div><section class="rp-card bag-summary" aria-label="Order summary">${closeButton ? '' : `<h2>Order summary</h2><p>${escape(branch?.name)}</p>`}
+          ${noteHTML(branch)}</div><section class="rp-card bag-summary" aria-label="Order summary">${closeButton ? '' : `<h2>Order summary</h2><p>${escape(branch?.name)}</p>`}
             <p class="bag-subtotal" aria-live="polite">Subtotal <strong data-bag-subtotal></strong></p>
             <p class="rp-note">Final prices, taxes, fees and fulfillment availability are confirmed in the official checkout.</p>
             ${lines.some(line => line.feastId) ? '<p class="rp-note">Sharing tables are ordered by phone.</p>' : ''}
-            <div class="rp-actions">${orderLink('Order online', branch?.orderUrl)}${lines.some(line => line.feastId) ? orderLink('Call to order your table', branch?.phone && 'tel:' + branch.phone) : ''}${closeButton ? '<button type="button" class="rp-btn" data-bag-close>Keep browsing</button>' : menuLink('Keep browsing')}</div>
+            <div class="rp-actions">${window.RestaurantOrder ? '<button type="button" class="rp-btn rp-primary" data-order-start>Finish with MenuAssist</button>' : ''}${orderLink('Order online', branch?.orderUrl)}${lines.some(line => line.feastId) ? orderLink('Call to order your table', branch?.phone && 'tel:' + branch.phone) : ''}${closeButton ? '<button type="button" class="rp-btn" data-bag-close>Keep browsing</button>' : menuLink('Keep browsing')}</div>
           </section></div>` : closeButton ? `<div class="bag-empty">
-              <span class="bag-empty-mark"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg></span>
+              <span class="bag-empty-mark"><svg class="ico" aria-hidden="true"><use href="#${window.RestaurantOrder ? 'i-takeout' : 'i-bag'}"/></svg></span>
               <h3>Your bag is empty.</h3>${menuLink('Browse menu')}
             </div>` : `<p class="rp-tools">Your bag is empty.</p>${menuLink('Browse menu')}`;
         if (focusedRemove !== undefined) {
@@ -62,6 +75,11 @@ window.RestaurantBag = (() => {
       if (!input || !input.reportValidity()) return;
       const line = R.bag[Number(input.dataset.bagQty)];
       if (line) R.update(line.key, Number(input.value));
+    });
+    host.addEventListener('input', event => { if (event.target.matches('[data-bag-note]')) R.setNote(event.target.value); });
+    document.addEventListener('restaurant:note', () => {
+      const field = host.querySelector('[data-bag-note]');
+      if (field && field.value !== R.note) field.value = R.note;
     });
     host.addEventListener('click', event => {
       const remove = event.target.closest('[data-bag-remove]');

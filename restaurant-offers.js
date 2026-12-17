@@ -11,7 +11,95 @@
   const mail = (subject, body) => R.branch?.email ? `mailto:${R.branch.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` : '';
   const call = (label, css = 'sx-btn') => R.branch?.phone ? `<a class="${css}" href="tel:${e(R.branch.phone)}" data-rpx-pass>${e(label)}</a>` : '';
 
-  /* ---------- $100 tables ---------- */
+  /* ---------- combo meals: sharing tables and plate-and-drink pairs in one place ---------- */
+  function mountMeals(host, { level = 2 } = {}) {
+    const total = items => items.every(({ dish }) => dish.price != null) ? items.reduce((sum, { dish, count }) => sum + dish.price * count, 0) : null;
+    const tables = R.feastsFor().map(feast => ({ ...feast, kind: 'feast', tab: 'feast-tab-' + feast.id, about: feast.diet, foot: 'Feeds ' + feast.serves }));
+    const pairs = R.combosFor().map(combo => {
+      const [name, drink] = combo.title.split(' & '), items = combo.items.map(dish => ({ dish, count: 1 }));
+      return { ...combo, kind: 'combo', tab: 'combo-tab-' + combo.id, items, price: total(items), short: name, about: drink ? 'with ' + drink.toLowerCase() : '' };
+    });
+    const meals = [...tables, ...pairs], cheapest = Math.min(...pairs.map(pair => pair.price ?? Infinity));
+    host.hidden = !meals.length;
+    if (!meals.length) return;
+    let index = 0, count = meals[0].serves || 1, counted = false, addTimer;
+    host.classList.add('sx-meals');
+    const intro = [pairs.length && (cheapest < Infinity ? `a plate with its drink from ${money(cheapest)}` : 'a plate with its drink'), tables.length && `a whole table of dishes for ${money(tables[0].price)}`].filter(Boolean).join(', or ');
+    const choice = meal => `<button type="button" id="${e(meal.tab)}" aria-controls="mealBill" aria-pressed="false" data-meal="${meals.indexOf(meal)}">
+            <img src="${meal.spread ? `resimages/${e(meal.spread)}-small.webp` : e(meal.image)}" alt="" width="416" height="240" loading="lazy" decoding="async">
+            <b>${e(meal.short || meal.title)}</b> <span>${e(meal.about)}</span> <em>${[meal.foot, meal.price == null ? '' : money(meal.price)].filter(Boolean).join(' · ')}</em></button>`;
+    const group = (title, list) => list.length ? `<div class="sx-meals-group" role="group" aria-label="${title}" style="--n:${list.length}"><h${level + 1}>${title}</h${level + 1}><div>${list.map(choice).join('')}</div></div>` : '';
+    host.innerHTML = `
+      <header class="sx-meals-head"><h${level}>Combo meals</h${level}><p>${e(intro[0].toUpperCase() + intro.slice(1))}.</p></header>
+      <div class="sx-meals-photo"></div>
+      <div class="sx-bill" id="mealBill" role="region" aria-label="Your choice">
+        <div class="sx-tables-detail"></div>
+        <div class="sx-count" role="group" aria-labelledby="mealCountLabel"><span id="mealCountLabel"></span>
+          <button type="button" data-count="-1" aria-label="One fewer">−</button><output id="mealCount" aria-live="off"></output><button type="button" data-count="1" aria-label="One more">+</button></div>
+        <div class="sx-math" role="status"></div>
+        <div class="sx-tables-buy"><button type="button" class="sx-btn sx-solid" data-add-meal></button>${call('Call to order')}</div>
+      </div>
+      <div class="sx-meals-rail" style="--all:${meals.length}">${group('For the whole table', tables)}${group('A plate and a drink', pairs)}</div>`;
+    const buttons = [...host.querySelectorAll('[data-meal]')], photo = host.querySelector('.sx-meals-photo');
+    const add = host.querySelector('[data-add-meal]'), bill = host.querySelector('.sx-bill'), math = host.querySelector('.sx-math');
+    const sets = meal => meal.serves ? Math.ceil(count / meal.serves) : count;
+    function paintMath() {
+      const meal = meals[index], n = sets(meal), sum = meal.price * n, shared = meal.kind === 'feast';
+      host.querySelector('#mealCount').textContent = count;
+      math.innerHTML = meal.price == null ? '<p>Ask the restaurant for the price.</p>' : `<p class="sx-bill-total"><span>${n} ${shared ? (n === 1 ? 'table' : 'tables') : n === 1 ? 'combo' : 'combos'}${meal.saving ? `<small>On the menu <s>${money(meal.menuPrice * n)}</s></small>` : ''}</span><strong>${money(sum)}</strong></p>
+        ${shared ? `<p>${money(Math.round(sum / count))} a person${meal.saving ? ' · ' + money(meal.saving * n) + ' less than the menu' : ''}</p>` : ''}
+        ${shared && count > 24 ? `<a href="${route('catering')}#planner" data-rpx-pass data-chat="catering">For a group this size, ask the catering agent about trays</a>` : ''}`;
+      clearTimeout(addTimer);
+      add.hidden = meal.price == null;
+      add.textContent = 'Add ' + (n === 1 ? 'this ' + (shared ? 'table' : 'combo') : n + (shared ? ' tables' : ' combos')) + ' to bag';
+    }
+    function paint(next) {
+      const way = next < index ? -1 : 1, changed = meals[next].kind !== meals[index].kind;
+      index = next;
+      const meal = meals[index];
+      // until someone sets a number, count the people this table feeds, or one combo
+      if (changed) counted = false;
+      if (!counted) count = meal.serves || 1;
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      setDown(photo, meal, way);
+      bill.dataset.kind = meal.kind;
+      host.querySelector('#mealCountLabel').textContent = meal.kind === 'feast' ? 'How many are eating?' : 'How many combos?';
+      host.querySelector('.sx-tables-detail').innerHTML = `<h${level + 1}>${e(meal.title)}</h${level + 1}>${meal.line ? `<p class="sx-tables-line">${e(meal.line)}</p>` : ''}${dishRows(meal.items)}`;
+      paintMath();
+    }
+    host.addEventListener('click', event => {
+      const choice = event.target.closest('[data-meal]');
+      if (choice) { if (Number(choice.dataset.meal) !== index) paint(Number(choice.dataset.meal)); return; }
+      const step = event.target.closest('[data-count]'), meal = meals[index];
+      if (step) { counted = true; count = Math.max(1, Math.min(meal.kind === 'feast' ? 60 : 20, count + Number(step.dataset.count))); return paintMath(); }
+      if (!event.target.closest('[data-add-meal]')) return;
+      const n = sets(meal), added = meal.kind === 'feast' ? R.addFeast(meal.id, n) : meal.items.every(({ dish }) => R.add(dish.id, n));
+      add.textContent = added ? 'Added to your bag' : 'Could not be added';
+      clearTimeout(addTimer);
+      addTimer = setTimeout(paintMath, 1800);
+    });
+    paint(0);
+  }
+  // The last spread is cleared to one side while the next is set down.
+  function setDown(photo, meal, way) {
+    const image = new Image(1300, 750), last = photo.lastElementChild;
+    if (!last) image.loading = 'lazy';
+    image.decoding = 'async';
+    image.src = meal.spread ? 'resimages/' + meal.spread + '.webp' : /\.\w+$/.test(meal.image) ? meal.image : 'resimages/' + meal.image + '.webp';
+    image.alt = meal.spreadAlt || '';
+    image.className = meal.spread ? 'is-laid' : '';
+    while (photo.children.length > 1) photo.firstElementChild.remove();
+    photo.append(image);
+    if (last && (calm() || !last.animate)) last.remove();
+    else if (last) {
+      last.alt = '';
+      last.animate([{ opacity: 1 }, { opacity: 0, translate: `${way * -9}% 0`, scale: .94 }], { duration: 420, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' }).onfinish = () => last.remove();
+      image.animate([{ opacity: 0, translate: `${way * 12}% 0`, rotate: `${way * 5}deg`, scale: .88 }, { opacity: 1, offset: .5 }, { translate: '0 0', rotate: '0deg', scale: 1 }], { duration: 950, easing: 'cubic-bezier(.16,1,.3,1)' });
+    }
+  }
+  const dishRows = items => `<ul>${items.map(({ dish, count }, i) => `<li style="--i:${i}"><span>${e(dish.name)}${count > 1 ? ` <i>× ${count}</i>` : ''}</span>${dish.price == null ? '' : `<span>${money(dish.price * count)}</span>`}</li>`).join('')}</ul>`;
+
+  /* ---------- $100 tables on their own ---------- */
   function mountTables(host, { level = 2 } = {}) {
     const feasts = R.feastsFor();
     host.hidden = !feasts.length;
@@ -53,21 +141,8 @@
       tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; });
       if (focus) tabs[index].focus();
       panel.setAttribute('aria-labelledby', tabs[index].id);
-      // the last spread is cleared to one side while the next is set down
-      const image = new Image(1300, 750), last = photo.lastElementChild;
-      image.src = 'resimages/' + (feast.spread || feast.image) + '.webp';
-      image.alt = feast.spreadAlt || '';
-      image.className = feast.spread ? 'is-laid' : '';
-      while (photo.children.length > 1) photo.firstElementChild.remove();
-      photo.append(image);
-      if (last && (calm() || !last.animate)) last.remove();
-      else if (last) {
-        last.alt = '';
-        last.animate([{ opacity: 1 }, { opacity: 0, translate: `${way * -9}% 0`, scale: .94 }], { duration: 420, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' }).onfinish = () => last.remove();
-        image.animate([{ opacity: 0, translate: `${way * 12}% 0`, rotate: `${way * 5}deg`, scale: .88 }, { opacity: 1, offset: .5 }, { translate: '0 0', rotate: '0deg', scale: 1 }], { duration: 950, easing: 'cubic-bezier(.16,1,.3,1)' });
-      }
-      detail.innerHTML = `<h${level + 1}>${e(feast.title)}</h${level + 1}><p class="sx-tables-line">${e(feast.line)}</p>
-        <ul>${feast.items.map(({ dish, count }, i) => `<li style="--i:${i}"><span>${e(dish.name)}${count > 1 ? ` <i>× ${count}</i>` : ''}</span><span>${money(dish.price * count)}</span></li>`).join('')}</ul>`;
+      setDown(photo, feast, way);
+      detail.innerHTML = `<h${level + 1}>${e(feast.title)}</h${level + 1}><p class="sx-tables-line">${e(feast.line)}</p>${dishRows(feast.items)}`;
       paintMath();
     }
     host.addEventListener('click', event => {
@@ -296,15 +371,13 @@
   function offersPage(main) {
     main.className = 'sx';
     const offers = R.active(data.offers, R.branch).filter(offer => offer.kind !== 'combo');
-    main.innerHTML = `<section class="sx-wall sx-page-top"><div class="sx-wrap"><div id="hundredTables"></div></div></section>
-      <section class="combo-meals" id="offers-combos" aria-label="Combo meals"></section>
+    main.innerHTML = `<section class="sx-wall sx-page-top" id="offers-combos" aria-label="Combo meals"><div class="sx-wrap"><div id="hundredTables"></div></div></section>
       ${offers.length ? `<section class="sx-wrap sx-band" aria-labelledby="nowTitle"><header class="sx-head"><h2 id="nowTitle">On now</h2></header><div class="sx-now">${offers.map(offer => {
         const url = offer.url || (offer.kind === 'limited' ? route('catering') + '#planner' : R.branch?.orderUrl || route('menu'));
         return `<a href="${e(url)}"><img src="${e(offer.image)}" alt="" loading="lazy"><span><b>${e(offer.title)}</b><small>${e(offer.description)}</small><em>${e(offer.cta || 'See details')} ${arrow}</em></span></a>`;
       }).join('')}</div></section>` : ''}
       <section class="sx-gold-band" aria-label="${e(data.rewards?.name || 'Rewards')}"><div class="sx-wrap" id="rewardsBlock"></div></section>`;
-    mountCombos(main.querySelector('#offers-combos'));
-    mountTables(main.querySelector('#hundredTables'), { level: 1 });
+    mountMeals(main.querySelector('#hundredTables'), { level: 1 });
     mountRewards(main.querySelector('#rewardsBlock'), { more: true });
   }
   function eventsPage(main) {
@@ -428,6 +501,6 @@
     mountGiftCards(main.querySelector('#giftBlock'));
   }
 
-  window.RestaurantOffers = { mountTables, mountCombos, mountRewards, mountGiftCards, mountGiftPreview };
+  window.RestaurantOffers = { mountMeals, mountTables, mountCombos, mountRewards, mountGiftCards, mountGiftPreview };
   window.RestaurantViews = { ...window.RestaurantViews, offers: offersPage, events: eventsPage, rewards: rewardsPage, 'gift-cards': giftCardsPage };
 })();

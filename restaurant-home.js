@@ -450,7 +450,7 @@
   });
   if (!offersSection.hidden) {
     const offersLink = $('[data-home-offers]');
-    offersLink.href = document.querySelector('#hundred') ? '#hundred' : '#upcoming';
+    offersLink.href = '#' + (document.querySelector('#hundred, #combo-meals') || { id: 'upcoming' }).id;
     offersLink.setAttribute('data-rpx-pass', '');
   }
   function paintAppDownloads(branch) {

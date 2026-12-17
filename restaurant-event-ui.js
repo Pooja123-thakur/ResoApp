@@ -38,11 +38,13 @@ globalThis.RestaurantEventUI = (() => {
   // A number with minus and plus. `key` names the value in the plan, such as guests or items.centerpiece.
   const stepper = (key, value, label, by = 1) => `<span class="ev-num"><button type="button" data-add="${e(key)}:${-by}" aria-label="Fewer: ${e(label)}"${value <= (key === 'guests' ? 1 : 0) ? ' disabled' : ''}>−</button><input type="number" inputmode="numeric" min="0" max="2000" value="${value}" data-field="${e(key)}" aria-label="${e(label)}"><button type="button" data-add="${e(key)}:${by}" aria-label="More: ${e(label)}">+</button></span>`;
   const sample = '<p class="ev-sample"><b>Preview</b> Prices, dates and payments here are samples. Nothing is booked or charged.</p>';
-  const select = (field, value, options, empty, label) => `<select class="ev-blank${value ? ' is-set' : ''}" data-field="${field}" aria-label="${e(label)}"><option value="">${e(empty)}</option>${options.map(([id, name]) => `<option value="${e(id)}"${id === value ? ' selected' : ''}>${e(name)}</option>`).join('')}</select>`;
+  const select = (field, value, options, empty) => `<select id="celebration-${field}" data-field="${field}"><option value="">${e(empty)}</option>${options.map(([id, name]) => `<option value="${e(id)}"${id === value ? ' selected' : ''}>${e(name)}</option>`).join('')}</select>`;
   function sentence(plan, { hall = true } = {}) {
-    return `<h2>Your celebration</h2><p class="ev-ask">${select('occasion', plan.occasion, C.occasions.map(name => [name, name]), 'Your occasion', 'Occasion')} <span>for</span> <span class="ev-keep">${stepper('guests', plan.guests, 'Guests', 5)} <span>guests</span></span>
-      <span class="ev-keep"><span>on</span> <label class="ev-blank ev-when${plan.date ? ' is-set' : ''}"><span>${plan.date ? e(day(plan.date)) : 'a date'}</span><input type="date" min="${Cart.shift(Cart.today(), 1)}" value="${e(plan.date)}" data-field="date" aria-label="Event date"></label></span>
-      ${hall ? `<span class="ev-keep"><span>in</span> ${select('hall', plan.place === 'hall' ? plan.hall : '', C.halls.map(item => [item.id, item.name]), 'any hall', 'Hall')}</span>` : ''}</p>`;
+    return `<h2 id="celebrationTitle">Your celebration</h2><div class="ev-ask">
+      <div class="ev-ask-field"><label for="celebration-occasion">Occasion</label>${select('occasion', plan.occasion, C.occasions.map(name => [name, name]), 'Choose an occasion')}</div>
+      <div class="ev-ask-field" role="group" aria-labelledby="celebrationGuests"><span id="celebrationGuests">Guest count</span>${stepper('guests', plan.guests, 'Guests', 5)}</div>
+      <div class="ev-ask-field ev-when"><label for="celebration-date">Event date</label><input id="celebration-date" type="date" min="${Cart.shift(Cart.today(), 1)}" value="${e(plan.date)}" data-field="date"></div>
+      ${hall ? `<div class="ev-ask-field"><label for="celebration-hall">Hall</label>${select('hall', plan.place === 'hall' ? plan.hall : '', C.halls.map(item => [item.id, item.name]), 'Any hall')}</div>` : ''}</div>`;
   }
 
   /* ---------- month calendar ---------- */
@@ -304,7 +306,7 @@ globalThis.RestaurantEventUI = (() => {
         <div class="sx-hero-photo"><img src="resimages/rip/${text.photo}" alt="${e(text.alt)}" fetchpriority="high"${text.focus ? ` style="object-position:${text.focus}"` : ''}></div>
         <div class="sx-hero-copy"><h1 id="serviceTitle">${e(text.title)}</h1><p>${e(text.line)}</p><div class="sx-row"><a class="sx-btn sx-gold" href="${text.to}">${e(text.label || text.action)}</a><button type="button" class="sx-btn" data-start-chat="${view}">Ask the ${e(window.RestaurantPlanner.AGENTS[view].name)}</button></div></div>
         <nav class="sx-switch" aria-label="Event services">${Object.entries(labels).map(([id, label]) => `<a href="${route(id)}"${id === view ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
-        <div class="sx-invite" data-live="sentence"></div></section>${BODY[view]()}${window.RestaurantServices.more(view)}`;
+        <section class="sx-invite" data-live="sentence" aria-labelledby="celebrationTitle"></section></section>${BODY[view]()}${window.RestaurantServices.more(view)}`;
     const parts = { sentence: plan => sentence(plan, { hall: view !== 'catering' }), packs: packages, own: ownFood, halls: hallView, bars, trays, feasts, menus, service, decor: decorPacks, colors, pieces: decorList, sign };
     const refresh = live(main, Object.fromEntries([...main.querySelectorAll('[data-live]')].map(box => [`[data-live="${box.dataset.live}"]`, parts[box.dataset.live]])));
     wire(main, dialog, refresh);

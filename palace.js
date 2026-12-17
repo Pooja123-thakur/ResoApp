@@ -14,6 +14,19 @@
     ruby: 'Ruby & Blush'
   };
   const featuredPalettes = ['durbar', 'ivory', 'emerald', 'navy'];
+  /* Ten combinations for the switcher at the top: five royal, five light. */
+  const headerPalettes = [
+    ['durbar', 'Pomegranate', 'Marble and pomegranate', '#f5f2ec', '#8c1436', '#ecc069'],
+    ['ivory', 'Burgundy', 'Ivory and burgundy', '#fbf5e9', '#753347', '#dcc08b'],
+    ['navy', 'Royal Navy', 'Navy and antique gold', '#f5f3eb', '#293e61', '#ccb278'],
+    ['emerald', 'Emerald', 'Emerald and champagne', '#f4f3e8', '#255541', '#d2b875'],
+    ['plum', 'Plum', 'Plum and rose', '#fbf4f4', '#603957', '#e6bbcc'],
+    ['saffron', 'Saffron', 'Saffron and cream', '#fff6df', '#81530a', '#eac570'],
+    ['ruby', 'Blush', 'Ruby and blush', '#fff3ef', '#873749', '#edb9b1'],
+    ['teal', 'Jade', 'Jade and copper', '#eff6f4', '#26545a', '#dfb29e'],
+    ['slate', 'Pearl', 'Pearl and slate', '#f2f5f7', '#415266', '#c6d1df'],
+    ['olive', 'Brass', 'Parchment and brass', '#f7f5e8', '#4a5731', '#d9c38a']
+  ];
   const headings = {
     'Marcellus': '',
     'Cormorant Garamond': 'Cormorant+Garamond:ital,wght@0,400..700;1,400..700',
@@ -41,6 +54,7 @@
   const themeOptions = document.querySelector('#themeOptions');
   const morePalettes = document.querySelector('#styleMore');
   const preview = document.querySelector('#stylePreview');
+  if (!preview || !document.querySelector('#hdr') || !document.querySelector('#themeOptions') || !document.querySelector('#styleReset')) return;
   const summary = preview.querySelector('summary');
   const featuredSwatches = document.querySelector('#stylePalettes');
   const otherSwatches = document.querySelector('#styleMorePalettes');
@@ -55,8 +69,13 @@
   const DESIGN = 'palace';
   const migrate = Boolean(saved && saved.design !== DESIGN);
   if (migrate) saved = { theme: saved.theme };
+  // The site moved to its light rooms on Dec 16, 2026. A dark choice saved before that is dropped once; choosing Dark again is kept.
+  const daylight = Boolean(document.querySelector('link[href^="palace-light.css"]'));
+  const reopen = Boolean(saved && daylight && !saved.daylight);
+  if (reopen) saved = { ...saved, theme: 'light' };
   const state = {
     design: DESIGN,
+    daylight: daylight || Boolean(saved?.daylight),
     theme: (saved?.theme || configuredStyle.theme) === 'dark' ? 'dark' : 'light',
     palette: Object.hasOwn(palettes, saved?.palette) ? saved.palette : defaults.palette,
     heading: Object.hasOwn(headings, saved?.heading) ? saved.heading : defaults.heading,
@@ -71,6 +90,15 @@
     </label>`);
   }
   morePalettes.open = !featuredPalettes.includes(state.palette);
+  const header = document.querySelector('#hdr');
+  header.insertAdjacentHTML('afterbegin', `<div class="palette-bar" role="group" aria-label="Color combinations">
+    <span class="palette-bar-label">Colors</span>
+    <div class="palette-bar-list">${headerPalettes.map(([id, name, title, paper, accent, gold]) => `<button type="button" data-palette="${id}" title="${title}" aria-pressed="false">
+      <span class="palette-swatch" aria-hidden="true"><i style="background:${paper}"></i><i style="background:${accent}"></i><i style="background:${gold}"></i></span>
+      <span>${name}</span>
+    </button>`).join('')}</div>
+  </div>`);
+  const paletteBar = header.querySelector('.palette-bar');
   for (const name of Object.keys(headings)) heading.add(new Option(name));
   for (const name of Object.keys(bodies)) body.add(new Option(name));
 
@@ -96,6 +124,7 @@
     themeColor.content = getComputedStyle(root).getPropertyValue('--bg').trim();
     themeOptions.querySelector('input[value="' + state.theme + '"]').checked = true;
     preview.querySelector('input[name="preview-palette"][value="' + state.palette + '"]').checked = true;
+    paletteBar.querySelectorAll('[data-palette]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.palette === state.palette)));
     heading.value = state.heading;
     body.value = state.body;
   }
@@ -105,6 +134,12 @@
   }
   themeOptions.addEventListener('change', e => {
     state.theme = e.target.value;
+    saveStyle();
+  });
+  paletteBar.addEventListener('click', e => {
+    const button = e.target.closest('[data-palette]');
+    if (!button) return;
+    state.palette = button.dataset.palette;
     saveStyle();
   });
   preview.addEventListener('change', e => {
@@ -126,7 +161,7 @@
     summary.focus({ preventScroll: true });
     e.stopPropagation();
   });
-  if (migrate) saveStyle(); else applyStyle();
+  if (migrate || reopen) saveStyle(); else applyStyle();
   themeOptions.hidden = false;
   preview.hidden = false;
 })();
@@ -188,22 +223,32 @@
     ['The food was amazing and inexpensive!', 'Mya G · Google']
   ];
   const galleryPlane = $('.gal-plane');
-  galleryPlane.innerHTML = SECTIONS.map((section, i) => `<li><button type="button" class="gal-tile${i === 0 ? ' is-on' : ''}" data-open-menu data-cat="${esc(section.id)}" aria-current="${i === 0}">
-    <span class="gal-name">${esc(section.name)}</span>
-    <span class="gal-cuis">${esc(section.cuisine)}</span>
-  </button></li>`).join('');
-  $('#galDishes').innerHTML = SECTIONS.map((section, i) => `<img class="gal-dish${i === 0 ? ' is-on' : ''}" src="resimages/plates/menu-${esc(section.id)}.webp" alt="${esc(section.dish)}" width="960" height="960" loading="lazy" decoding="async">`).join('');
+  if (galleryPlane && $('#galDishes')) {
+    galleryPlane.innerHTML = SECTIONS.map((section, i) => `<li><button type="button" class="gal-tile${i === 0 ? ' is-on' : ''}" data-open-menu data-cat="${esc(section.id)}" aria-current="${i === 0}">
+      <span class="gal-name">${esc(section.name)}</span>
+      <span class="gal-cuis">${esc(section.cuisine)}</span>
+    </button></li>`).join('');
+    $('#galDishes').innerHTML = SECTIONS.map((section, i) => `<img class="gal-dish${i === 0 ? ' is-on' : ''}" src="resimages/plates/menu-${esc(section.id)}.webp" alt="${esc(section.dish)}" width="960" height="960" loading="lazy" decoding="async">`).join('');
+  }
 
   /* header + drawer */
   const hdr = $('#hdr');
-  const setMenu = open => { root.classList.toggle('menu-open', open); $('#menuBtn').setAttribute('aria-expanded', open); if (open) $('#closeBtn').focus(); };
-  $('#menuBtn').addEventListener('click', () => setMenu(true));
-  $('#closeBtn').addEventListener('click', () => setMenu(false));
-  $('#scrim').addEventListener('click', () => setMenu(false));
-  $$('#drawer nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  const menuBtn = $('#menuBtn'), closeBtn = $('#closeBtn'), scrim = $('#scrim');
+  const setMenu = open => {
+    if (!menuBtn || !closeBtn) return;
+    root.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    if (open) closeBtn.focus();
+  };
+  if (menuBtn && closeBtn && scrim) {
+    menuBtn.addEventListener('click', () => setMenu(true));
+    closeBtn.addEventListener('click', () => setMenu(false));
+    scrim.addEventListener('click', () => setMenu(false));
+    $$('#drawer nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  }
   const mBtn = $('#motionBtn');
-  if (reduce) { root.dataset.motion = 'off'; mBtn.setAttribute('aria-checked', 'false'); }
-  mBtn.addEventListener('click', () => { const on = root.dataset.motion === 'off'; root.dataset.motion = on ? 'on' : 'off'; mBtn.setAttribute('aria-checked', on); onScroll(); });
+  if (mBtn && reduce) { root.dataset.motion = 'off'; mBtn.setAttribute('aria-checked', 'false'); }
+  mBtn?.addEventListener('click', () => { const on = root.dataset.motion === 'off'; root.dataset.motion = on ? 'on' : 'off'; mBtn.setAttribute('aria-checked', on); onScroll(); });
 
   /* Restaurant book menu */
   const stage = $('#bookStage'), book = $('#book'), bookMenuPage = $('#bookMenuPage'), bookDishPage = $('#bookDishPage'), info = $('#bkInfo'), sheen = $('.book-sheen');
@@ -268,18 +313,40 @@
   const dishTitle = window.RestaurantMenu.title;
   const dietLabel = window.RestaurantMenu.diet;
   const nutritionEntries = dish => Object.entries(dish.nut || {}).filter(([, value]) => value != null && value !== '');
-  // Every row keeps the same columns: mark, name, price, details, add.
-  const rowHTML = it => `<li class="mn-dish bk-dish-card">
-    <div class="mn-top">${window.RestaurantMenu.mark(dietLabel(it))}<button class="mn-name bk-row" type="button" data-dish="${esc(it.id)}" aria-label="See ${esc(it.name)}${it.featured >= 0 ? ', signature dish' : ''}" aria-pressed="false">${dishTitle(it)}</button>
-      <span class="mn-price">${it.price == null ? 'Ask for price' : money(it.price)}</span></div>
-    ${it.desc || it.includes.length ? `<p class="mn-text">${esc(it.desc || it.includes.join(', '))}</p>` : ''}
-    <div class="mn-facts">${window.RestaurantMenu.highlights(it)}${window.RestaurantMenu.facts(it)}</div>
-    <div class="mn-acts">
-      <button class="mn-more" type="button" data-row-details="${esc(it.id)}" aria-controls="bkInfo" aria-expanded="false" aria-label="Details for ${esc(it.name)}">Details</button>
-      ${it.price == null ? '' : `<button class="mn-add bk-add" type="button" data-row-order="${esc(it.id)}"
-        aria-label="${it.modifiers?.length ? 'Choose options for ' : 'Add to bag: '}${esc(it.name)}">${it.modifiers?.length ? 'Choose options' : 'Add to bag'}</button>`}
-    </div>
-  </li>`;
+  // The homepage's own menu: categories in a row, the list on the left and the dish on the right. The older previews keep theirs.
+  const laid = Boolean(window.RestaurantOrder);
+  const rowHTML = dish => {
+    const diet = dietLabel(dish);
+    const heat = window.RestaurantMenu.heat(dish);
+    const nutrients = ['Calories', 'Protein', 'Carbs', 'Fat'].filter(label => dish.nut?.[label] != null && dish.nut[label] !== '');
+    const facts = window.RestaurantMenu.facts(dish);
+    const tags = [
+      diet && `<span>${window.RestaurantMenu.mark(diet)}<span aria-hidden="true">${diet === 'Vegetarian' ? 'Veg' : 'Non-veg'}</span></span>`,
+      heat && (laid ? `<span><span class="bk-chili" aria-hidden="true">${'<svg><use href="#i-chili"/></svg>'.repeat(dish.heat)}</span>${esc(heat)}<span class="sr-only"> heat</span></span>`
+        : `<span><span aria-hidden="true">🌶</span> ${esc(heat)} heat</span>`),
+      dish.featured >= 0 && `<span class="bk-card-signature"><svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>Signature</span>`
+    ].filter(Boolean).join('');
+    return `<li class="bk-dish-card">
+      ${dish.img ? `<figure class="bk-card-photo"><img src="resimages/${esc(dish.img)}.webp" alt="" width="300" height="200" loading="lazy" decoding="async">
+        ${dish.hasDishPhoto && !dish.samplePhoto ? '' : '<figcaption>Illustrative photo</figcaption>'}</figure>` : ''}
+      <div class="bk-card-copy">
+        ${tags ? `<div class="bk-card-tags">${tags}</div>` : ''}
+        <button class="mn-name bk-row" type="button" data-dish="${esc(dish.id)}" aria-label="See ${esc(dish.name)}${dish.featured >= 0 ? ', signature dish' : ''}" aria-pressed="false">${esc(dish.name)}</button>
+        ${dish.desc || dish.includes.length ? `<p class="bk-card-description">${esc(dish.desc || dish.includes.join(', '))}</p>` : ''}
+        ${facts ? `<div class="bk-card-notes">${dish.allergenNote || dish.allergens?.length || dish.menuAllergens?.length
+          ? `<span class="bk-card-warning" aria-hidden="true">${laid ? ico('i-alert') : '⚠\uFE0E'}</span>` : ''}${facts}</div>` : ''}
+        ${nutrients.length ? `<dl class="bk-card-nutrition">${nutrients.map(label => `<div><dt>${label}</dt><dd>${esc(dish.nut[label])}${label === 'Calories' && /^\d+(?:[.,]\d+)?$/.test(dish.nut[label]) ? ' kcal' : ''}</dd></div>`).join('')}</dl>
+          ${dish.sampleNutrition && !laid ? `<small class="bk-card-sample">Sample nutrition${heat ? ' and heat' : ''} per serving</small>` : ''}` : ''}
+      </div>
+      <div class="bk-card-actions">
+        <span class="mn-price">${dish.price == null ? 'Ask for price' : money(dish.price)}</span>
+        ${dish.price == null ? '' : `<button class="mn-add bk-add" type="button" data-row-order="${esc(dish.id)}"
+          aria-label="${dish.modifiers?.length ? 'Choose options for ' : 'Add to bag: '}${esc(dish.name)}">
+          <svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span>${dish.modifiers?.length ? 'Choose options' : 'Add to bag'}</span></button>`}
+        <button class="mn-more" type="button" data-row-details="${esc(dish.id)}" aria-controls="bkInfo" aria-expanded="false" aria-label="Details for ${esc(dish.name)}">View details <span aria-hidden="true">›</span></button>
+      </div>
+    </li>`;
+  };
   const searchQuery = () => bookSearch.value.trim().toLowerCase();
   const filtersOn = () => window.RestaurantMenu.active(picked).length;
   bookChoices.innerHTML = window.RestaurantMenu.choices(DISHES).map(({ id, name, any, options }) => `<fieldset><legend>${esc(name)}</legend>${[['', any], ...options].map(([value, label], i) =>
@@ -315,14 +382,14 @@
     const daily = section.id === 'daypart';
     const line = searching ? (daily ? 'Matching dishes for ' + meal + '.' : 'Matching dishes from across the Palace menu.') : section.line;
     const unfiltered = !searching && !filtersOn();
-    const offerList = (title, rows) => rows.length ? `<section class="bk-offers"><h4>${esc(title)}</h4><ul class="mn-list">${rows.map(([name, price, copy]) =>
-      `<li class="mn-dish"><div class="mn-top"><span class="mn-name">${esc(name)}</span>${price == null ? '' : `<span class="mn-price">${esc(money(price))}</span>`}</div><p class="mn-text">${esc(copy)}</p></li>`).join('')}</ul></section>` : '';
+    const offerList = (title, rows) => rows.length ? `<section class="bk-offers"><h4>${esc(title)}</h4><ul class="mn-list">${rows.map(([name, price, copy, order]) =>
+      `<li class="mn-dish"><div class="mn-top"><span class="mn-name">${esc(name)}</span>${price == null ? '' : `<span class="mn-price">${esc(money(price))}</span>`}</div><p class="mn-text">${esc(copy)}</p>${order && price != null && window.RestaurantOrder ? `<div class="mn-acts"><button class="mn-add bk-add" type="button" ${order[0]}="${esc(order[1])}" aria-label="Add to bag: ${esc(name)}">Add to bag</button></div>` : ''}</li>`).join('')}</ul></section>` : '';
     const together = items => items.every(dish => dish.price != null) ? items.reduce((sum, dish) => sum + dish.price, 0) : null;
     const combos = unfiltered && (section.offers || section.offerIds?.length)
       ? restaurant.combosFor().filter(combo => section.offers || section.offerIds.includes(combo.id)) : [];
     const extras = !unfiltered ? '' : (section.offers ? offerList('Sharing tables', restaurant.feastsFor().map(feast => [feast.title, feast.price,
-        `Feeds ${feast.serves}. ${feast.items.map(({ dish, count }) => (count > 1 ? count + ' × ' : '') + dish.name).join(', ')}`])) : '')
-      + offerList(daily ? mealName() + ' combos' : 'Plate and drink combos', combos.map(combo => [combo.title, together(combo.items), combo.items.map(dish => dish.name).join(', ')]))
+        `Feeds ${feast.serves}. ${feast.items.map(({ dish, count }) => (count > 1 ? count + ' × ' : '') + dish.name).join(', ')}`, ['data-order-feast', feast.id]])) : '')
+      + offerList(daily ? mealName() + ' combos' : 'Plate and drink combos', combos.map(combo => [combo.title, together(combo.items), combo.items.map(dish => dish.name).join(', '), ['data-order-combo', combo.id]]))
       + (section.offers ? offerList('On now', restaurant.active(restaurant.data.offers, restaurant.branch).filter(offer => offer.kind !== 'combo').map(offer => [offer.title, null, offer.description])) : '');
     const drinks = section.drinksNote && !searching && restaurant.data.drinks
       ? `<p class="bk-note">Beer, wine, and spirits are also available. Ask your server or see the official drinks menu.</p><a class="bk-link" href="${esc(restaurant.data.drinks)}" target="_blank" rel="noopener" data-rpx-pass>Official drinks menu <svg class="ico"><use href="#i-arrow"/></svg></a>`
@@ -332,18 +399,26 @@
       return { ...category, count: rows.length, rows: rows.map(rowHTML).join(''), photo: restaurant.categoryPhoto(category.id) ? category.id : rows[0]?.k };
     }).filter(group => group.count);
     const { rail, group } = window.RestaurantMenu;
+    // Said once under each list, instead of on every dish.
+    const foot = rows => laid && rows.some(dish => dish.sampleNutrition) ? `<p class="bk-foot"><span>Sample nutrition${rows.some(dish => dish.sampleNutrition && window.RestaurantMenu.heat(dish)) ? ' and heat' : ''} per serving. Please confirm allergens with staff before ordering.</span></p>` : '';
+    const inGroup = id => id === 'all' ? items : items.filter(dish => categoryOf(section, dish) === id);
     const single = groups.length === 1 && groups[0].id === 'all';
     const filtering = searching || filtersOn() > 0;
     const body = !items.length ? `<p class="mn-empty">${esc(filtering ? 'Nothing matches your search or filters.' : section.empty || 'No dishes are listed in this menu.')}</p>`
-      : single && !section.offers ? `<ul class="mn-list bk-list">${groups[0].rows}</ul>`
-        : `<div class="mn${groups.length > 1 ? ' has-rail' : ''}">${rail(groups)}<div class="mn-groups">${groups.map(item => group({ ...item, level: 4, css: 'bk-list' })).join('')}</div></div>`;
-    const chosen = window.RestaurantMenu.active(picked);
+      : single && !section.offers ? `<ul class="mn-list bk-list">${groups[0].rows}</ul>${foot(items)}`
+        : `<div class="mn${groups.length > 1 ? ' has-rail' : ''}">${rail(groups)}<div class="mn-groups">${groups.map(item => group({ ...item, level: 4, css: 'bk-list', foot: foot(inGroup(item.id)) })).join('')}</div></div>`;
+    // All, Veg or Non-veg, beside the heading. It is the Diet filter, one tap away, and the key to the marks.
+    const here = DISHES.filter(searching && !daily ? () => true : section.match);
+    const split = laid && (picked.diet || ['Vegetarian', 'Non-vegetarian'].every(diet => here.some(dish => dietLabel(dish) === diet)));
+    const chosen = window.RestaurantMenu.active(picked).filter(({ id }) => !split || id !== 'diet');
+    const dietSwitch = `<div class="bk-diet" role="group" aria-label="Show">${[['', 'All'], ['veg', 'Veg', 'Vegetarian'], ['nonveg', 'Non-veg', 'Non-vegetarian']].map(([value, label, full]) =>
+      `<button type="button" data-diet="${value}" aria-pressed="${value === (picked.diet || '')}"${full ? ` aria-label="${full}"><i class="mn-mark is-${value === 'veg' ? 'veg' : 'meat'}" aria-hidden="true"></i>` : '>'}${label}</button>`).join('')}</div>`;
     return `<div class="bk-k">
       ${daily ? mealsHTML() : ''}
       <header class="bk-heading">
         <div><h3>${esc(searching ? 'Search results' : section.name)}</h3>
           ${line && items.length ? `<p class="bk-line">${esc(line)}</p>` : ''}</div>
-        ${items.some(dish => dietLabel(dish)) ? window.RestaurantMenu.key(['Vegetarian', 'Non-vegetarian']) : ''}
+        ${split ? dietSwitch : items.some(dish => dietLabel(dish)) ? window.RestaurantMenu.key(['Vegetarian', 'Non-vegetarian']) : ''}
       </header>
       ${chosen.length ? `<p class="bk-picked"><span>Showing</span>${chosen.map(({ id, label }) => `<button type="button" data-unpick="${id}" aria-label="Remove filter: ${esc(label)}">${esc(label)} <span aria-hidden="true">×</span></button>`).join('')}</p>` : ''}
       ${extras}${drinks}${body}
@@ -380,18 +455,19 @@
     const tags = [diet && window.RestaurantMenu.mark(diet).replace(/<span class="rp-sr-only">.*?<\/span>/, '') + esc(diet), heat && esc(heat) + ' heat', d.sample && 'Sample dish'].filter(Boolean);
     return `<button class="bi-x" type="button" data-info-hide aria-label="Close dish details">${ico('i-x')}</button>
       <div class="bi-scroll">
-        <header ${a('bi-hero')}><img src="resimages/${esc(d.img)}.webp" alt="" width="300" height="300">
+        <header ${a('bi-hero')}><img src="resimages/${esc(d.img)}.webp" alt="" width="300" height="300">${laid && d.img && !(d.hasDishPhoto && !d.samplePhoto) ? '<small class="bi-ill">Illustrative photo</small>' : ''}
           <div><p class="eyebrow">${esc(d.cat)}</p><h3>${dishTitle(d)}</h3><b class="bi-price">${money(d.price)}</b></div></header>
         <div ${a()}>${d.desc ? `<p class="bi-desc">${esc(d.desc)}</p>` : ''}
           ${tags.length ? `<p class="bi-tags">${tags.map(tag => `<span>${tag}</span>`).join('')}</p>` : ''}</div>
         <section ${a('bi-sec')}><h4 class="bi-h">Nutrition <small>per serving${d.sampleNutrition ? ', sample values' : ''}</small></h4>
-          ${nutrients.length ? `<div class="bi-nut">${main.map(([label, value]) => `<div class="is-${esc(label.toLowerCase())}"><b>${esc(value)}</b><span>${esc(label)}</span></div>`).join('')}</div>${energyBar(d.nut)}
+          ${nutrients.length ? `<div class="bi-nut">${main.map(([label, value]) => `<div class="is-${esc(label.toLowerCase())}"><b>${esc(value)}</b><span>${esc(label)}</span></div>`).join('')}</div>${laid ? '' : energyBar(d.nut)}
             ${more.length ? `<p class="bi-more">${more.map(([label, value]) => `${esc(label)} <b>${esc(value)}</b>`).join('<i></i>')}</p>` : ''}` : '<p class="bi-desc">Ask the restaurant for nutrition values.</p>'}</section>
         <section ${a('bi-sec')}><h4 class="bi-h">Made with</h4><p class="bi-desc">${d.includes.length ? esc(d.includes.join(', ')) : 'Ask the restaurant for ingredients'}.</p></section>
         ${groups.map((g, gi) => `<div ${a('bi-sec')} role="group" aria-label="${esc(g.n)}"><p class="bi-h">${esc(g.n)} <small>${g.many ? 'choose any' : 'choose one'}</small></p>
           <div class="bi-opts">${g.o.map(([on, op], oi) => `<button class="bi-opt" type="button" data-g="${gi}" data-o="${oi}" aria-pressed="${g.many ? st.pick[gi].has(oi) : st.pick[gi] === oi}">${esc(on)}${op ? `<em>+${money(op)}</em>` : ''}</button>`).join('')}</div></div>`).join('')}
         <section ${a('bi-sec')}><h4 class="bi-h">Allergens</h4>
           ${window.RestaurantMenu.allergenDetails(d)}${window.RestaurantMenu.allergenHelp(d.name)}</section>
+        ${window.RestaurantOrder ? `<section ${a('bi-sec')}><h4 class="bi-h">Ask MenuAssist</h4><p class="bi-ask">${[['Does it have nuts?', `Does ${d.name} have nuts?`], ['How spicy is it?', `How spicy is ${d.name}?`], ['Is it healthy?', `Is ${d.name} healthy?`], ['What goes with it?', `What goes with ${d.name}?`]].map(([label, ask]) => `<button type="button" data-order-ask="${esc(ask)}">${esc(label)}</button>`).join('')}</p></section>` : ''}
       </div>
       ${d.price == null ? '' : `<div class="bi-buy">
         <div class="bi-qty"><button type="button" data-q="-1" aria-label="One fewer">−</button><span id="biQty">${st.qty}</span><button type="button" data-q="1" aria-label="One more">+</button></div>
@@ -408,7 +484,8 @@
   const endPhoto = () => `<figure class="bk-shot bk-shot-room"><div class="bk-imgs"><img class="on" src="resimages/rip/tables-mural.webp" alt="The dining room"></div>
       <figcaption><p class="eyebrow">Royal India Palace</p><h3>The table is set.</h3><p>Richmond Hill, Queens</p></figcaption></figure>`;
 
-  // the card on the photo: shown on desktop, slid up as a sheet on phones once a dish is tapped
+  // On a wide screen the details stay open beside the list. A phone still opens them as a sheet.
+  const wideBook = () => matchMedia('(min-width:761px)').matches;
   function showInfo(on) {
     info.classList.toggle('is-off', !on);
     info.classList.toggle('is-open', on);
@@ -421,9 +498,9 @@
   function openDishDetails(dishId, trigger) {
     infoMin = false;
     photoPaused = true;
-    setDish(dishId, { animate: false, open: true });
+    setDish(dishId, { animate: wideBook() && dishId !== cur, open: true });
     detailsTrigger = trigger;
-    $('[data-info-hide]', info)?.focus({ preventScroll: true });
+    if (!wideBook()) $('[data-info-hide]', info)?.focus({ preventScroll: true }); // the sheet covers the list, the side page does not
   }
   function closeDishDetails() {
     const trigger = detailsTrigger?.isConnected ? detailsTrigger
@@ -504,7 +581,8 @@
     }
     paintPhotoControls();
     fillInfo(d, animate);
-    showInfo(open && !infoMin);
+    info.toggleAttribute('data-chosen', open); // the guest picked it, so MenuAssist may speak of it
+    showInfo(wideBook() || open && !infoMin);
   }
   bookKitchens.innerHTML = SECTIONS.map(section =>
     `<button type="button" id="book-tab-${section.id}" role="tab" aria-controls="bookMenuPage" data-kitchen="${section.id}" aria-label="${esc(section.name)}">${esc(section.tab)}</button>`
@@ -522,8 +600,9 @@
     if (!stage.hidden) $('[aria-selected="true"]', bookKitchens)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
   const menuReader = window.RestaurantMenu.follow(bookMenuPage, { scroller: bookMenuPage, offset: () => {
-    const rail = $('.mn-rail', bookMenuPage);
-    return rail && getComputedStyle(rail).borderBottomWidth !== '0px' ? rail.offsetHeight : 0;
+    const rail = $('.mn-rail', bookMenuPage), style = rail && getComputedStyle(rail);
+    // Once the list moves, only the names of the row stay in view.
+    return style && style.borderBottomWidth !== '0px' ? rail.offsetHeight + (parseFloat(style.top) || 0) : 0;
   } });
   // Opens the page at a category, or at one dish.
   function placeMenu(category, dishId, smooth = false) {
@@ -583,7 +662,7 @@
     if (job !== spreadJob) return;
     paintSpread(i, dishId, category);
     [bookMenuPage, bookDishPage, info].forEach(el => el.getAnimations().forEach(a => a.cancel()));
-    await Promise.all([bookMenuPage, bookDishPage].map(el => waitAnim(el, [{ opacity: 0, transform: `translateX(${dir * 22}px) scale(.995)` }, { opacity: 1, transform: 'none' }], { duration: 560, easing: ez })));
+    await Promise.all([bookMenuPage, bookDishPage, ...(wideBook() ? [info] : [])].map(el => waitAnim(el, [{ opacity: 0, transform: `translateX(${dir * 22}px) scale(.995)` }, { opacity: 1, transform: 'none' }], { duration: 560, easing: ez })));
     if (job === spreadJob) busy = false;
   }
   function resolveOpen(cat, dishId) {
@@ -603,7 +682,8 @@
   function setBookContext(open) {
     root.classList.toggle('book-open', open);
     root.classList.toggle('has-chat', open);
-    [hdr, $('#mainContent'), $('#contact'), $('.rp-skip'), $('.restaurant-connect')].forEach(element => { if (element) element.inert = open; });
+    [hdr, $('#mainContent'), $('#content'), $('.rp-page #rooms'), $('#contact'), $('#pageFooter'), $('.rp-skip'), $('.restaurant-connect')]
+      .forEach(element => { if (element) element.inert = open; });
     bookTriggers.forEach(trigger => trigger.setAttribute('aria-expanded', String(open)));
   }
   // The menu counts as a page in the browser's history, so a phone's own Back gesture closes it instead of leaving the site.
@@ -615,7 +695,7 @@
     else if (open) closeMenuPop();
   });
   function goBack() {
-    if (info.classList.contains('is-open')) closeDishDetails();
+    if (info.classList.contains('is-open') && !wideBook()) closeDishDetails();
     else if (fromLink && history.length > 1 && document.referrer.startsWith(location.origin + '/')) history.back();
     else closeMenuPop();
   }
@@ -628,12 +708,13 @@
       return;
     }
     menuFocus = trigger?.closest('#drawer') ? $('#menuBtn') : document.activeElement;
+    trigger?.closest('dialog#drawer[open]')?.close();
     setMenu(false);
     clearTimeout(hideBookTimer);
     infoMin = false;
     spread = Math.max(0, pagesOf().indexOf(target));
     paintSpread(spread, dishId, category);
-    showInfo(false);
+    if (!wideBook()) showInfo(false);
     coverDish.src = $('.bk-imgs img.on', bookDishPage)?.src || '';
     stage.hidden = false;
     placeMenu(category, dishId);
@@ -641,10 +722,9 @@
     if (!fromLink && !inHistory()) try { history.pushState({ palaceMenu: true }, ''); } catch { /* Framed page: Back leaves it as usual. */ }
     turnFrame = requestAnimationFrame(() => {
       stage.classList.add('is-on');
-      const focusDeadline = performance.now() + 350;
+      const focusDeadline = performance.now() + 900;
       const focusClose = () => {
-        const active = document.activeElement;
-        if (bookClosing || (active !== menuFocus && active !== document.body) ||
+        if (bookClosing || stage.contains(document.activeElement) ||
             document.querySelector('dialog[open], .rpx.is-open') || root.classList.contains('menu-open')) return;
         bookClose.focus({ preventScroll: true });
         if (document.activeElement !== bookClose && performance.now() < focusDeadline) turnFrame = requestAnimationFrame(focusClose);
@@ -699,7 +779,7 @@
       [bookMenuPage, bookDishPage, info, sheen].forEach(el => el.getAnimations().forEach(animation => animation.cancel()));
       busy = false;
     }
-    paintSpread(spread, cur, '', info.classList.contains('is-open'), true);
+    paintSpread(spread, cur, '', info.classList.contains('is-open') && info.hasAttribute('data-chosen'), true);
   }
   document.addEventListener('restaurant:branch', () => {
     DISHES = restaurant.menuFor().map(toBookDish);
@@ -753,6 +833,15 @@
     if (bookFilterFields.classList.contains('is-open') && !e.target.closest('#bookFilterFields,#bookFilterToggle,.book-search')) setBookFilters(false);
     const mealButton = e.target.closest('[data-meal]');
     if (mealButton) { pickMeal(mealButton.dataset.meal); return; }
+    const diet = e.target.closest('[data-diet]');
+    if (diet) {
+      const { diet: value } = diet.dataset, radio = $$('input[name="filter-diet"]', bookChoices).find(input => input.value === value);
+      if (radio) radio.checked = true;
+      picked.diet = value;
+      applyMenuView();
+      $(`[data-diet="${value}"]`, bookMenuPage)?.focus({ preventScroll: true });
+      return;
+    }
     const unpick = e.target.closest('[data-unpick]');
     if (unpick) {
       const [radio] = $$(`input[name="filter-${unpick.dataset.unpick}"]`, bookChoices);
@@ -773,7 +862,9 @@
       scheduleDishPhotos();
       return;
     }
-    const pick = e.target.closest('.bk-row[data-dish]');
+    // Beside the list, a click anywhere on a dish shows it on the right.
+    const pick = e.target.closest('.bk-row[data-dish]')
+      || (wideBook() && !e.target.closest('button,a') && !String(getSelection()) && $('.bk-row', e.target.closest('.bk-dish-card') || info));
     if (pick) {
       openDishDetails(pick.dataset.dish, pick);
       return;
@@ -797,12 +888,14 @@
       }
       bagStatus.textContent = `${dish.name} added to your bag. ${restaurant.quantity()} items in the bag.`;
       bumpBag();
+      if (wideBook() && dish.id !== cur) openDishDetails(dish.id, order);
       if (!order.classList.contains('done')) {
         order.classList.add('done');
-        order.textContent = 'Added ✓';
+        const label = order.querySelector('span');
+        label.textContent = 'Added ✓';
         setTimeout(() => {
           order.classList.remove('done');
-          order.textContent = 'Add to bag';
+          label.textContent = 'Add to bag';
         }, 1250);
       }
       return;
@@ -866,7 +959,7 @@
       if (!stage.contains(e.target) && e.key !== 'Escape') return;
       if (e.key === 'Escape') {
         if (bookFilterFields.classList.contains('is-open')) { setBookFilters(false); bookFilterToggle.focus({ preventScroll: true }); }
-        else if (info.classList.contains('is-open') && (detailsTrigger || mob.matches)) closeDishDetails();
+        else if (info.classList.contains('is-open') && !wideBook()) closeDishDetails();
         else closeMenuPop();
       }
       if (e.target.closest && e.target.closest('.bk-info, .book-search, input, textarea, select')) return;
@@ -881,19 +974,22 @@
     }
   });
   mob.addEventListener('change', () => {
-    if (root.classList.contains('book-open') && cur) showInfo(info.classList.contains('is-open'));
+    if (root.classList.contains('book-open') && cur) showInfo(wideBook());
   });
   document.addEventListener('DOMContentLoaded', () => {
     fromLink = location.hash === '#menu-book' && !inHistory();
     if (!fromLink && !inHistory()) return;
-    const trigger = hdr.querySelector('[data-open-menu]');
+    const trigger = hdr?.querySelector('[data-open-menu]');
+    if (!trigger) return;
     trigger.focus({ preventScroll: true });
     trigger.click();
   }, { once: true });
 
   /* signature track */
-  const track = $('#sigTrack'), sigFeat = $('#sigFeat'), sigRail = $('#sigRail'), sigSec = $('#signature');
-  const SIG = DISHES.filter(d => d.featured >= 0).sort((a,b) => a.featured - b.featured);
+  const sigSec = $('#signature'), track = $('#sigTrack'), sigFeat = $('#sigFeat'), sigRail = $('#sigRail');
+  let SIG = [], sigI = -1, sigManual = 0, sigPinned = () => false, setSig = () => {};
+  if (sigSec && track && sigFeat && sigRail && $('#sigTot') && $('#signatureNav') && $('.sig-stage') && $('[data-sig-step="-1"]')) {
+  SIG = DISHES.filter(d => d.featured >= 0).sort((a,b) => a.featured - b.featured);
   if (!SIG.length) sigSec.hidden = true;
   // Dishes lifted from their photos so they can sit on the Palace china. Any other featured dish shows its photo in the well.
   const PLATED = { 'tandoori-chicken': 'tandoori-chicken', 'punjabi-chole-bhature': 'chole-bhature', 'vegetable-samosa-2': 'samosa', 'pani-puri': 'pani-puri', 'aloo-tikki': 'aloo-tikki' };
@@ -902,7 +998,6 @@
   track.innerHTML = SIG.map((d, i) => `<article class="plate" aria-roledescription="slide" aria-label="${i + 1} of ${SIG.length}: ${esc(d.name)}"><div class="plate-disc" data-open-menu data-dish="${d.id}" role="button" tabindex="-1" aria-label="See ${esc(d.name)} in the menu"><img ${served(d)} alt="${esc(d.name)}" loading="lazy" width="800" height="800"></div></article>`).join('');
   sigRail.innerHTML = SIG.map((d, i) => `<li><button type="button" data-sig-go="${i}" aria-label="${esc(d.name)}" aria-current="false"><img ${served(d)} alt="" loading="lazy" width="80" height="80"></button></li>`).join('');
   $('#sigTot').textContent = pad2(SIG.length);
-  let sigI = -1;
   function featHTML(d, i) {
     const k = kitchenById(d.k), veg = /veg/i.test(d.diet) && !/non/i.test(d.diet);
     const tags = [d.diet ? `<li class="${veg ? 'v' : ''}">${esc(d.diet)}</li>` : '', `<li>${esc(d.cat)}</li>`];
@@ -915,7 +1010,7 @@
       <ul class="sf-tags sf-a" style="--k:3" aria-label="About this dish">${tags.join('')}</ul>
       <div class="sf-buy sf-a" style="--k:4"><span class="sf-price">${money(d.price)}</span><button ${d.price == null ? 'hidden' : ''} class="btn btn-solid sf-add" type="button" data-add="${d.id}" aria-label="Add ${esc(d.name)} to bag">${ico('i-plus')}<span>Add to bag</span></button><button class="sf-more" type="button" data-open-menu data-dish="${d.id}">Inclusions &amp; options</button></div>`;
   }
-  function setSig(i) {
+  setSig = function (i) {
     if (i === sigI) return;
     sigI = i; const d = SIG[i];
     sigFeat.innerHTML = featHTML(d, i);
@@ -927,8 +1022,7 @@
   }
   // On large screens the page scroll turns the thali. Elsewhere the buttons and swipes do.
   const pinQuery = matchMedia('(min-width:901px) and (min-height:640px)');
-  const sigPinned = () => pinQuery.matches && motionOn();
-  let sigManual = 0;
+  sigPinned = () => pinQuery.matches && motionOn();
   const sigGo = i => {
     i = Math.max(0, Math.min(SIG.length - 1, i));
     sigManual = i;
@@ -977,6 +1071,7 @@
       sigGo(sigI + (dx < 0 ? 1 : -1));
     }
   });
+  }
 
   /* quotes */
   // index.html writes its reviews in the page (palace-reviews.css)
@@ -987,16 +1082,22 @@
   });
 
   /* offers, from restaurant-plans.js */
-  window.RestaurantOffers.mountTables($('#hundredTables'));
-  window.RestaurantOffers.mountCombos($('#combo-meals'));
-  window.RestaurantOffers.mountRewards($('#homeRewards'), { more: true, steps: true });
-  $('#homeDeposit').textContent = 'They share one plan, so you only say it once.';
+  // One combo section where the page has one. new.html and new2.html keep the tables and the combos apart.
+  const hundredTables = $('#hundredTables'), comboMeals = $('#combo-meals');
+  if (comboMeals?.querySelector('#hundredTables')) window.RestaurantOffers.mountMeals(hundredTables);
+  else if (hundredTables || comboMeals) {
+    if (hundredTables) window.RestaurantOffers.mountTables(hundredTables);
+    if (comboMeals) window.RestaurantOffers.mountCombos(comboMeals);
+  }
+  if ($('#homeRewards')) window.RestaurantOffers.mountRewards($('#homeRewards'), { more: true, steps: true });
+  if ($('#homeDeposit')) $('#homeDeposit').textContent = 'They share one plan, so you only say it once.';
 
   /* reveals + counters */
   if (motionOn()) root.classList.add('reveals');
-  new IntersectionObserver(([entry]) => {
+  const contact = $('#contact');
+  if (contact) new IntersectionObserver(([entry]) => {
     root.classList.toggle('footer-in-view', entry.isIntersecting);
-  }).observe($('#contact'));
+  }).observe(contact);
   const io = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return; const t = en.target; t.classList.add('in'); io.unobserve(t);
     $$('[data-count]', t).concat(t.matches('[data-count]') ? [t] : []).forEach(countUp);
@@ -1013,6 +1114,7 @@
   /* The set table: choosing a menu turns the ring and serves the next dish. It also turns by itself while in view. */
   (() => {
     const stage = $('#galStage'), table = $('#galFeature'), card = $('#galCard'), plane = galleryPlane;
+    if (!plane || !stage || !table || !card || !$('#gallery')) return;
     const tiles = $$('.gal-tile', plane), dishes = $$('.gal-dish', table);
     if (!tiles.length) { $('#gallery').hidden = true; return; }
     const DUR = 6000; let cur = 0, turns = 0, timer = 0, swap = 0, held = false, seen = false;
@@ -1081,10 +1183,11 @@
   // Positions are measured when the layout changes, never while scrolling, so a scroll only moves things.
   const place = { deckTop: 0, deckBottom: 0, step: 1, stick: 0, sigTop: 0, sigRun: 1, view: 1 }, shade = [];
   function measure() {
+    if (!deck) return;
     const box = deck.getBoundingClientRect();
     place.view = innerHeight; place.deckTop = box.top + scrollY; place.deckBottom = box.bottom + scrollY;
     place.step = chambers.length ? cardStep() : 1; place.stick = chambers.length ? parseFloat(getComputedStyle(chambers[0]).top) || 0 : 0;
-    place.sigTop = sigSec.offsetTop; place.sigRun = Math.max(1, sigSec.offsetHeight - innerHeight); place.rim = thali.offsetWidth * .36;
+    place.sigTop = sigSec ? sigSec.offsetTop : 0; place.sigRun = sigSec ? Math.max(1, sigSec.offsetHeight - innerHeight) : 1; place.rim = thali ? thali.offsetWidth * .36 : 0;
   }
   function paintChambers(y) {
     if (!stacked.matches || y > place.deckBottom + place.view || y + place.view * 2 < place.deckTop) return;
@@ -1097,10 +1200,11 @@
   }
 
   /* Plate wheel: five dishes ride the rim and the chosen one comes forward */
-  const sig = sigSec, prog = $('#sigProg'), plates = () => [...track.children], thali = $('#thali');
+  const sig = sigSec, prog = $('#sigProg'), plates = () => [...(track ? track.children : [])], thali = $('#thali');
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const wide = matchMedia('(min-width:901px)');
   const sizeSig = () => {
+    if (!sig) return;
     const pinned = sigPinned();
     sig.classList.toggle('is-pinned', pinned);
     sig.style.height = pinned ? (innerHeight + (SIG.length - 1) * Math.max(innerHeight * .5, 340)) + 'px' : '';
@@ -1108,11 +1212,12 @@
   const setHdrH = () => {
     root.style.setProperty('--hdr-h', hdr.offsetHeight + 'px');
     root.style.setProperty('--util-h', ($('.utility-bar', hdr)?.offsetHeight || 0) + 'px');
+    root.style.setProperty('--exp-bar', ($('.exp-bar')?.offsetHeight || 0) + 'px');
   };
   // each plate gets a short rest before the next one turns in
   const dwell = f => { const n = Math.floor(f), r = f - n, t = clamp((r - .22) / .56); return n + t * t * (3 - 2 * t); };
   function renderSig(sp) {
-    if (!SIG.length || sig.hidden) return;
+    if (!sig || !prog || !SIG.length || sig.hidden) return;
     const N = SIG.length, f = dwell(sp * (N - 1)), step = Math.PI * 2 / N;
     prog.style.setProperty('--p', sp.toFixed(4));
     const rim = place.rim;
@@ -1153,11 +1258,33 @@
     else if (y - turnY > 24) flag(hdr, 'is-away', true);
     else if (turnY - y > 24) flag(hdr, 'is-away', false);
     lastY = y;
-    const pinned = sigPinned();
-    if (pinned !== sig.classList.contains('is-pinned')) { sizeSig(); measure(); }
-    signatureTarget = pinned ? clamp((y - place.sigTop) / place.sigRun) : sigManual / Math.max(1, SIG.length - 1);
-    if (pinned) sigManual = Math.round(signatureTarget * (SIG.length - 1));
+    if (sig) {
+      const pinned = sigPinned();
+      if (pinned !== sig.classList.contains('is-pinned')) { sizeSig(); measure(); }
+      signatureTarget = pinned ? clamp((y - place.sigTop) / place.sigRun) : sigManual / Math.max(1, SIG.length - 1);
+      if (pinned) sigManual = Math.round(signatureTarget * (SIG.length - 1));
+    }
     paintChambers(y);
+    markExperience();
+  }
+  let expCurrent = '';
+  function markExperience() {
+    const bar = $('.exp-bar');
+    if (!bar || !chambers.length) return;
+    const barEdge = bar.getBoundingClientRect().bottom + 8;
+    const line = stacked.matches ? Math.max(barEdge, place.stick + 2) : barEdge;
+    let current = chambers[0];
+    for (const room of chambers) if (room.getBoundingClientRect().top <= line) current = room;
+    if (current.id === expCurrent) return;
+    expCurrent = current.id;
+    for (const link of $$('a', bar)) {
+      const on = link.hash === '#' + current.id;
+      if (on) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+      if (!on) continue;
+      const list = link.closest('ul');
+      if (list && list.scrollWidth > list.clientWidth + 1) list.scrollTo({ left: link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2, behavior: motionOn() ? 'smooth' : 'auto' });
+    }
   }
   const refresh = () => { setHdrH(); sizeSig(); measure(); readScroll(); kick(); };
   addEventListener('scroll', onScroll, { passive: true });
@@ -1177,7 +1304,8 @@
     event.preventDefault();
     const box = target.getBoundingClientRect();
     const room = target.matches('.chamber') && stacked.matches;
-    const top = id === 'top' ? 0 : room ? roomTop(target) : box.top + scrollY - hdr.offsetHeight;
+    const barH = !room && target.closest('.exp-rooms') ? ($('.exp-bar')?.offsetHeight || 0) : 0;
+    const top = id === 'top' ? 0 : room ? roomTop(target) : box.top + scrollY - hdr.offsetHeight - barH;
     if (event.detail === 0) {
       if (target.tabIndex < 0) target.tabIndex = -1;
       target.focus({ preventScroll: true });

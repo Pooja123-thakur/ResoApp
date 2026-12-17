@@ -16,16 +16,33 @@
 .ev-sub{margin:clamp(34px,4vw,54px) 0 18px;font-size:clamp(26px,2.3vw,36px);line-height:1.12}
 .ev-lead{max-width:60ch;margin-bottom:24px;color:var(--text-muted)}
 
-/* ---------- The plan as a sentence ---------- */
-.ev .sx-invite{width:min(82%,1240px)}
-.ev-ask{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:4px;font:400 clamp(21px,1.75vw,29px)/1.6 var(--f-d)}
-.ev-blank{appearance:none;max-width:100%;min-height:44px;margin:0;padding:2px 2px 0;border:0;border-bottom:1px dashed var(--gold);border-radius:0;background:none;color:var(--text-muted);font:inherit;cursor:pointer;field-sizing:content;transition:color .2s,background-color .2s}
-.ev-blank.is-set{border-bottom-style:solid;color:var(--wine)}
-.ev-blank:hover{background:var(--rose);color:var(--wine)}
-.ev-blank option{background:var(--bg-3);color:var(--text);font:400 16px/1.4 var(--f-b)}
-.ev-when{position:relative;display:inline-flex;align-items:center}
-.ev-when input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.ev-when:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+/* ---------- Celebration planner ---------- */
+.ev .sx-invite{
+  --invite-edge:var(--edge,var(--content-gutter));
+  --invite-line:color-mix(in srgb,var(--gold) 45%,transparent);
+  width:min(1030px,calc(100% - 2 * var(--invite-edge)));min-width:0;justify-self:start;
+  margin:0 0 clamp(18px,2.5vw,36px) var(--invite-edge);padding:clamp(15px,2.3vw,30px);
+  border:1px solid var(--invite-line);border-top:4px solid var(--gold);border-radius:12px;
+  background:var(--bg-3);box-shadow:0 18px 36px -22px var(--ink)
+}
+.ev .sx-invite h2{margin:0 0 12px;color:var(--wine);font:400 clamp(28px,3vw,40px)/1.1 var(--f-d)}
+.ev-ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px 16px}
+.ev-ask-field{display:grid;align-content:start;gap:5px;min-width:0;color:var(--text);font:600 16px/1.2 var(--f-b)}
+.ev .ev-ask-field :is(select,input[type="date"],.ev-num){
+  box-sizing:border-box;width:100%;min-width:0;min-height:46px;margin:0;padding:5px 10px;
+  border:1px solid var(--invite-line);border-radius:7px;background:var(--bg);color:var(--text);font:500 16px/1.2 var(--f-b)
+}
+.ev .ev-ask-field select{text-overflow:ellipsis}
+.ev .ev-ask-field .ev-num{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;padding:0}
+.ev .ev-ask-field .ev-num input{width:100%;min-width:0;border:0;color:var(--text)}
+.ev .ev-ask-field .ev-num button{width:44px;height:44px;border-radius:6px;box-shadow:none}
+.ev-ask :is(select,input,button):focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+@media(max-width:900px){
+  .ev .sx-hero:has(.sx-invite){grid-template-areas:"switch" "copy" "invite" "photo"}
+}
+@media(max-width:400px){
+  .ev-ask{grid-template-columns:minmax(0,1fr)}
+}
 .ev-num{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap}
 .ev-num button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--wine);font:500 22px/1 var(--f-b);transition:background-color .2s}
 .ev-num button:hover{background:var(--rose)}

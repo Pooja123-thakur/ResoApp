@@ -9,9 +9,9 @@
   const rail = groups => groups.length < 2 ? '' : `<nav class="mn-rail" aria-label="Menu categories"><ul>${groups.map((group, i) =>
     `<li><button type="button" data-mn-go="${e(group.id)}"${i ? '' : ' aria-current="true"'}>${R.categoryPhoto(group.photo || group.id) || ''}<span>${e(group.name)}</span><small aria-label="${e(dishes(group.count))}">${group.count}</small></button></li>`).join('')}</ul></nav>`;
 
-  const group = ({ id, name, count, rows, photo = id, level = 2, css = '' }) => `<section class="mn-group" data-mn-group="${e(id)}" aria-labelledby="mn-${e(id)}">
+  const group = ({ id, name, count, rows, photo = id, level = 2, css = '', foot = '' }) => `<section class="mn-group" data-mn-group="${e(id)}" aria-labelledby="mn-${e(id)}">
       <header class="mn-head">${R.categoryPhoto(photo)}<h${level} id="mn-${e(id)}" tabindex="-1">${e(name)}</h${level}><span>${dishes(count)}</span></header>
-      <ul class="mn-list ${css}">${rows}</ul>
+      <ul class="mn-list ${css}">${rows}</ul>${foot}
     </section>`;
 
   // A shape and a colour before each name, so a list can be scanned. The key says what they mean.

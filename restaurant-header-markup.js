@@ -48,9 +48,10 @@ window.restaurantSiteMenu = ({ servicePage = '' } = {}) => {
   </nav>`;
 };
 
-window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links = 'standard' } = {}) => {
+window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links = 'standard', row = '' } = {}) => {
   // links: 'full' lists offers, events, rewards and gift cards separately.
-  const full = links === 'full';
+  // row: 'one' sets location, hours, ordering, sign in, bag and reservation beside the logo, with no bar above.
+  const full = links === 'full', one = full && row === 'one';
   const at = view => servicePage === view ? ' aria-current="page"' : '';
   const perks = [['events', 'Events'], ['rewards', 'Rewards'], ['gift-cards', 'Gift Cards']];
   const icon = restaurantNavIcon;
@@ -61,7 +62,9 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
         <div class="account-menu" id="customerAccountMenu"></div>
       </details>`;
   const logo = `<a class="logo" href="${home}" aria-label="Royal India Palace home"><img class="brand-mark header-mark" src="resimages/rip/logo.webp" width="1400" height="1008" alt=""></a>`;
-  const bag = '<a class="bag" href="restaurant.html?view=bag" data-bag-link data-rpx-pass aria-label="Review your bag" aria-haspopup="dialog" aria-controls="bagDrawer"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="bag-label">Bag</span><i id="bagCount">0</i></a>';
+  // Pages with the new menu carry the Palace's carry-out bag. The older previews keep the plain one.
+  const carryOut = document.querySelector('link[href^="palace-menu.css"]') ? 'i-takeout' : 'i-bag';
+  const bag = '<a class="bag" href="restaurant.html?view=bag" data-bag-link data-rpx-pass aria-label="Review your bag" aria-haspopup="dialog" aria-controls="bagDrawer"><svg class="ico" aria-hidden="true"><use href="#' + carryOut + '"/></svg><span class="bag-label">Bag</span><i id="bagCount">0</i></a>';
   const menuLink = servicePage
     ? `<a href="${servicePage === 'menu' ? 'restaurant.html?view=menu' : home + '#menu-book'}"${at('menu')}>${navLabel('menu', 'Explore Menu')}</a>`
     : `<button type="button" data-open-menu aria-haspopup="dialog" aria-controls="bookStage" aria-expanded="false">${navLabel('menu', 'Explore Menu')}</button>`;
@@ -73,25 +76,39 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
       <div class="nav-half">${menuLink}${signatures}${catering}<a href="restaurant.html?view=banquets"${at('banquets')}>${navLabel('banquets', 'Banquets')}</a></div>
       <div class="nav-half"><a href="restaurant.html?view=offers" class="hdr-offers"${at('offers')}${servicePage ? '' : ' data-home-offers'}>${navLabel('offers', 'Offers')}</a>${perkLinks}</div>
     </nav>`;
-  header.dataset.links = links;
-  header.innerHTML = `
-  <p class="platform-announcement" id="branchAnnouncement" hidden></p>
-  <div class="utility-bar">
-    <div class="utility-inner">
-      <div class="utility-branch">
-        <button type="button" class="hdr-loc" id="locationNav" aria-haspopup="dialog" aria-controls="locationPanel" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span class="utility-location">Find us</span><svg class="ico utility-chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
-        <span class="rp-status" id="utilityBranchStatus"><strong>Hours unavailable</strong><span></span></span>
-      </div>
-      <nav class="utility-actions" aria-label="Ordering and header layout">
-        <button type="button" class="hdr-order" id="orderOnline" aria-label="Order online" aria-haspopup="dialog" aria-controls="orderDialog"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span>Order<span class="hdr-order-more"> online</span></span></button>
-        ${full ? account : ''}
-        <details class="hdr-layout-picker">
-          <summary aria-label="Choose header design" title="Choose header design"><svg class="ico" aria-hidden="true"><use href="#i-header-layout"/></svg><span>Layout</span></summary>
+  const status = '<span class="rp-status" id="utilityBranchStatus"><strong>Hours unavailable</strong> <span></span></span>';
+  const burger = `<button class="burger" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span class="burger-icon" aria-hidden="true"></span><span class="burger-label">Menu</span>${one ? '' : '<svg class="ico hdr-inline-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg>'}</button>`;
+  const order = `<button type="button" class="hdr-order" id="orderOnline" aria-label="Order online" aria-haspopup="dialog" aria-controls="orderDialog"><svg class="ico" aria-hidden="true"><use href="#i-${one ? 'delivery' : 'bag'}"/></svg><span>Order<span class="hdr-order-more"> online</span></span></button>`;
+  const layoutChoice = `<details class="hdr-layout-picker">
+          <summary aria-label="Choose header design" title="Choose header design"><svg class="ico" aria-hidden="true"><use href="#i-header-layout"/></svg><span>${one ? 'Header layout' : 'Layout'}</span></summary>
           <div class="hdr-layout-options" role="group" aria-label="Header design">
             <button type="button" data-header-choice="classic"><span class="hdr-layout-thumbnail" aria-hidden="true"><i></i><i></i></span><span>Classic centered</span></button>
             <button type="button" data-header-choice="inline"><span class="hdr-layout-thumbnail" aria-hidden="true"><i></i><i></i></span><span>Left-aligned</span></button>
           </div>
-        </details>
+        </details>`;
+  header.dataset.links = links;
+  if (one) header.dataset.row = row;
+  header.innerHTML = `
+  <p class="platform-announcement" id="branchAnnouncement" hidden></p>
+  ${one ? `<div class="hdr-in">
+    <div class="hdr-l">
+      ${burger}
+      <button type="button" class="hdr-loc" id="locationNav" aria-haspopup="dialog" aria-controls="locationPanel" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Our location</span></button>
+      ${status}
+    </div>
+    ${logo}
+    ${fullNav}
+    <div class="hdr-r">${order}${account}${bag}${reserve}</div>
+  </div>` : `<div class="utility-bar">
+    <div class="utility-inner">
+      <div class="utility-branch">
+        <button type="button" class="hdr-loc" id="locationNav" aria-haspopup="dialog" aria-controls="locationPanel" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span class="utility-location">Find us</span><svg class="ico utility-chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+        ${status}
+      </div>
+      <nav class="utility-actions" aria-label="Ordering and header layout">
+        ${order}
+        ${full ? account : ''}
+        ${layoutChoice}
       </nav>
     </div>
   </div>
@@ -100,14 +117,14 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
     <div class="hdr-linear-actions"></div>
   </div>
   <div class="hdr-in">
-    <button class="burger" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span class="burger-icon" aria-hidden="true"></span><span class="burger-label">Menu</span><svg class="ico hdr-inline-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+    ${burger}
     ${logo}
     ${full ? fullNav : ''}
     <div class="hdr-r">
       ${full ? reserve : account}
       ${bag}
     </div>
-  </div>
+  </div>`}
   ${full ? '' : `<nav class="platform-nav" aria-label="Explore the restaurant">
     ${menuLink}
     ${signatures}
@@ -153,7 +170,9 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
   </div>
 </dialog>${servicePage ? `
 <dialog class="loc-panel site-menu-dialog" id="drawer" aria-label="Site menu">
-  <div class="site-menu-top"><span>Royal India Palace</span>
+  <div class="site-menu-top">${document.body.classList.contains('n3')
+    ? '<img class="brand-mark header-mark" src="resimages/rip/logo.webp" width="1400" height="1008" alt="Royal India Palace">'
+    : '<span>Royal India Palace</span>'}
     <form method="dialog"><button class="site-menu-close" type="submit" aria-label="Close menu" autofocus><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></form>
   </div>
   ${restaurantSiteMenu({ servicePage })}
@@ -180,6 +199,9 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
   </filter>
   <linearGradient id="crown-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf5e" stop-opacity=".62"/><stop offset="1" stop-color="#ffcf5e" stop-opacity="0"/></linearGradient>
   <symbol id="i-crown" viewBox="0 0 48 40"><path fill="currentColor" fill-rule="evenodd" d="M8.6 28.6C7.8 22.8 6 17.4 3.6 13C6 16.8 8.6 19.2 11.6 19.8C13 16.4 13.3 12.2 13 8C14.2 12.6 16 16.6 19 18C21.6 14.6 23.4 10 24 4.6C24.6 10 26.4 14.6 29 18C32 16.6 33.8 12.6 35 8C34.7 12.2 35 16.4 36.4 19.8C39.4 19.2 42 16.8 44.4 13C42 17.4 40.2 22.8 39.4 28.6Q24 32.6 8.6 28.6ZM15.2 22.4L16.9 25L15.2 27.6L13.5 25ZM32.8 22.4L34.5 25L32.8 27.6L31.1 25ZM8.9 30.9Q24 34.9 39.1 30.9L38.6 35.8Q24 39.8 9.4 35.8ZM13.45 34.3a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM18.25 35.1a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM23.05 35.4a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM27.85 35.1a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM32.65 34.3a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0z"/><path fill="currentColor" d="M1.8 11.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM11.1 6.6a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM21.6 3.2a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0zM33.1 6.6a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM42.6 11.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/><path fill="url(#crown-light)" fill-rule="evenodd" d="M8.6 28.6C7.8 22.8 6 17.4 3.6 13C6 16.8 8.6 19.2 11.6 19.8C13 16.4 13.3 12.2 13 8C14.2 12.6 16 16.6 19 18C21.6 14.6 23.4 10 24 4.6C24.6 10 26.4 14.6 29 18C32 16.6 33.8 12.6 35 8C34.7 12.2 35 16.4 36.4 19.8C39.4 19.2 42 16.8 44.4 13C42 17.4 40.2 22.8 39.4 28.6Q24 32.6 8.6 28.6ZM15.2 22.4L16.9 25L15.2 27.6L13.5 25ZM32.8 22.4L34.5 25L32.8 27.6L31.1 25ZM8.9 30.9Q24 34.9 39.1 30.9L38.6 35.8Q24 39.8 9.4 35.8ZM13.45 34.3a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM18.25 35.1a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM23.05 35.4a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM27.85 35.1a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0zM32.65 34.3a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0z"/><path fill="url(#crown-light)" d="M1.8 11.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM11.1 6.6a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM21.6 3.2a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0zM33.1 6.6a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM42.6 11.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/><path fill="#a8143f" d="M24 18.6L27 23.4L24 28.2L21 23.4Z"/></symbol>
+  <symbol id="i-takeout" viewBox="0 0 24 24"><path d="M5.100 8.300 6.500 7l1.400 1.300L9.250 7l1.400 1.300L12 7l1.400 1.300L14.750 7l1.400 1.300L17.500 7l1.400 1.300-.9 13.200H6z"/><path d="M9 5.900V5a3 3 0 0 1 6 0v.9"/><path d="M8.500 17.300h7M9.300 15.500a2.700 2.700 0 0 1 5.400 0zM12 12.800v-.9"/></symbol>
+  <symbol id="i-chili" viewBox="0 0 16 16"><path fill="#c8321f" d="M2.600 13.300c4.600.3 7.700-1.700 8.500-6.200.2-1.400 3.600-1.500 3.700.1.300 5.300-5.200 9.200-12 7.200-.7-.2-.7-1.100-.2-1.100z"/><path fill="none" stroke="#3d7a4e" stroke-width="1.500" stroke-linecap="round" d="M12.900 5.500c0-1.700.5-2.900 1.700-3.600"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 19.500h18zM12 10v4.600M12 17v.1"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.2 8.5h13.6l-1 11.5H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
@@ -212,12 +234,20 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
 </svg>`);
 
   const storageKey = 'royal-india-header-layout';
-  const picker = header.querySelector('.hdr-layout-picker');
+  let picker = header.querySelector('.hdr-layout-picker');
+  if (one) {
+    // The header keeps its space for guests. Its layout choice sits at the foot of the site menu.
+    const slot = document.createElement('template');
+    slot.innerHTML = layoutChoice;
+    picker = slot.content.firstElementChild;
+    const settle = () => document.querySelector('#drawer .site-menu-foot')?.append(picker);
+    if (document.querySelector('#drawer')) settle(); else document.addEventListener('DOMContentLoaded', settle, { once: true });
+  }
   const trigger = picker.querySelector('summary');
   const buttons = [...picker.querySelectorAll('[data-header-choice]')];
   const start = header.querySelector('.hdr-linear-start');
   const actions = header.querySelector('.hdr-linear-actions');
-  const positions = [
+  const positions = one ? [] : [
     ['.logo', start], ['#menuBtn', start], ['.utility-branch', actions],
     ['#customerAccount', actions], ...(full ? [] : [['.hdr-offers', actions]]),
     ['#orderOnline', actions], ...(full ? [['.hdr-reserve', actions]] : []), ['.bag', actions], ['.hdr-layout-picker', actions]
@@ -229,12 +259,14 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
   });
   function setLayout(value) {
     const layout = value === 'inline' ? 'inline' : 'classic';
-    if (header.dataset.layout === layout) return;
+    // One row only moves the logo, so it needs a name of its own and none of the older layout's rules.
+    const key = one ? 'align' : 'layout';
+    if (header.dataset[key] === layout) return;
     for (const { element, original, target } of positions) {
       if (layout === 'inline') target.append(element);
       else original.after(element);
     }
-    header.dataset.layout = layout;
+    header.dataset[key] = layout;
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.headerChoice === layout)));
   }
   let saved;

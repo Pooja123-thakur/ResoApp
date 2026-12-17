@@ -1,0 +1,151 @@
+/* Light mode: ivory paper, pomegranate ink and gold thread in every room.
+   The other stylesheets paint several rooms in deep colour in both modes. Here those rooms turn to paper tinted with
+   the same colour, and their words are written in it. Dark mode is untouched. Load this after the other stylesheets.
+   Colours come from the palette in restaurant-theme.css, so every palette has its own light rooms. */
+:root:not([data-theme="dark"]){
+  --paper-lit:color-mix(in srgb,var(--bg-3) 72%,var(--champagne) 7%);   /* header, menu bar and cards */
+  --gold-lit:color-mix(in srgb,var(--champagne) 42%,var(--bg-3));       /* the highlighted row of links */
+  --rule-lit:color-mix(in srgb,var(--gold) 34%,transparent)
+}
+
+/* ---------- Header: a deep maroon, reservation set in gold ---------- */
+:root:not([data-theme="dark"]) #hdr[data-links="full"],
+:root:not([data-theme="dark"]) .hdr[data-links="full"]{
+  --header-ink:#fff5e7;--champagne:#ecc069;--hdr-rule:color-mix(in srgb,#ecc069 38%,transparent);--brand-mark-ink:url(#header-gold);
+  --hdr-paper:color-mix(in srgb,var(--wine-2) 72%,#2a0c16);
+  --hdr-band:color-mix(in srgb,var(--wine-2) 58%,#12060c);
+  background:linear-gradient(var(--hdr-band),var(--hdr-band)) 0 100%/100% var(--nav-depth,var(--band)) no-repeat,linear-gradient(180deg,color-mix(in srgb,var(--hdr-paper) 82%,#8a3048),var(--hdr-paper));
+  border-bottom-color:color-mix(in srgb,#ecc069 42%,var(--hdr-band));
+  box-shadow:0 18px 28px -16px #12060ccc
+}
+:root:not([data-theme="dark"]) .hdr[data-links="full"] .platform-nav{--champagne:#ecc069;border-top-color:color-mix(in srgb,#ecc069 34%,transparent)}
+:root:not([data-theme="dark"]) .hdr[data-links="full"][data-row] .hdr-reserve{
+  border:1px solid #c9963a;border-radius:8px;color:#4a1220;
+  background:linear-gradient(180deg,#f8e7b0 0%,#e8c56a 52%,#d7ae4e 100%);
+  box-shadow:inset 0 1px 0 #fff8e2,0 10px 18px -12px #4a1220b3
+}
+:root:not([data-theme="dark"]) .hdr[data-links="full"][data-row] .hdr-reserve:hover{border-color:#b8862e;background:linear-gradient(180deg,#fff3c8,#efd07a);color:#3a0c18}
+:root:not([data-theme="dark"]) .hdr[data-links="full"][data-row] .hdr-reserve .ico{color:#4a1220}
+:root:not([data-theme="dark"]) .hdr[data-links="full"] .bag i{background:#ecc069;color:#4a1220}
+:root:not([data-theme="dark"]) .hdr[data-links="full"][data-row="one"] .rp-status{color:color-mix(in srgb,#fff5e7 78%,transparent)}
+:root:not([data-theme="dark"]) .hdr[data-links="full"][data-row="one"] .rp-status[data-state="open"]::before{background:#8dce74}
+:root:not([data-theme="dark"]) .hdr[data-links="full"][data-row="one"] .rp-status[data-state="closed"]::before{background:#efb081}
+:root:not([data-theme="dark"]) .hdr[data-links="full"][data-row="one"] .rp-status[data-state="open"] strong{color:#d7ecc0}
+:root:not([data-theme="dark"]) .hdr[data-links="full"][data-row="one"] .rp-status[data-state="closed"] strong{color:#ffd5b4}
+
+/* ---------- Opening: the same composition by daylight ----------
+   The words stand on clear paper in the offer's own colour. The photograph keeps its full light and melts into the paper at one edge. */
+:root:not([data-theme="dark"]) .hero.lk.is-night[data-look="candle"]{
+  --paper:color-mix(in srgb,var(--wall-now,var(--wine)) 6%,var(--bg-3));--on-paper:color-mix(in srgb,var(--wall-now,var(--wine)) 92%,#14060a);
+  --title:color-mix(in srgb,var(--gold) 88%,#2b0a15);--halo:0 0 12px var(--paper),0 0 3px var(--paper);--thread:var(--gold)
+}
+:root:not([data-theme="dark"]) .lk[data-look="candle"] .hs{
+  --fade:color-mix(in srgb,var(--wall-now,var(--wine)) 6%,var(--bg-3));--on-paper:color-mix(in srgb,var(--wall-now,var(--wine)) 92%,#14060a)
+}
+:root:not([data-theme="dark"]) .hero.lk.is-night .hs .btn-solid{background:var(--wall-now);border-color:var(--wall-now);color:#fff5e7}
+:root:not([data-theme="dark"]) .hero.lk.is-night .hs .btn-solid:hover{background:#1c0a11;border-color:#1c0a11;color:#fff5e7}
+:root:not([data-theme="dark"]) .hero.lk.is-night .hero-rail{
+  background:var(--paper-lit);border-block:1px solid var(--rule-lit);--line:var(--rule-lit);--text:inherit;--text-muted:inherit;--wine:inherit;--gold:inherit;--rose:inherit
+}
+:root:not([data-theme="dark"]) .hero.lk.is-night .hero-rail-heading{color:var(--gold)}
+@media(min-width:901px){
+  /* The words keep clear of the photograph at every width, and the trellis of the logo hangs on the open edge of the paper */
+  :root:not([data-theme="dark"]) .lk[data-look="candle"] .hs{--col:calc(52cqw - var(--edge));grid-template-rows:1fr auto auto auto auto 1fr}
+  :root:not([data-theme="dark"]) .lk[data-look="candle"] .hs-photo{width:58cqw}
+  :root:not([data-theme="dark"]) .lk[data-look="candle"] .hs-photo::after{background:linear-gradient(to right,var(--fade) 10%,transparent 44%)}
+  :root:not([data-theme="dark"]) .lk[data-look="candle"] .is-left .hs-photo::after{background:linear-gradient(to left,var(--fade) 10%,transparent 44%)}
+  :root:not([data-theme="dark"]) .lk[data-look="candle"] .hs-about p{max-width:min(40ch,calc(var(--col) * .9))}
+  :root:not([data-theme="dark"]) .lk[data-look="candle"] .hero-stage:is(::before,::after){
+    content:"";display:block;position:absolute;inset:0;pointer-events:none;opacity:0;will-change:auto;transition:opacity 1s linear;
+    background:linear-gradient(to right,color-mix(in srgb,var(--thread) 30%,transparent),transparent 36%);
+    -webkit-mask:var(--scroll-paper) 0 50%/260px 338px;mask:var(--scroll-paper) 0 50%/260px 338px
+  }
+  :root:not([data-theme="dark"]) .lk[data-look="candle"] .hero-stage::after{scale:-1 1}
+  :root:not([data-theme="dark"]) .lk[data-look="candle"]:not(.is-left) .hero-stage::before,
+  :root:not([data-theme="dark"]) .lk[data-look="candle"].is-left .hero-stage::after{opacity:1}
+}
+@media(max-width:900px){
+  :root:not([data-theme="dark"]) .lk[data-look="candle"] .hs .hs-photo::after{background:linear-gradient(to top,var(--fade) 22%,transparent 52%)}
+}
+
+/* ---------- Combo meals, and every wall on the inside pages ---------- */
+:root:not([data-theme="dark"]) :is(.evening,.sx-wall){
+  --wall-now:color-mix(in srgb,var(--champagne) 17%,var(--bg-3));--text:inherit;--text-muted:inherit;--muted:inherit;--gold:inherit;--wine:inherit;--accent-text:inherit;--brand-ink:inherit;
+  --line:var(--rule-lit);--surface-rule:var(--rule-lit);background-color:var(--wall-now)
+}
+:root:not([data-theme="dark"]) :is(.evening,.sx-wall) .sx-meals{--champagne:var(--wine)}
+:root:not([data-theme="dark"]) :is(.evening,.sx-wall) .sx-meals-photo::before{background:radial-gradient(closest-side,#fffdf6,transparent)}
+:root:not([data-theme="dark"]) .sx-bill{box-shadow:0 0 0 1px #80591b47,0 30px 50px -34px #5a0b2399;background:#fffdf8}
+:root:not([data-theme="dark"]) body .sx-wall .sx-btn:not(.sx-bill .sx-btn):hover{background:var(--action-bg);border-color:var(--action-bg);color:var(--on-photo)}
+:root:not([data-theme="dark"]) body .sx-wall .sx-solid:not(.sx-bill .sx-solid){background:var(--action-bg);border-color:var(--action-bg);color:var(--on-photo)}
+
+/* Inside pages open on the service's colour as a tint */
+:root:not([data-theme="dark"]) .sx-hero{--on-photo:color-mix(in srgb,var(--wall-now) 92%,#14060a);--champagne:var(--gold);background:color-mix(in srgb,var(--wall-now) 8%,var(--bg-3))}
+:root:not([data-theme="dark"]) body .sx-switch a{color:color-mix(in srgb,var(--wall-now) 78%,var(--bg-3))}
+:root:not([data-theme="dark"]) body .sx-switch a[aria-current]{color:var(--wall-now)}
+:root:not([data-theme="dark"]) body .sx-hero-copy .sx-gold{background:var(--wall-now);border-color:var(--wall-now);color:#fff5e7}
+:root:not([data-theme="dark"]) body .sx-hero-copy .sx-btn:hover,
+:root:not([data-theme="dark"]) body .sx-hero-copy .sx-btn:not(.sx-gold):hover{background:#1c0a11;border-color:#1c0a11;color:#fff5e7}
+
+/* ---------- Rewards: the gold band stays, its panel turns to ivory ---------- */
+:root:not([data-theme="dark"]) .sx-gold-band{--text-muted:color-mix(in srgb,var(--ink) 84%,#ecc069);background:color-mix(in srgb,var(--champagne) 74%,var(--bg-3))}
+:root:not([data-theme="dark"]) .sx-rewards-worth{--gold:#8c1436;--line:#8c143633;background:#fffaf0;color:#2b1119;box-shadow:0 0 0 1px #80591b59,0 30px 50px -34px #5a0b2399}
+:root:not([data-theme="dark"]) .sx-rewards-worth::before{background:radial-gradient(44% 120% at 84% 50%,#b6863e66,transparent)}
+:root:not([data-theme="dark"]) :is(.sx-rewards-card strong,.sx-rewards-calc label b){color:#8c1436}
+:root:not([data-theme="dark"]) .sx-rewards input[type="range"]:focus-visible{outline-color:#8c1436}
+:root:not([data-theme="dark"]) .sx-rewards input[type="range"]::-webkit-slider-thumb{border-color:#fffdf8;box-shadow:0 0 0 1px #80591b,0 5px 12px -3px #5a0b2399}
+:root:not([data-theme="dark"]) .sx-rewards input[type="range"]::-moz-range-thumb{border-color:#fffdf8;box-shadow:0 0 0 1px #80591b,0 5px 12px -3px #5a0b2399}
+
+/* ---------- Footer ---------- */
+:root:not([data-theme="dark"]) .pf{
+  --on-photo:#fff5e7;--soft:color-mix(in srgb,#fff5e7 78%,transparent);--champagne:#ecc069;
+  --wall:color-mix(in srgb,var(--wine-2) 78%,#12060c);--rule:color-mix(in srgb,#ecc069 36%,transparent);--brand-mark-ink:url(#ornament-ink);
+  border-top:1px solid color-mix(in srgb,#ecc069 48%,transparent);
+  background:radial-gradient(46% 62% at 50% 22%,color-mix(in srgb,var(--wine-2) 62%,#3a1220),transparent),var(--wall)
+}
+
+/* ---------- Explore Menu: ivory bar, filters, photo side and dish card ---------- */
+:root:not([data-theme="dark"]) .book-dim{background:color-mix(in srgb,var(--bg-2) 92%,transparent)}
+:root:not([data-theme="dark"]) :is(.book-toolbar,.bk-info,#bookDishPage){--ink:var(--paper-lit);--on-photo:var(--text);--champagne:var(--gold)}
+:root:not([data-theme="dark"]) .book-toolbar{--on-photo:var(--wine-2);border-bottom:1px solid var(--gold)}
+:root:not([data-theme="dark"]) :is(.book-search input,.book-choices input){color-scheme:light}
+:root:not([data-theme="dark"]) .book-choices input{accent-color:var(--wine)}
+:root:not([data-theme="dark"]) .book-filter-fields{box-shadow:0 34px 50px -30px color-mix(in srgb,var(--wine-2) 60%,transparent);border-bottom:1px solid var(--gold)}
+:root:not([data-theme="dark"]) :is(.book-back,.book-show,.book-bag i,.book-filter-toggle i:not([hidden]),.bi-add){background:var(--action-bg);border-color:var(--action-bg);color:#fff5e7}
+:root:not([data-theme="dark"]) :is(.book-back,.book-show,.bi-add):hover{background:var(--action-hover);border-color:var(--action-hover);color:#fff5e7}
+:root:not([data-theme="dark"]) .bi-add.done{background:#28643a}
+:root:not([data-theme="dark"]) .book{--book-photo-bg:radial-gradient(ellipse at 50% 38%,var(--bg-3),color-mix(in srgb,var(--champagne) 24%,var(--bg-2)) 88%)}
+:root:not([data-theme="dark"]) #bookDishPage{border-inline-end:1px solid var(--rule-lit)}
+:root:not([data-theme="dark"]) .bk-info{background:linear-gradient(165deg,color-mix(in srgb,var(--rose) 60%,var(--bg-3)),var(--bg-3) 46%);border-inline-end:1px solid var(--rule-lit)}
+:root:not([data-theme="dark"]) .bk-info :is(h3,h4,.bi-nut b,.bi-price){color:var(--wine-2)}
+:root:not([data-theme="dark"]) .bi-hero img{box-shadow:0 0 0 2px var(--gold),0 18px 26px -16px color-mix(in srgb,var(--wine-2) 80%,transparent)}
+:root:not([data-theme="dark"]) .bk-info .mn-allergen-help{border-color:var(--rule-lit);background:color-mix(in srgb,#ecc069 14%,var(--bg-3))}
+:root:not([data-theme="dark"]) .bk-info .mn-allergen-help button{border-color:var(--gold)}
+:root:not([data-theme="dark"]) .bk-info .mn-allergen-help button:hover{background:var(--rose)}
+:root:not([data-theme="dark"]) :is(.bi-nut,.bi-energy) .is-protein{--part:#3f8a55}
+:root:not([data-theme="dark"]) :is(.bi-nut,.bi-energy) .is-carbs{--part:#c08a25}
+:root:not([data-theme="dark"]) :is(.bi-nut,.bi-energy) .is-fat{--part:#c4532f}
+:root:not([data-theme="dark"]) .bi-tags .mn-mark.is-veg{background:#3f8a55}
+:root:not([data-theme="dark"]) .bi-tags .mn-mark.is-meat{background:#b0433a}
+@media(max-width:760px){:root:not([data-theme="dark"]) .bk-info{border:0;box-shadow:0 -18px 40px -18px color-mix(in srgb,var(--wine-2) 60%,transparent),0 0 0 1px var(--rule-lit)}}
+
+/* ---------- Small notes and windows ---------- */
+:root:not([data-theme="dark"]) .welcome{background:color-mix(in srgb,var(--wine-2) 86%,#12060c);color:#fff5e7;box-shadow:0 24px 50px -16px #1c0610,inset 0 0 0 1px #ecc069,inset 0 0 0 5px color-mix(in srgb,var(--wine-2) 86%,#12060c),inset 0 0 0 6px #ecc06955}
+:root:not([data-theme="dark"]) .welcome .welcome-title{color:#ecc069}
+:root:not([data-theme="dark"]) .welcome-go{background:#ecc069;color:#1c0610}
+:root:not([data-theme="dark"]) .welcome-go:hover{background:#fff5e7}
+:root:not([data-theme="dark"]) .welcome :focus-visible{outline-color:#ecc069}
+:root:not([data-theme="dark"]) .welcome-side{background:radial-gradient(70% 60% at 50% 42%,#fffdf6,transparent),#f6e6c4;color:#5a0b23}
+:root:not([data-theme="dark"]) .welcome-side img{filter:url(#brand-ink)}
+:root:not([data-theme="dark"]) .gift-popup{--gift-gold:#80591b;border-color:#80591b;outline-color:#80591b4d;background:radial-gradient(ellipse at 50% 0,#fffdf6,#f8ecd6 88%);color:#2b1119;box-shadow:0 26px 70px -20px #5a0b23a6}
+:root:not([data-theme="dark"]) .gift-popup::backdrop{background:#2b111999}
+:root:not([data-theme="dark"]) .gift-popup :is(.palace-script,h2){color:#8c1436}
+:root:not([data-theme="dark"]) .gift-popup-logo{border-color:#80591b73;outline-color:#80591b33;background:#fffdf8}
+:root:not([data-theme="dark"]) .gift-popup-logo img{mix-blend-mode:normal;filter:url(#brand-ink)}
+:root:not([data-theme="dark"]) .gift-popup-content p{color:#6a5257}
+:root:not([data-theme="dark"]) .gift-popup-content .btn{border-color:#8c1436;background:#8c1436;color:#fff5e7}
+:root:not([data-theme="dark"]) .gift-popup-content .btn:hover{border-color:#5a0b23;background:#5a0b23}
+:root:not([data-theme="dark"]) .gift-popup-dismiss{color:#6a5257}
+:root:not([data-theme="dark"]) .gift-popup-close button:hover{background:#80591b1f}
+:root:not([data-theme="dark"]) .ends button{background:#fffaf0;color:#8c1436;box-shadow:0 0 0 1px #80591b,0 12px 22px -12px #5a0b23a6}
+:root:not([data-theme="dark"]) .ends button:hover{background:#8c1436;color:#fff5e7}

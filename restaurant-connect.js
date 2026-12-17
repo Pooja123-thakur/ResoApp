@@ -69,7 +69,18 @@
     whatsapp.innerHTML = action('WhatsApp', R.whatsappUrl(), 'whatsapp');
   }
   paintWhatsApp();
-  if (window.RestaurantChat) chatbot.remove(); // the chat button covers it
+  const hint = window.RestaurantChat?.hint;
+  if (hint) { // AI Assist answers about the whole website; the button above it helps with this page
+    whatsapp.before(chatbot);
+    chatbot.classList.add('connect-assist');
+    chatbot.innerHTML = `<button type="button" class="connect-shortcut connect-action" data-chat-site aria-haspopup="dialog" aria-describedby="connectTip">${icon('agent')}<span>AI Assist</span></button>
+      <p class="connect-tip" id="connectTip" role="tooltip"></p>`;
+    const tip = chatbot.querySelector('.connect-tip');
+    const say = () => { tip.textContent = hint() + ' ✨'; };
+    say();
+    chatbot.addEventListener('pointerenter', say);
+    chatbot.addEventListener('focusin', say);
+  } else if (window.RestaurantChat) chatbot.remove(); // the chat button covers it
   else chatbot.innerHTML = action('AI Chat', httpsLink(R.data.chatbotUrl), 'agent');
   document.addEventListener('restaurant:branch', paintWhatsApp);
 

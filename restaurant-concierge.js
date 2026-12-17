@@ -596,6 +596,8 @@
         waiting = '';
         return said.unknown || said.handOver || said.services?.length === 4 ? null : said;
       },
+      // For the order agent (restaurant-order-agent.js), which reads messages the same way.
+      reads: { plain, list, dishesIn, peopleIn, budgetIn, isVeg, short, money, mild: MILD, hot: HOT, courses: COURSES },
       get topic() { return PLACES[place].topic; },
       invite: id => PLACES[placeOf(id)].invite,
       places: PLACES

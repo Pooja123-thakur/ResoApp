@@ -166,6 +166,9 @@
     return metric?.verified === true && Number.isInteger(metric.completedOrders) && metric.completedOrders >= 0 && metric.period
       ? new Intl.NumberFormat(branch?.locale || 'en-US').format(metric.completedOrders) + ' completed orders · ' + metric.period : '';
   }
+  // A note for the whole order, kept with the bag.
+  const NOTE_LENGTH = 300;
+  function setNote(text) { bag.note = String(text ?? '').slice(0, NOTE_LENGTH); write(bagKey, bag); emit('note'); }
   function saveBag() { write(bagKey, bag); emit('bag'); }
   function add(dishId, quantity, optionIds = []) {
     const dish = menuFor().find(item => item.id === dishId);
@@ -219,6 +222,7 @@
   globalThis.Restaurant = {
     data, branches, get branch() { return branch; }, get branchSelected() { return branchSelected; }, get bag() { return bag.lines; }, read, write, select, status, active, upcomingOffers,
     weekday, hoursLabel, intervals, address, whatsappUrl, appLinks, giftCardUrl, mapUrl, mapEmbedUrl, money, minorUnits, menuFor, combosFor, feastsFor, addFeast, orderingMethods, popularity, quantity, add, update, meatless, categoryPhoto,
+    get note() { return typeof bag.note === 'string' ? bag.note : ''; }, setNote, NOTE_LENGTH,
     get preview() { return Boolean(draft); }
   };
 })();

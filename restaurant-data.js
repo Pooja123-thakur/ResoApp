@@ -250,26 +250,36 @@
       {
         id: 'paratha-chai-combo', kind: 'combo', branchId: 'richmond-hill',
         title: 'Aloo Paratha & Masala Chai', dishIds: ['aloo-paratha', 'masala-chai'],
+        spread: 'plates/combo-paratha-chai', spreadAlt: 'Two flatbreads stuffed with potato, and a spiced milk tea',
+        line: 'Potato-stuffed flatbread and spiced milk tea.',
         image: 'resimages/rip/dough.webp'
       },
       {
         id: 'samosa-chai-combo', kind: 'combo', branchId: 'richmond-hill',
         title: 'Vegetable Samosas & Masala Chai', dishIds: ['vegetable-samosa-2', 'masala-chai'],
+        spread: 'plates/combo-samosa-chai', spreadAlt: 'Two samosas with green chutney, and a spiced milk tea',
+        line: 'Potato and pea pastries, and spiced milk tea.',
         image: 'resimages/rip/samosa.webp'
       },
       {
         id: 'tandoor-lime-combo', kind: 'combo', branchId: 'richmond-hill',
         title: 'Tandoori Chicken & Lime Soda', dishIds: ['tandoori-chicken', 'garlic-naan', 'fresh-lime-soda'],
+        spread: 'plates/combo-tandoori-naan', spreadAlt: 'Tandoori chicken with onions and lemon, and garlic naan',
+        line: 'Clay-oven chicken, garlic naan and a cold lime soda.',
         image: 'resimages/rip/tandoori-chicken.webp'
       },
       {
         id: 'chole-lassi-combo', kind: 'combo', branchId: 'richmond-hill',
         title: 'Chole Bhature & Mango Lassi', dishIds: ['punjabi-chole-bhature', 'mango-lassi'],
+        spread: 'plates/combo-chole-lassi', spreadAlt: 'Spiced chickpeas with two puffed breads, and a mango lassi',
+        line: 'Spiced chickpeas, puffed bread and a mango yogurt drink.',
         image: 'resimages/rip/chole.webp'
       },
       {
         id: 'chaat-chai-combo', kind: 'combo', branchId: 'richmond-hill',
         title: 'Pani Puri & Masala Chai', dishIds: ['pani-puri', 'masala-chai'],
+        spread: 'plates/combo-pani-puri-chai', spreadAlt: 'Filled pani puri with spiced water, and a spiced milk tea',
+        line: 'Crisp filled puris, and spiced milk tea.',
         image: 'resimages/rip/pani-puri.webp'
       },
       {

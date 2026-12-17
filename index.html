@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html class="final" lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,21 +8,24 @@
 <link rel="stylesheet" href="restaurant-theme.css">
 <link rel="stylesheet" href="restaurant.css">
 <link rel="stylesheet" href="restaurant-header.css">
-<link rel="stylesheet" href="palace-book.css?v=14b5eeb">
-<link rel="stylesheet" href="restaurant-suite.css">
+<link rel="stylesheet" href="palace-book.css?v=5">
+<link rel="stylesheet" href="restaurant-suite.css?v=5a0844e8e2">
 <link rel="stylesheet" href="restaurant-menu.css?v=14b5eeb">
-<link rel="stylesheet" href="palace.css">
+<link rel="stylesheet" href="palace.css?v=2">
 <link rel="stylesheet" href="palace-scroll.css">
 <link rel="stylesheet" href="palace-candle.css">
-<link rel="stylesheet" href="palace-welcome.css">
+<link rel="stylesheet" href="palace-welcome.css?v=2">
 <link rel="stylesheet" href="palace-reviews.css">
 <link rel="stylesheet" href="palace-footer.css">
 <link rel="stylesheet" href="restaurant-ends.css">
-<script src="restaurant-data.js"></script>
+<link rel="stylesheet" href="restaurant-order.css?v=2">
+<link rel="stylesheet" href="palace-light.css?v=6">
+<link rel="stylesheet" href="palace-menu.css?v=6">
+<script src="restaurant-data.js?v=9bb7469900"></script>
 <script src="restaurant-plans.js"></script>
 <script src="restaurant-sample-menu.js"></script><!-- sample dishes and nutrition: remove to go live -->
-<script src="restaurant-core.js"></script>
-<script src="restaurant-menu.js?v=14b5eeb"></script>
+<script src="restaurant-core.js?v=2"></script>
+<script src="restaurant-menu.js?v=3"></script>
 <script src="restaurant-event-catalog.js"></script><!-- sample event prices and dates -->
 <script src="restaurant-event-cart.js"></script>
 <meta name="theme-color" content="#f5f2ec">
@@ -32,8 +35,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&text=%24%2C.0123456789%2B%25&display=swap" rel="stylesheet"><!-- figures only -->
+<link rel="stylesheet" href="final.css?v=1">
+<link rel="stylesheet" href="final-layouts.css?v=2"><!-- the left menu, the header, the footer and the bottom bar -->
+<script src="final.js?v=2"></script>
 </head>
-<body>
+<body class="n3">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" overflow="visible">
   <filter id="ornament-ink" color-interpolation-filters="sRGB">
     <feColorMatrix type="luminanceToAlpha" result="ornament-alpha"/>
@@ -47,12 +54,17 @@
 </svg>
 
 <a class="rp-skip" href="#mainContent">Skip to content</a>
+<script>final.rail()</script>
 <header class="hdr" id="hdr"></header>
-<script src="restaurant-header-markup.js?v=14b5eeb"></script>
-<script>mountRestaurantHeader(document.querySelector('#hdr'), { links: 'full' });</script>
+<script src="restaurant-header-markup.js?v=3"></script>
+<script>mountRestaurantHeader(document.querySelector('#hdr'), { links: 'full', row: 'one' });</script>
+<script src="final-layouts.js?v=2"></script><script>finalLayouts.head()</script>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Site menu">
-  <div class="site-menu-top"><span>Royal India Palace</span><button class="site-menu-close" type="button" id="closeBtn" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="site-menu-top">
+    <img class="brand-mark header-mark" src="resimages/rip/logo.webp" width="1400" height="1008" alt="Royal India Palace">
+    <button class="site-menu-close" type="button" id="closeBtn" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
   <script>document.currentScript.outerHTML = restaurantSiteMenu();</script>
   <div class="site-menu-foot drawer-foot">
     <a href="tel:+17188461800">(718) 846-1800</a>
@@ -104,6 +116,7 @@
   <p class="sr-only" id="offerStatus" role="status"></p>
 </section>
 
+<div class="wrap welcome-slot" id="palaceWelcome" hidden></div>
 <ul class="wrap hero-jewels" id="heroJewels" aria-label="Restaurant highlights"></ul>
 
 <!-- Signatures: a plate wheel that turns to the chosen dish -->
@@ -129,11 +142,22 @@
 
 <!-- Experiences: six rooms as cards that stack while you scroll -->
 <section class="exp" id="rooms" aria-labelledby="roomsTitle" data-room="rooms-bar">
+  <div class="exp-rooms">
   <header class="wrap exp-head" data-rv>
     <div><p class="eyebrow">Discover Our Experiences</p>
     <h2 class="display" id="roomsTitle">Explore the <span class="palace-script">Palace</span></h2></div>
     <p class="exp-lede">Enjoy authentic Indian cuisine, refreshing drinks, private events, and catering for every occasion.</p>
   </header>
+  <nav class="exp-bar wrap" aria-label="Experiences">
+    <ul>
+      <li><a href="#rooms-bar" data-rpx-pass aria-current="true"><svg class="ico" aria-hidden="true"><use href="#i-nav-drinks"/></svg><span>Bar &amp; Drinks</span></a></li>
+      <li><a href="#rooms-dining" data-rpx-pass><svg class="ico" aria-hidden="true"><use href="#i-nav-menu"/></svg><span>Dine With Us</span></a></li>
+      <li><a href="#rooms-counter" data-rpx-pass><svg class="ico" aria-hidden="true"><use href="#i-nav-signatures"/></svg><span>Palace Specialties</span></a></li>
+      <li><a href="#experiences" data-rpx-pass><svg class="ico" aria-hidden="true"><use href="#i-nav-banquets"/></svg><span>Galaxy Hall</span></a></li>
+      <li><a href="#rooms-catering" data-rpx-pass><svg class="ico" aria-hidden="true"><use href="#i-nav-catering"/></svg><span>Catering Services</span></a></li>
+      <li><a href="#rooms-reserve" data-rpx-pass><svg class="ico" aria-hidden="true"><use href="#i-nav-reservations"/></svg><span>Reservations</span></a></li>
+    </ul>
+  </nav>
   <div class="wrap">
     <div class="chambers" id="stack">
     <article class="chamber" id="rooms-bar">
@@ -198,6 +222,7 @@
     </article>
     </div>
   </div>
+  </div>
 
   <!-- The menus as a set table: names on the left, the dish being served in the middle, its menu card on the right -->
   <section class="gal" id="gallery" aria-labelledby="galTitle">
@@ -229,12 +254,10 @@
   </section>
 </section>
 
-<!-- Offers, in four sections. data-before and data-after keep them beside #upcoming when sections are reordered. -->
-<section class="table-offer evening" id="hundred" data-before="upcoming" aria-label="Sharing tables at one price">
+<!-- Offers, in sections. data-before and data-after keep them beside #upcoming when sections are reordered. -->
+<section class="table-offer evening" id="combo-meals" data-before="upcoming" aria-label="Combo meals">
   <div class="wrap" id="hundredTables"></div>
 </section>
-
-<section class="combo-meals" id="combo-meals" data-before="upcoming" aria-label="Combo meals"></section>
 
 <section class="palace-offers" id="upcoming" aria-labelledby="offersTitle">
   <div class="wrap">
@@ -367,23 +390,23 @@
   </div>
 </dialog>
 
-<footer class="pf" id="contact">
+<footer class="fo" id="contact">
   <div class="wrap">
-    <div class="pf-house" data-rv>
-      <section class="pf-side" aria-labelledby="footVisit">
+    <div class="fo-house" data-rv>
+      <section class="fo-side" aria-labelledby="footVisit">
         <h2 id="footVisit">Visit us</h2>
         <address data-branch-address>118-06 Atlantic Ave, South Richmond Hill, NY 11419</address>
-        <a class="pf-way" data-directions-link href="https://www.google.com/maps/search/?api=1&amp;query=118-06+Atlantic+Ave+South+Richmond+Hill+NY+11419" target="_blank" rel="noopener" data-rpx-pass>Get directions <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="fo-way" data-directions-link href="https://www.google.com/maps/search/?api=1&amp;query=118-06+Atlantic+Ave+South+Richmond+Hill+NY+11419" target="_blank" rel="noopener" data-rpx-pass>Get directions <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </section>
       <img class="brand-mark header-mark" src="resimages/rip/logo.webp" width="1400" height="1008" alt="Royal India Palace" loading="lazy" decoding="async">
-      <section class="pf-side" aria-labelledby="footCall">
+      <section class="fo-side" aria-labelledby="footCall">
         <h2 id="footCall">Call or write</h2>
         <a href="tel:+17188461800" data-branch-phone>(718) 846-1800</a>
         <a href="mailto:royalindiamgmt@gmail.com" data-branch-email>royalindiamgmt@gmail.com</a>
-        <p class="pf-hours" id="footerHoursText">See location details for hours.</p>
+        <p class="fo-hours" id="footerHoursText">See location details for hours.</p>
       </section>
     </div>
-    <nav class="pf-links foot-nav" data-rv aria-label="Footer navigation">
+    <nav class="fo-links foot-nav" data-rv aria-label="Footer navigation">
       <section aria-labelledby="footDine"><h3 id="footDine">Dine</h3><ul>
         <li><button type="button" data-open-menu>Menus</button></li>
         <li><button type="button" data-open-menu data-cat="daypart">Sunrise to Supper</button></li>
@@ -410,32 +433,32 @@
       </ul></section>
     </nav>
     <!-- One compact row: scan to order, the app, the newsletter. A store badge says "Coming soon" until restaurant-data.js has its link. -->
-    <div class="pf-extra" data-rv>
-      <section class="pf-qr" id="appOrderingQr" aria-labelledby="qrTitle" hidden>
+    <div class="fo-extra" data-rv>
+      <section class="fo-qr" id="appOrderingQr" aria-labelledby="qrTitle" hidden>
         <img width="104" height="104" alt="QR code for online ordering" loading="lazy" decoding="async">
         <div>
           <h2 id="qrTitle">Scan to order</h2>
           <p>Point your phone’s camera here.</p>
-          <a class="pf-way" data-rpx-pass>Or order online <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="fo-way" data-rpx-pass>Or order online <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </section>
-      <section class="pf-app" id="download-app" aria-labelledby="appTitle">
+      <section class="fo-app" id="download-app" aria-labelledby="appTitle">
         <h2 id="appTitle">The Palace app</h2>
-        <div class="pf-stores">
+        <div class="fo-stores">
           <a data-app-store="apple" role="link" aria-disabled="true" data-rpx-pass><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small class="is-live">Download on the</small><small class="is-soon">Coming soon to the</small> App Store</span></a>
           <a data-app-store="android" role="link" aria-disabled="true" data-rpx-pass><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4fc3f7" d="M4 2.600v18.800L13.400 12z"/><path fill="#66d17a" d="M4 2.600 13.400 12l3-3L5.400 2.100C4.900 1.800 4 2 4 2.600z"/><path fill="#ff6b62" d="M4 21.400 13.400 12l3 3-11 6.900c-.5.3-1.400.1-1.400-.5z"/><path fill="#ffd04d" d="M16.400 9 13.400 12l3 3 3.900-2.200c.7-.4.7-1.200 0-1.600z"/></svg><span><small class="is-live">Get it on</small><small class="is-soon">Coming soon to</small> Google Play</span></a>
         </div>
         <p class="updates-status" id="appStatus"></p>
       </section>
-      <section class="pf-letters" id="newsletter" aria-labelledby="newsletterTitle">
+      <section class="fo-letters" id="newsletter" aria-labelledby="newsletterTitle">
         <h2 id="newsletterTitle">Letters from the kitchen</h2>
         <p>News of menus, special offers, and events.</p>
-        <a class="pf-way" id="newsletterSignup" data-rpx-pass hidden>Sign up for the newsletter <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="pf-way" id="newsletterEvents" href="#upcoming" data-rpx-pass>See offers &amp; events <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="fo-way" id="newsletterSignup" data-rpx-pass hidden>Sign up for the newsletter <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="fo-way" id="newsletterEvents" href="#upcoming" data-rpx-pass>See offers &amp; events <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <p class="updates-status" id="newsletterStatus">Email signup is currently unavailable.</p>
       </section>
     </div>
-    <div class="pf-close">
+    <div class="fo-close">
       <span>© 2026 Royal India Palace</span>
       <section aria-label="Find us on">
         <ul data-restaurant-social>
@@ -471,7 +494,7 @@
           <button class="book-pdf" type="button" data-take-menu aria-haspopup="dialog" hidden>Download or scan the menu</button></p>
       </div>
       <button class="book-take" type="button" data-take-menu aria-haspopup="dialog" hidden><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM20 14v3M17.5 20H20M14 20h.5"/></svg><span>Download or scan</span></button>
-      <a class="book-bag" id="bookBag" href="restaurant.html?view=bag" data-rpx-pass aria-haspopup="dialog" aria-controls="bagDrawer"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span>Bag</span><i id="bookBagCount">0</i></a>
+      <a class="book-bag" id="bookBag" href="restaurant.html?view=bag" data-rpx-pass aria-haspopup="dialog" aria-controls="bagDrawer"><svg class="ico" aria-hidden="true"><use href="#i-takeout"/></svg><span>Bag</span><i id="bookBagCount">0</i></a>
       <button class="book-x" type="button" id="bookClose" data-close-book aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="book-navigation">
@@ -487,8 +510,8 @@
   <div class="book" id="book">
     <div class="book-inner">
       <div class="book-leaf" id="bookLeaf">
-        <div class="book-page" id="bookDishPage"></div>
         <div class="book-page" id="bookMenuPage" role="tabpanel"></div>
+        <div class="book-page" id="bookDishPage"></div>
       </div>
       <div class="bk-info is-off" id="bkInfo" role="region" aria-label="Dish details" aria-live="polite"></div>
       <div class="book-sheen" aria-hidden="true"></div>
@@ -496,7 +519,7 @@
     <div class="book-cover" id="bookCover">
       <div class="book-cover-front" aria-hidden="true">
         <div>
-          <img class="brand-mark book-cover-logo" src="resimages/rip/logo.webp" width="1400" height="1008" alt="">
+          <img class="brand-mark header-mark book-cover-logo" src="resimages/rip/logo.webp" width="1400" height="1008" alt="">
           <p class="book-cover-title">The Menu</p>
         </div>
       </div>
@@ -506,21 +529,25 @@
 </div>
 
 <script src="restaurant-planner.js"></script>
-<script src="restaurant-offers.js"></script>
+<script src="restaurant-offers.js?v=ea454c285b"></script>
 <script src="restaurant-services.js"></script>
-<script src="restaurant-concierge.js"></script>
-<script src="restaurant-chat.js"></script>
+<script src="restaurant-concierge.js?v=ef2419c76a"></script>
+<script src="restaurant-order-agent.js?v=3"></script>
+<script src="restaurant-chat.js?v=4"></script>
 <script src="restaurant-menu-card.js"></script>
 <script src="palace-hero.js"></script>
-<script src="palace.js?v=14b5eeb"></script>
+<script>finalLayouts.body()</script>
+<script src="palace.js?v=9"></script>
 <link rel="stylesheet" href="royal-drawer.css" data-rpx-css>
 <script src="royal-drawer.js" data-skin="noir" data-scope="all" data-event-details data-planner defer></script>
 <script src="restaurant-header.js" defer></script>
-<script src="restaurant-bag.js" defer></script>
-<script src="restaurant-home.js" defer></script>
+<script src="restaurant-bag.js?v=2" defer></script>
+<script src="restaurant-home.js?v=0ac31ffb8a" defer></script>
 <script src="restaurant-ordering.js" defer></script>
-<script src="restaurant-connect.js" defer></script>
-<script src="palace-welcome.js" defer></script>
+<script src="restaurant-connect.js?v=2" defer></script>
+<script src="palace-welcome.js?v=2" defer></script>
+<script src="restaurant-fly.js" defer></script>
+<script src="palace-scan.js?v=3" defer></script>
 <script src="restaurant-ends.js" defer></script>
 </body>
 </html>

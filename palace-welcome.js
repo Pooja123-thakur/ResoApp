@@ -1,9 +1,10 @@
-/* Homepage welcome note, bottom left. It slides in just after landing, once per visit, and leaves by itself.
+/* Homepage welcome note. Pages with a slot show it in the page until dismissed.
    Customer accounts are not connected yet, so the window offers what works today. Set accountUrl in restaurant-data.js
    and it leads with the real sign-in page. The reward figures come from restaurant-plans.js. */
 (() => {
   const R = window.Restaurant, data = R.data, root = document.documentElement, rewards = data.rewards;
-  const SHOW_AFTER = 1400, STAY = 20000, KEY = 'palace-welcome';
+  const slot = document.querySelector('#palaceWelcome');
+  const SHOW_AFTER = 1400, STAY = 20000, KEY = slot ? 'palace-welcome-dismissed' : 'palace-welcome';
   const e = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const money = minor => R.money(minor).replace(/\.00$/, '');
   const secure = value => /^https:\/\//.test(value || '') ? value : '';
@@ -12,6 +13,7 @@
 
   const note = document.createElement('aside');
   note.className = 'welcome';
+  if (slot) note.classList.add('welcome-inline');
   note.setAttribute('aria-label', 'Join the Palace');
   note.inert = true;
   note.innerHTML = `<div><p class="welcome-title">Join the Palace</p><p>${back ? `${e(rewards.name)} gives you ${back}.` : 'Rewards, orders and event plans in one place.'}</p>
@@ -22,7 +24,8 @@
   dialog.className = 'welcome-dialog';
   dialog.id = 'welcomeDialog';
   dialog.setAttribute('aria-labelledby', 'welcomeTitle');
-  document.body.append(note, dialog);
+  (slot || document.body).append(note);
+  document.body.append(dialog);
 
   function paint() {
     const branch = R.branch, account = secure(branch?.accountUrl || data.accountUrl);
@@ -41,26 +44,46 @@
   document.addEventListener('restaurant:branch', paint);
 
   let timer = 0;
-  const hide = () => { clearTimeout(timer); note.classList.remove('is-on'); note.inert = true; };
+  const remember = () => {
+    try { sessionStorage.setItem(KEY, '1'); } catch { /* The note can still be dismissed on this page. */ }
+  };
+  const hide = () => {
+    clearTimeout(timer);
+    note.classList.remove('is-on');
+    note.inert = true;
+    if (slot) { slot.hidden = true; remember(); }
+  };
   const busy = () => document.hidden || root.matches('.book-open,.menu-open,.chat-open,.footer-in-view,.rpx-open') || document.querySelector('dialog[open]');
   const leave = () => { if (note.matches(':hover') || note.contains(document.activeElement)) timer = setTimeout(leave, 4000); else hide(); };
   function show() {
     if (busy()) { timer = setTimeout(show, 1000); return; } // waits for the guest to finish what is open
-    try { sessionStorage.setItem(KEY, '1'); } catch { /* Shows on every load when storage is blocked. */ }
+    remember();
     note.inert = false;
     note.classList.add('is-on');
     timer = setTimeout(leave, STAY);
   }
   let seen = false;
   try { seen = Boolean(sessionStorage.getItem(KEY)); } catch { /* Treated as a first visit. */ }
-  if (!seen) timer = setTimeout(show, SHOW_AFTER);
+  if (!seen && slot) {
+    slot.hidden = false;
+    note.inert = false;
+    note.classList.add('is-on');
+  } else if (!seen) timer = setTimeout(show, SHOW_AFTER);
 
   note.querySelector('.welcome-x').addEventListener('click', hide);
-  note.querySelector('.welcome-go').addEventListener('click', () => { hide(); dialog.showModal(); dialog.scrollTop = 0; });
+  const joinButton = note.querySelector('.welcome-go');
+  joinButton.addEventListener('click', () => {
+    if (!slot) hide();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const box = dialog.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => document.querySelector('#customerAccount summary')?.focus({ preventScroll: true }));
+  dialog.addEventListener('close', () => {
+    const trigger = slot && !slot.hidden ? joinButton : document.querySelector('#customerAccount summary');
+    trigger?.focus({ preventScroll: true });
+  });
 })();
