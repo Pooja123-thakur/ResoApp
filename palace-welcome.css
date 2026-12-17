@@ -30,6 +30,9 @@
 .welcome-dialog::backdrop{background:rgb(10 19 34/.38)}
 .welcome-dialog[open]{animation:welcome-from-right .26s var(--ease) both}
 @keyframes welcome-from-right{from{transform:translateX(100%)}}
+.welcome-dialog[data-from-splash]{inset-inline:var(--welcome-edge) auto}
+@media(prefers-reduced-motion:no-preference){.welcome-dialog[data-from-splash][open]{animation-name:welcome-from-left}}
+@keyframes welcome-from-left{from{transform:translateX(-100%)}}
 :root:has(.welcome-dialog[open]){overflow:hidden}
 .welcome-panel-head{
   display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 10px;
@@ -61,5 +64,5 @@
 .welcome-close button:hover{background:#ecc069;color:#20101a}
 .welcome-dialog :focus-visible,.welcome-chat-launch:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){.welcome-dialog[open]{animation:none}}
-:root[data-motion="off"] .welcome-dialog[open]{animation:none}
+:root[data-motion="off"] .welcome-dialog[open]{animation:none!important}
 @media print{.welcome-dialog,.welcome-chat-actions{display:none}}

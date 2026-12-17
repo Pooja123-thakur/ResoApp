@@ -51,8 +51,8 @@ window.RestaurantBag = (() => {
             <div class="rp-actions">${window.RestaurantOrder ? '<button type="button" class="rp-btn rp-primary" data-order-start>Finish with MenuAssist</button>' : ''}${orderLink('Order online', branch?.orderUrl)}${lines.some(line => line.feastId) ? orderLink('Call to order your table', branch?.phone && 'tel:' + branch.phone) : ''}${closeButton ? '<button type="button" class="rp-btn" data-bag-close>Keep browsing</button>' : menuLink('Keep browsing')}</div>
           </section></div>` : closeButton ? `<div class="bag-empty">
               <span class="bag-empty-mark"><svg class="ico" aria-hidden="true"><use href="#${window.RestaurantOrder ? 'i-takeout' : 'i-bag'}"/></svg></span>
-              <h3>Your bag is empty.</h3>${menuLink('Browse menu')}
-            </div>` : `<p class="rp-tools">Your bag is empty.</p>${menuLink('Browse menu')}`;
+              <h3>Add dishes from the menu to get started.</h3>${menuLink('Browse menu')}
+            </div>` : `<p class="rp-tools">Add dishes from the menu to get started.</p>${menuLink('Browse menu')}`;
         if (focusedRemove !== undefined) {
           const buttons = host.querySelectorAll('[data-bag-remove]');
           (buttons[Math.min(Number(focusedRemove), buttons.length - 1)] || closeButton || host.querySelector('a'))?.focus({ preventScroll: true });
@@ -93,8 +93,8 @@ window.RestaurantBag = (() => {
   }
 
   document.body.insertAdjacentHTML('beforeend', `<dialog class="rp-dialog bag-drawer" id="bagDrawer" aria-labelledby="bagDrawerTitle" data-style="right">
-    <header class="bag-drawer-header"><div><h2 id="bagDrawerTitle">Your bag</h2><p id="bagDrawerCount"></p></div>
-      <button type="button" class="rp-btn bag-drawer-close" data-bag-close aria-label="Close bag" autofocus><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+    <header class="bag-drawer-header"><div><h2 id="bagDrawerTitle">Your Order</h2><p id="bagDrawerCount"></p></div>
+      <button type="button" class="rp-btn bag-drawer-close" data-bag-close aria-label="Close your order" autofocus><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></header>
     <div id="bagDrawerItems"></div>
   </dialog>`);
   const drawer = document.querySelector('#bagDrawer');

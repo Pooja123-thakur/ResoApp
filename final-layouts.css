@@ -80,7 +80,7 @@
 #hdr.hd *{box-sizing:border-box}
 #hdr.hd .hdr-in{position:relative;display:grid;align-items:center;max-width:var(--w);margin-inline:auto;padding:0 clamp(16px,2.800vw,44px)}
 #hdr.hd .nav-half,#hdr.hd :is(.hdr-l,.hdr-r){display:contents}
-#hdr.hd :where(.burger,.hdr-loc,.hdr-order,.hdr-signin,.bag,.hdr-reserve,.platform-nav :is(a,button)){
+#hdr.hd :where(.burger,.hdr-loc,.hdr-order,.hdr-signin,.bag,.platform-nav :is(a,button)){
   all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 9px;color:var(--hs);font:500 16px/1.15 var(--f-b);white-space:nowrap;text-align:center;cursor:pointer;transition:color .2s,background-color .2s
 }
 #hdr.hd :is(.burger,.hdr-loc,.hdr-order,.hdr-signin,.bag,.platform-nav :is(a,button)):is(:hover,[aria-expanded="true"]){color:var(--hh)}
@@ -107,14 +107,10 @@
 #hdr.hd .platform-nav :is(a,button)::after{content:"";position:absolute;inset:auto clamp(7px,.850vw,14px) 6px;height:2px;background:var(--mark);scale:0 1;transform-origin:0 50%;transition:scale .35s var(--ease)}
 #hdr.hd .platform-nav :is(a,button):is(:hover,[aria-current])::after{scale:1}
 #hdr.hd .platform-nav [aria-current]{color:var(--hh)}
-#hdr.hd .hdr-reserve{min-height:48px;padding:0 22px;border-radius:8px;background:var(--action-bg);color:var(--on-cta);font:600 16.500px/1 var(--f-b)}
-#hdr.hd .hdr-reserve span{font:inherit;color:inherit}
-#hdr.hd .hdr-reserve .ico{color:inherit}
-#hdr.hd .hdr-reserve:hover{background:var(--action-hover);color:var(--on-cta)}
 
 @media(min-width:1100px){
   :root.final #hdr.hd{border-bottom:1px solid var(--hr)}
-  :root.final #hdr.hd .hdr-in{grid-template:"menu logo loc status . order sign bag res" 46px "menu logo nav nav nav nav nav bag res" 62px/auto auto auto auto 1fr auto auto auto auto;max-width:none;padding:0}
+  :root.final #hdr.hd .hdr-in{grid-template:"menu logo loc status . order sign bag" 46px "menu logo nav nav nav nav nav bag" 62px/auto auto auto auto 1fr auto auto auto;max-width:none;padding:0}
   :root.final #hdr.hd .burger{--hi:#f6efe0;grid-area:menu;align-self:stretch;flex-direction:column;gap:13px;width:104px;padding:0;background:var(--wine-2);color:#f6efe0}
   :root.final #hdr.hd .burger:hover{color:var(--spark)}
   :root.final #hdr.hd .logo{grid-area:logo;margin:0 clamp(16px,2vw,32px)}:root.final #hdr.hd .logo img{width:126px}
@@ -123,12 +119,10 @@
   :root.final #hdr.hd .platform-nav :is(a,button){padding-inline:9px}
   :root.final #hdr.hd .bag{grid-area:bag;align-self:stretch;flex-direction:column;width:92px;border-left:1px solid var(--hr)}
   :root.final #hdr.hd .bag i{position:absolute;top:20px;right:18px}
-  :root.final #hdr.hd .hdr-reserve{grid-area:res;align-self:stretch;flex-direction:column;gap:10px;width:150px;padding:0;border-radius:0}
-  :root.final #hdr.hd .hdr-reserve .ico{width:26px;height:26px}
 }
 @media(min-width:1100px) and (max-width:1439px){
-  #hdr.hd :is(.rp-status span,.hdr-reserve .ico){display:none}
-  :root.final #hdr.hd .hdr-reserve{width:126px}:root.final #hdr.hd .bag{width:70px}:root.final #hdr.hd .burger{width:84px}:root.final #hdr.hd .hdr-reserve .ico{display:block}
+  #hdr.hd .rp-status span{display:none}
+  :root.final #hdr.hd .bag{width:70px}:root.final #hdr.hd .burger{width:84px}
   :root.final #hdr.hd .platform-nav :is(a,button){padding-inline:5px;font-size:16.500px}
 }
 
@@ -149,16 +143,14 @@
   #hdr.hd :is(.hdr-signin,.bag){height:var(--r1)}
   #hdr.hd :is(.signin-label,.bag-label){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #hdr.hd :is(.hdr-signin,.bag) .ico{width:24px;height:24px}
-  #hdr.hd :is(.hdr-loc,.rp-status,.hdr-order,.hdr-reserve){min-height:var(--r2);font-size:15.500px}
+  #hdr.hd :is(.hdr-loc,.rp-status,.hdr-order){min-height:var(--r2);font-size:15.500px}
   #hdr.hd .hdr-loc{order:5;padding:0 4px 0 0}
   #hdr.hd .rp-status{order:6;margin-right:auto;padding:0}#hdr.hd .rp-status span{display:none}
   #hdr.hd .hdr-order{order:7;padding:0 6px 0 0}#hdr.hd .hdr-order .ico{display:none}
-  #hdr.hd .hdr-reserve{order:8;min-height:36px;padding:0 12px;border-radius:7px}#hdr.hd .hdr-reserve .ico{display:none}
   #hdr.hd .platform-nav{display:none}
   :root.final #hdr.hd .hdr-in{padding:0}
   :root.final #hdr.hd .burger{--hi:#f6efe0;padding:0 16px;background:var(--wine-2);color:#f6efe0}
   :root.final #hdr.hd .bag{padding-right:16px}:root.final #hdr.hd .hdr-loc{padding-left:14px}
-  :root.final #hdr.hd .hdr-reserve{min-height:46px;padding:0 16px;border-radius:0}
 }
 @media(max-width:430px){
   #hdr.hd .hdr-loc{min-width:26px;padding-right:0;justify-content:flex-start}
@@ -212,45 +204,122 @@
 .fo .fo-close ul{display:flex;flex-wrap:wrap;gap:0 28px}
 .fo .fo-close a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 
-@media(min-width:901px){
-  :root.final .fo{padding-top:0}
-  :root.final .fo .fo-house{position:relative;display:grid;grid-template-columns:1fr auto auto;align-items:start;align-content:end;gap:clamp(30px,5vw,90px);min-height:clamp(290px,29vw,420px);padding-bottom:34px}
-  :root.final .fo .brand-mark{order:-1;width:clamp(220px,20vw,290px);margin-left:-8px}
-  :root.final .fo .fo-links{padding-top:2px}
-  :root.final .fo .fo-extra{padding-top:clamp(24px,2.600vw,38px);border-top:1px solid var(--fr)}
-}
-:root.final .fo::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:clamp(340px,32vw,470px);background:linear-gradient(to top,var(--wine-2),color-mix(in srgb,var(--wine-2) 66%,transparent) 46%,color-mix(in srgb,var(--wine-2) 26%,transparent)),url(resimages/rip/booths-skyline.webp) 50% 38%/cover}
+/* Compact: one set of column lines for the whole footer. The address starts where Offers & gifts starts, the phone where the
+   code starts, and the last line keeps to the same edges. */
+:root.final .fo{--g:var(--content-gutter);padding-top:0}
+:root.final .fo::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:var(--sky);background:linear-gradient(to top,var(--wine-2),color-mix(in srgb,var(--wine-2) 74%,transparent) 48%,color-mix(in srgb,var(--wine-2) 34%,transparent)),url(resimages/rip/booths-skyline.webp) 50% 36%/cover}
+:root.final .fo>.wrap{gap:0 clamp(18px,2.400vw,40px);align-items:start}
+:root.final .fo :is(.fo-house,.fo-links,.fo-extra,.fo-close){display:contents}
+:root.final .fo .fo-house>.fo-side:first-child{grid-area:visit}
+:root.final .fo .fo-house>.fo-side:last-child{grid-area:call}
+:root.final .fo .brand-mark{grid-area:logo;margin:0 0 0 -6px}
+:root.final .fo .fo-links>:nth-child(1){grid-area:dine}:root.final .fo .fo-links>:nth-child(2){grid-area:cele}
+:root.final .fo .fo-links>:nth-child(3){grid-area:offr}:root.final .fo .fo-links>:nth-child(4){grid-area:pala}
+:root.final .fo .fo-qr{grid-area:code;gap:16px}:root.final .fo .fo-app{grid-area:app}:root.final .fo .fo-letters{grid-area:letters}
+:root.final .fo .fo-close>section{grid-area:social}
+:root.final .fo .fo-close>span{grid-area:end;display:inline-flex;align-items:center;min-height:44px;color:var(--fs);font-size:16px}
+:root.final .fo .fo-close>span:last-child{justify-self:end}
+:root.final .fo .fo-close ul{gap:0 22px;color:var(--fs);font-size:16px}
+:root.final .fo .fo-links h3{margin-bottom:4px}
+:root.final .fo .fo-links li :is(a,button){min-height:34px}
+:root.final .fo .fo-side{gap:2px}
+:root.final .fo .fo-side h2{margin-bottom:2px}
+:root.final .fo .fo-side address{max-width:30ch;font-size:17px;line-height:1.45}
+:root.final .fo [data-branch-phone]{font-size:26px;line-height:1.25}
+:root.final .fo .fo-qr img{width:84px;height:84px}
+:root.final .fo .fo-qr .fo-way{min-height:32px}
+:root.final .fo .fo-app{gap:6px}
+:root.final .fo .fo-stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+:root.final .fo .fo-stores a{min-width:0;min-height:48px;gap:9px;padding:4px 12px;font-size:17px}
+:root.final .fo .fo-stores small{margin:0;font-size:13.500px}
+:root.final .fo .fo-letters{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 22px}
+:root.final .fo .fo-letters p{grid-row:2;grid-column:1/-1;font-size:16px}
+:root.final .fo .fo-letters .fo-way{min-height:44px;white-space:nowrap}
 
-@media(min-width:901px) and (max-width:1279px){
-  .fo .fo-extra{grid-template-columns:repeat(2,auto)}
-  :root.final .fo .fo-stores{flex-wrap:wrap}
-  .fo .fo-letters{grid-column:1/-1}
+@media(min-width:1100px){
+  :root.final .fo{--sky:clamp(250px,20vw,320px)}
+  :root.final .fo>.wrap{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(330px,1.700fr);grid-template-rows:auto auto auto auto;grid-template-areas:"logo logo visit visit call" "dine cele offr pala code" "dine cele offr pala app" "letters letters social social end"}
+  :root.final .fo .brand-mark{width:212px;margin-block:56px 36px}
+  :root.final .fo .fo-side{margin-top:62px}
+  :root.final .fo .fo-app{padding-top:10px}
+  /* one hairline across, over the last line */
+  :root.final .fo :is(.fo-letters,.fo-close>section,.fo-close>span){margin-top:24px;padding-top:12px}
+  :root.final .fo .fo-close>span{min-height:56px}
+  :root.final .fo>.wrap::after{content:"";grid-area:4/1/5/-1;align-self:start;height:1px;margin-top:24px;background:var(--fr)}
 }
-/* Tablets and phones: the house first, links in two columns, then the app and the newsletter */
-@media(max-width:900px){
-  .fo .fo-house{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}
-  .fo .brand-mark{order:-1;grid-column:1/-1;width:176px;margin-left:-5px}
-  .fo .fo-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}
-  .fo .fo-links li :is(a,button){min-height:42px}
-  .fo .fo-extra{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fo .fo-letters{grid-column:1/-1}
-  .fo .fo-stores{flex-wrap:wrap}
-  .fo :is(.fo-links,.fo-extra){padding-top:26px;border-top:1px solid var(--fr)}
-  :root.final .fo{padding-top:0}
-  :root.final .fo::before{height:340px}
-  :root.final .fo .fo-house{padding-top:170px}
+@media(min-width:1100px) and (max-width:1279px){
+  :root.final .fo .fo-letters{gap:0 14px}:root.final .fo .fo-letters h2{font-size:19px;white-space:nowrap}
+  :root.final .fo .fo-close ul{flex-wrap:nowrap;gap:0 8px;font-size:15px;white-space:nowrap}:root.final .fo .fo-close ul a{gap:5px}
+  :root.final .fo .fo-stores a{gap:8px;padding-inline:9px}:root.final .fo .fo-stores small{font-size:13px}
 }
-@media(max-width:600px){
-  .fo .fo-extra{grid-template-columns:minmax(0,1fr)}
-  .fo .fo-stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fo .fo-stores a{min-width:0;gap:8px;padding-inline:10px;font-size:17px}
-  .fo .fo-stores small{font-size:13px}
-  .fo .fo-side address{font-size:17px}
-  .fo [data-branch-phone]{font-size:24px}
-  .fo .fo-house{grid-template-columns:minmax(0,1fr);gap:18px}
-  .fo .fo-side address{max-width:30ch}
-  .fo .fo-close>section{order:1;flex-basis:100%}
-  .fo .fo-close ul{gap:0 20px}
+/* A tablet: the same four lines, with the code and the app side by side under the links */
+@media(max-width:1099px){
+  :root.final .fo{--sky:300px}
+  :root.final .fo>.wrap{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"logo visit call call" "dine cele offr pala" "code code app app" "letters letters social social" "copy copy help help"}
+  :root.final .fo .brand-mark{width:min(100%,170px);margin-block:60px 24px}
+  :root.final .fo .fo-links>*{margin-top:18px}
+  :root.final .fo .fo-side{margin-top:60px}
+  :root.final .fo :is(.fo-qr,.fo-app){margin-top:22px}
+  :root.final .fo :is(.fo-letters,.fo-close>section){margin-top:16px}
+  :root.final .fo .fo-links li :is(a,button){min-height:40px}
+  :root.final .fo .fo-close>span:first-child{grid-area:copy}
+  :root.final .fo .fo-close>span:last-child{grid-area:help;justify-self:start}
+  :root.final .fo .fo-close>span:first-child{white-space:nowrap}
+}
+/* A phone: two lines to keep to. The address has its directions beside the heading, the phone has the hours. */
+@media(max-width:700px){
+  :root.final .fo{--sky:270px}
+  :root.final .fo>.wrap{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;grid-template-areas:"logo logo" "visit visit" "call call" "dine cele" "offr pala" "code code" "app app" "letters letters" "social social" "copy help"}
+  :root.final .fo .brand-mark{width:150px;margin-block:64px 14px}
+  :root.final .fo .fo-side{grid-template-columns:1fr auto;width:100%;margin:0 0 14px}
+  :root.final .fo .fo-side h2{align-self:center;margin:0}
+  :root.final .fo .fo-side :is(address,[data-branch-email]){grid-column:1/-1;max-width:none}
+  :root.final .fo .fo-side .fo-way{grid-area:1/2}
+  :root.final .fo .fo-side .fo-hours{grid-area:1/2;align-self:center;font-size:16px}
+  :root.final .fo [data-branch-phone]{grid-column:1;font-size:24px}
+  :root.final .fo .fo-links>*{margin-top:0;padding-top:14px;border-top:1px solid var(--fr)}
+  :root.final .fo .fo-links>:nth-child(n+3){margin-top:12px}
+  :root.final .fo .fo-links>:nth-child(even){margin-left:-20px;padding-left:20px}
+  :root.final .fo .fo-qr{margin-top:12px;padding-top:18px;border-top:1px solid var(--fr)}
+  :root.final .fo .fo-app{margin-top:16px}
+  :root.final .fo .fo-stores a{gap:8px;padding-inline:10px}
+  :root.final .fo .fo-letters{margin-top:16px;gap:0 18px}
+  :root.final .fo .fo-close>section{margin-top:8px;padding-top:6px;border-top:1px solid var(--fr)}
+  :root.final .fo .fo-close ul{justify-content:space-between;gap:0 12px}
+}
+@media(max-width:400px){
+  :root.final .fo .fo-stores small{font-size:12.500px}
+}
+@media(max-width:350px){
+  :root.final .fo .fo-side .fo-hours{grid-area:auto/1/auto/-1}
+  :root.final .fo .fo-close>span:first-child{white-space:normal}
+  :root.final .fo .fo-close ul{justify-content:flex-start;gap:0 22px}
+  :root.final .fo .fo-stores a{gap:7px;padding-inline:8px;font-size:16px}
+  :root.final .fo .fo-stores svg{width:20px;height:20px}
+  :root.final .fo .fo-stores small{font-size:12px}
+  :root.final .fo .fo-close a{gap:6px}
+}
+
+/* ==================== Said at the table ====================
+   One row: the heading with its Google link, then the three guests. On a phone the guests are swiped, the next one showing. */
+:root.final .gr{padding-block:clamp(34px,3.200vw,48px)}
+@media(min-width:1100px){
+  :root.final .gr .gr-row{grid-template-columns:minmax(0,1fr) minmax(0,1.200fr) minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch}
+  :root.final .gr .gr-head{grid-column:auto;display:grid;align-content:space-between;justify-items:start;gap:10px;padding-right:24px}
+  :root.final .gr .gr-head h2{font-size:clamp(36px,3.100vw,46px);white-space:normal}
+  :root.final .gr .gr-head a{margin-bottom:-10px}
+  :root.final .gr .gr-said:nth-child(n){padding:4px clamp(18px,1.900vw,30px);border:0;border-left:1px solid var(--line)}
+  :root.final .gr .gr-said:last-child{padding-right:0}
+}
+:root.final .gr .gr-said blockquote{margin-top:8px;font-size:clamp(20px,1.500vw,21.500px);line-height:1.36}
+@media(min-width:701px) and (max-width:1099px){
+  :root.final .gr .gr-row{row-gap:18px}
+}
+@media(max-width:700px){
+  :root.final .gr .gr-row{width:100%;margin:0;grid-template-columns:repeat(3,min(80%,320px));gap:12px 22px;padding-inline:var(--content-gutter);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--content-gutter);scrollbar-width:none}
+  :root.final .gr .gr-row::-webkit-scrollbar{display:none}
+  :root.final .gr .gr-head{position:sticky;left:0;justify-self:start;width:calc(100vw - 2*var(--content-gutter));gap:0 16px;margin:0}
+  :root.final .gr .gr-said:nth-child(n){scroll-snap-align:start;padding:14px 0 0}
 }
 
 /* ==================== The bottom bar ====================
@@ -282,10 +351,8 @@
 :root.final .connect-items li{flex:1 1 0;min-width:0;max-width:none;padding:0;border:0}
 :root.final .connect-items .connect-shortcut{box-sizing:border-box;width:100%;height:100%;min-height:40px;flex-direction:column;gap:4px;padding:0 2px;border:0;border-radius:0;background:none;color:inherit;font:500 14px/1.1 var(--f-b);white-space:nowrap;transition:color .2s,background-color .2s}
 :root.final .connect-items .connect-shortcut .connect-icon{width:23px;height:23px;color:var(--ci,var(--brass))}
-:root.final .connect-assist .connect-action .connect-icon{fill:var(--ci,var(--brass))}
 :root.final .connect-items .connect-shortcut:is(a,button):hover{background:color-mix(in srgb,currentColor 12%,transparent);color:inherit}
 :root.final .connect-items .connect-shortcut:focus-visible{outline:2px solid var(--spark);outline-offset:-3px}
-:root.final .connect-tip{right:0;left:auto;border-radius:12px 12px 3px}
 /* on ivory */
 :root.final body.n3 .restaurant-connect{--ci:var(--action-bg);background:var(--bg-3);color:var(--brand-ink)}
 
@@ -300,14 +367,26 @@
   :root.final{--dk:72px;--over:48px;--foot-clear:150px}
   :root.final .restaurant-connect{height:72px}
   :root.final body.n3 .restaurant-connect{box-shadow:0 -2px var(--brass),0 -16px 34px -18px color-mix(in srgb,var(--ink) 60%,transparent)}
-  :root.final .connect-inner{width:min(520px,50% - 140px);margin-left:calc(50% + 124px)}
-  :root.final body.n3 .ask3{left:max(16px,calc((100vw - 1400px) / 2));right:calc(50% + 124px);bottom:0;height:72px}
+  /* Two halves of one width, from the edge of the page's content to the dish. At the left one field to ask in, its arrow at its end. */
+  :root.final body.n3 .restaurant-connect{--side:calc((100% - var(--wrap)) / 2)}
+  :root.final .connect-inner{display:flex;align-items:stretch;gap:0;width:auto;margin:0 var(--side) 0 calc(50% + 112px)}
+  :root.final .connect-inner .connect-near{width:auto;flex:1 1 0}
+  :root.final body.n3 .ask3{left:calc((100% - var(--wrap)) / 2);right:calc(50% + 112px);bottom:8px;height:56px;gap:0 13px;padding:0 7px 0 8px;border-radius:28px;background:color-mix(in srgb,var(--brass) 9%,var(--bg-3));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brass) 62%,transparent);transition:opacity .25s,box-shadow .2s,background-color .2s}
+  :root.final body.n3 .ask3:is(:hover,:focus-within){background:#fff;box-shadow:inset 0 0 0 1.500px var(--brass)}
+  :root.final .ask3-mark{width:40px;height:40px}
+  :root.final .ask3-mark svg{width:23px;height:23px}
+  :root.final .ask3-say label{font-size:20px;line-height:1.15}
+  :root.final .ask3-field,:root.final .n3 .ask3 input{height:23px;font-size:16px;line-height:23px}
+  :root.final .ask3-hint{font-size:16px;line-height:23px}
+  :root.final .ask3 .ask3-go{width:42px;height:42px;border-radius:50%}
+  :root.final .ask3-go .ico{width:20px;height:20px}
   /* The conversation opens above the bar, so the bar stays whole */
   .chat-open:not(.menu-open,.book-open,.r3-open) body.n3 .ask3{opacity:1;visibility:visible}
   .chat-open.final .ask3 .ask3-tray{opacity:0;visibility:hidden}
   /* The tray of suggestions needs more room than the ask bar has */
-  :root.final .ask3-tray{bottom:calc(100% + 20px);width:min(720px,100vw - 40px)}
+  :root.final .ask3-tray{bottom:calc(100% + 20px);width:min(612px,100vw - 40px)}
 }
+@media(min-width:1100px) and (max-width:1279px){:root.final .connect-items .connect-shortcut{font-size:13px}}
 /* When question and offer do not both fit, the question stays */
 .ask3.is-long .ask3-a,.ask3.is-long .ask3-say label i{display:none}
 /* The dome */
@@ -337,29 +416,28 @@
   :root.final body.n3 .restaurant-connect{height:calc(112px + var(--safe));box-shadow:0 -2px var(--brass)}
   :root.final .connect-heading{position:absolute;inset:0 10px auto auto;display:flex;align-items:center;width:calc(50% - 70px);height:58px;color:var(--brand-ink);font:400 17.500px/1.15 var(--f-d)}
   :root.final .connect-emblem{display:none}
-  :root.final .connect-items{position:absolute;inset:58px 0 auto;display:grid;grid-template-columns:repeat(2,1.500fr) 128px repeat(3,1fr);height:54px}
-  :root.final .connect-items li:nth-child(3){grid-column:4}
-  :root.final .connect-items .connect-shortcut span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  :root.final .connect-items{position:absolute;inset:58px 0 auto;display:grid;grid-template-columns:minmax(0,1fr) 124px minmax(0,1fr);height:54px}
+  :root.final .connect-near li:last-child{grid-column:3}
+  :root.final .connect-inner:has(.connect-near) .connect-heading{display:none}
+  :root.final .connect-items .connect-shortcut{font-size:clamp(10px,2.5vw,13px);padding-inline:0}
   :root.final #menuTab{left:calc(50% - 62px);bottom:var(--safe);width:124px;height:126px;padding-bottom:10px;font-size:17px}
   :root.final #menuTab .menu-tab-dish{width:78px;height:78px}
   :root.final body.n3 .ask3{left:4px;right:calc(50% + 63px);grid-template-columns:minmax(0,1fr)}
   :root.final .ask3-mark{display:none}
 }
-@media(max-width:400px){
-  :root.final .connect-items .connect-shortcut{font-size:13px}
-}
+:root.final .connect-items.connect-near .connect-shortcut .connect-icon{width:26px;height:26px;margin:-1.500px 0;fill:none;stroke:currentColor;stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round}
 /* In the opened menu on a phone a long question takes two lines */
 @media(max-width:600px){:root.book-open .n3 .chat .chat-button{height:auto;min-height:54px}:root.book-open .n3 .chat .chat-button :is(.ask-q,.ask-a){white-space:normal;line-height:1.12}}
 @media print{#menuTab,.ask3,.restaurant-connect{display:none!important}}
 @media(prefers-reduced-motion:reduce){#hdr.hd,.n3 #drawer.lm,.lm-tile img{transition-duration:.01ms!important}}
 
 /* ==================== Join the Palace ====================
-   A compact invitation at the bottom right, clear of the Scan menu tab and the arrows. */
+   A compact invitation at the bottom left. */
 .join{
   --jb:calc(var(--dk) + var(--lift,0px) + 24px + env(safe-area-inset-bottom,0px));
-  position:fixed;z-index:54;right:72px;bottom:var(--jb);box-sizing:border-box;width:360px;overflow:hidden;border-radius:12px;background:var(--wine-2);color:#f6efe0;
+  position:fixed;z-index:54;left:var(--reserve-float-edge,72px);bottom:var(--jb);box-sizing:border-box;width:min(360px,calc(100% - 2 * var(--reserve-float-edge,72px) - var(--reserve-float-width,176px) - 16px));overflow:hidden;border-radius:12px;background:var(--wine-2);color:#f6efe0;
   box-shadow:0 0 0 1px color-mix(in srgb,var(--brass) 70%,transparent),0 34px 70px -22px color-mix(in srgb,var(--ink) 90%,transparent);font:400 18px/1.45 var(--f-b);
-  opacity:0;visibility:hidden;transform:translateY(36px) scale(.96);transform-origin:100% 100%;transition:opacity .35s,transform .45s var(--ease),visibility 0s .45s
+  opacity:0;visibility:hidden;transform:translateY(36px) scale(.96);transform-origin:0 100%;transition:opacity .35s,transform .45s var(--ease),visibility 0s .45s
 }
 .join.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s}
 :root:is(.book-open,.menu-open,.chat-open,.rpx-open) .join,:root:has(dialog[open]) .join{opacity:0;visibility:hidden}
@@ -376,10 +454,302 @@
 .join :focus-visible{outline:2px solid var(--spark);outline-offset:2px}
 .final .welcome-dialog{--welcome-edge:72px;--welcome-bottom:calc(var(--dk) + 24px)}
 @media(max-width:600px){
-  .join{left:12px;right:12px;bottom:calc(var(--jb) - 4px);width:auto}
+  .join-words{padding:12px 10px 12px 12px}
+  .join h2{font-size:clamp(28px,7.5vw,36px);padding-inline-end:31px}
+  .join p{font-size:14px}
+  .join-x{top:3px;right:3px}
   .final .welcome-dialog{--welcome-edge:12px;--welcome-bottom:calc(var(--dk) + 20px)}
-  :root:has(.join.is-on) .ends{opacity:0;visibility:hidden}
+  :root:has(#menuTab) body.n3:has(.table-card) .ends{bottom:calc(var(--reserve-float-bottom) + 62px)}
 }
 :root[data-motion="off"] :is(.join,.join *){animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){.join,.join *{animation:none!important;transition:none!important}}
 @media print{.join{display:none}}
+
+/* ==================== What is already in the bag ==================== */
+/* One slim line under the menu tabs: everything in the bag, a tap goes back to the dish */
+#bookStage .book-toolbar{grid-template:"back tools" "menus menus" "bag bag"/auto minmax(0,1fr)}
+.bb{
+  grid-area:bag;margin-inline:calc(-1 * clamp(14px,1.700vw,30px));position:relative;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:0 18px;min-height:46px;padding:0 clamp(16px,2.400vw,32px);
+  border-bottom:1px solid var(--line);background:var(--bg-2);color:var(--text);font:400 16px/1.2 var(--f-b)
+}
+.bb .ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.800}
+.bb-label{display:flex;align-items:center;gap:8px;color:var(--brand-ink);white-space:nowrap}
+.bb-label .ico{color:#2f6a4a}
+.bb-label b{font:400 19px/1 var(--f-d)}
+.bb-items{display:flex;gap:8px;min-width:0;margin:0;padding:6px 0;overflow-x:auto;list-style:none;scrollbar-width:none}
+.bb-items::-webkit-scrollbar{display:none}
+/* More dishes than fit fade out at the edge, and the last one clears it */
+.bb-items{padding-right:34px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent)}
+.bb-items button{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;border:1px solid var(--surface-rule,var(--line));border-radius:17px;background:var(--bg-3);color:var(--text);font:500 15px/1 var(--f-b);white-space:nowrap;cursor:pointer;transition:background-color .2s,border-color .2s}
+.bb-items button:hover{border-color:var(--brass);background:var(--rose)}
+.bb-items button b{color:var(--action-bg);font-weight:700}
+.bb-sum{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.bb-sum b{font:400 21px/1 var(--f-d);color:var(--brand-ink)}
+.bb-sum small{color:var(--text-muted);font-size:14px}
+.bb-go{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:0;border-radius:7px;background:var(--action-bg);color:var(--on-cta);font:600 15px/1 var(--f-b);white-space:nowrap;cursor:pointer;transition:background-color .2s}
+.bb-go:hover{background:var(--action-hover)}
+.bb-go .ico{transition:translate .3s var(--ease)}.bb-go:hover .ico{translate:3px 0}
+.bb.is-empty .bb-label{color:var(--text-muted)}.bb.is-empty .bb-label .ico{color:var(--text-muted)}
+.bb-none{color:var(--text-muted);font-size:15px}
+.bb :focus-visible{outline:2px solid var(--action-bg);outline-offset:2px}
+@media(max-width:700px){
+  .bb{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:5px 14px 7px}
+  .bb-label{grid-column:1}.bb-sum{grid-column:2;grid-row:1}
+  .bb-items{grid-column:1;grid-row:2;padding:0}.bb-go{grid-column:2;grid-row:2;min-height:34px}
+  .bb.is-empty .bb-none{grid-column:1/-1}
+  .bb-label b{font-size:18px}
+}
+/* What is in the bag stands out while the menu is scrolled: a solid green label, a green frame, and a quiet button for more */
+:root{--got:#1f6b45}
+.n3 #bookStage .bk-in-bag:not([hidden]){align-items:center;padding:6px 12px 6px 11px;border:0;border-radius:6px;background:var(--got);color:#fff;font:700 16px/1.15 var(--f-b);white-space:nowrap;box-shadow:0 4px 12px -5px rgba(10,40,25,.7);animation:bb-in .4s var(--ease) both}
+.n3 #bookStage .bk-dish-card:has(.bk-in-bag:not([hidden])){position:relative;border-color:var(--got);background:color-mix(in srgb,var(--got) 7%,var(--bg-3));box-shadow:inset 0 0 0 1px var(--got),inset 6px 0 0 var(--got)}
+.n3 #bookStage .mn-dish:has(.bk-in-bag:not([hidden])){background:color-mix(in srgb,var(--got) 7%,transparent);box-shadow:inset 6px 0 0 var(--got);padding-left:18px}
+.n3 #bookStage .mn-dish .bk-in-bag{margin:2px 0 2px 8px;vertical-align:middle}
+.n3 #bookStage .mn-dish:has(.bk-in-bag:not([hidden])) .mn-add{background:var(--bg-3);box-shadow:inset 0 0 0 2px var(--action-bg);color:var(--action-bg)}
+.n3 #bookStage .mn-dish:has(.bk-in-bag:not([hidden])) .mn-add:hover{background:var(--action-bg);color:var(--on-cta)}
+.n3 #bookStage .bi-hero .bk-in-bag:not([hidden]){margin:8px 0 0}
+@container book-dishes (min-width:501px){
+  /* On the photograph, where the eye already is */
+  .n3 #bookStage .bk-dish-card:has(.bk-card-photo) .bk-in-bag:not([hidden]){position:absolute;left:18px;top:18px;z-index:2}
+}
+.bk-card-actions .mn-add:is([aria-label^="Add more"],.is-added),.bi-add:has([data-book-add-label]:not(:empty)){transition:background-color .25s,color .25s}
+.bk-dish-card:has(.bk-in-bag:not([hidden])) .bk-card-actions .mn-add{background:var(--bg-3);box-shadow:inset 0 0 0 2px var(--action-bg);color:var(--action-bg)}
+.bk-dish-card:has(.bk-in-bag:not([hidden])) .bk-card-actions .mn-add:hover{background:var(--action-bg);color:var(--on-cta)}
+/* Sections and menus that hold something from the bag */
+[data-mn-go][data-in-bag]{position:relative}
+[data-mn-go][data-in-bag]::before{content:"✓ " attr(data-in-bag);position:absolute;left:2px;top:1px;z-index:2;padding:4px 9px;border:2px solid var(--bg-3);border-radius:14px;background:var(--got);color:#fff;font:700 14px/1.1 var(--f-b)}
+.book-kitchens [data-in-bag]{position:relative}
+.n3 .book-kitchens [data-in-bag]::before{content:"✓ " attr(data-in-bag);position:absolute;inset:4px 5px auto auto;width:auto;height:auto;padding:3px 8px;border-radius:12px;background:#fff8ec;color:var(--got);font:700 14px/1.1 var(--f-b);opacity:1;translate:none;transform:none}
+/* The signature wheel */
+.sf-add.is-added{background:transparent;color:var(--action-bg);box-shadow:inset 0 0 0 2px var(--action-bg)}
+.sf-add.is-added:hover{background:var(--action-bg);color:var(--on-cta)}
+.sf-in-bag{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:16px;background:color-mix(in srgb,#2f6a4a 13%,var(--bg-3));color:#1f4d34;font:600 15px/1 var(--f-b);animation:bb-in .4s var(--ease) both}
+.sf-in-bag .ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.200}
+@keyframes bb-in{from{opacity:0;transform:translateY(4px)}}
+:root[data-motion="off"] .sf-in-bag,:root[data-motion="off"] .bb *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.sf-in-bag{animation:none}}
+@media print{.bb{display:none}}
+
+/* ---------- the chat at the right, and its subject behind it ---------- */
+:root.final{--cw:400px}
+@media(min-width:1280px){:root.final{--cw:468px}}
+@media(min-width:761px){
+  /* In the menu it takes the place of the dish details, so the list and its buttons stay clear */
+  :root.final.book-open body.n3 #palaceChat .chat-panel{top:var(--chat-top,161px);right:0;bottom:0;width:max(330px,var(--chat-col,30%));height:auto;max-height:none;border-width:0 0 0 1px;border-color:var(--brass);border-radius:0;box-shadow:-18px 0 40px -30px color-mix(in srgb,var(--ink) 70%,transparent);translate:40px 0;scale:1}
+  :root.final.book-open body.n3 #palaceChat.is-open .chat-panel{translate:none}
+}
+@media(min-width:1100px){
+  :root.final:not(.book-open) body.n3 #palaceChat .chat-panel{left:auto;right:var(--chat-edge,16px);width:var(--cw);min-height:min(460px,60dvh);max-height:calc(100dvh - var(--bar-b) - 150px);translate:26px 0;transform-origin:100% 60%}
+  :root.final:not(.book-open) body.n3 #palaceChat.is-open .chat-panel{translate:none}
+  :root.final:not(.book-open) .chat-panel .g3-say{grid-template-columns:1fr 1fr;justify-content:stretch}
+}
+@media(min-width:1100px){
+  /* The plan on the page fills in as the guest talks, so the chat leaves it in view */
+  :root.final.chat-open:not(.book-open) .sx-hero[data-service] .sx-invite{max-width:calc(100vw - var(--cw) - 2 * var(--chat-edge,16px) - var(--edge,52px) - 28px)}
+}
+:root.final #palaceChat .sx-log{flex:1 1 auto}
+/* A conversation from the page before is simply there: nothing slides in again */
+.is-carried .sx-line.is-past,.is-carried.is-open .chat-panel{animation:none;transition:none}
+/* The dishes the assistant has just named */
+#bookMenuPage .bk-dish-card{transition:background-color .5s,box-shadow .5s}
+#bookMenuPage .bk-dish-card.is-named{background:color-mix(in srgb,var(--spark) 15%,transparent);box-shadow:inset 4px 0 0 var(--spark)}
+
+/* ---------- Home ----------
+   Only on the pages that are not the homepage: a gold tab beside Menu, at the same place on every screen. */
+.hd-home svg,.bk-home svg{flex:none;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round;transition:translate .3s var(--ease)}
+:root.final #hdr.hd .hd-home{display:flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;min-height:44px;background:var(--tab);color:var(--wine-2);font:600 16px/1 var(--f-b);text-decoration:none;white-space:nowrap;transition:filter .2s}
+:root.final #hdr.hd{--tab:linear-gradient(#e9c878,#cf9f45)}
+:root.final #hdr.hd .hd-home svg{color:inherit}
+:root.final #hdr.hd .hd-home:hover{filter:brightness(1.070)}
+:root.final #hdr.hd .hd-home:focus-visible{outline:2px solid var(--wine-2);outline-offset:-4px}
+:is(.hd-home,.bk-home):hover svg{translate:0 -2px}
+/* The logo has its own room again, so the small word under it is not needed */
+:root.final #hdr.hd .logo:has(.hdr-home-label){display:block;min-height:0}
+:root.final #hdr.hd .logo .hdr-home-label{display:none}
+:root.final #hdr.hd .logo .brand-mark{max-height:none}
+@media(min-width:1100px){
+  :root.final #hdr.hd .burger{flex-direction:row;gap:11px;width:116px;min-height:0}
+  :root.final #hdr.hd .hdr-in:has(.hd-home) .burger{align-self:start;height:60px}
+  :root.final #hdr.hd .hd-home{grid-area:menu;align-self:end;width:116px;height:60px}
+  :root.final #hdr.hd .hdr-in:has(.hd-home){background:linear-gradient(var(--wine-2),var(--wine-2)) 0 0/116px 100% no-repeat}
+}
+@media(min-width:1100px) and (max-width:1439px){
+  :root.final #hdr.hd :is(.burger,.hd-home){width:100px;font-size:15.500px}
+  :root.final #hdr.hd .hdr-in:has(.hd-home){background-size:100px 100%}
+}
+@media(max-width:1099px){
+  :root.final #hdr.hd .hd-home{order:1;height:var(--r1);padding:0 16px;margin-right:auto}
+  :root.final #hdr.hd .hdr-in:has(.hd-home) .burger{margin-right:-3px}
+  :root.final #hdr.hd .logo,:root.final #hdr.hd .logo:has(.hdr-home-label){top:calc(var(--r1) / 2);translate:-50% -50%}
+  :root.final #hdr.hd .logo img{width:88px}
+  :root.final #hdr.hd .hdr-signin .ico{display:block}
+}
+/* On a phone the logo stands between Home and the bag, and Home is its icon alone */
+@media(max-width:599px){
+  :root.final #hdr.hd .burger{padding:0 12px}
+  :root.final #hdr.hd .hd-home{width:48px;padding:0;margin-right:0}
+  :root.final #hdr.hd .hd-home span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  :root.final #hdr.hd .logo:has(.hdr-home-label),:root.final #hdr.hd .logo{position:static;order:1;margin:0 auto;translate:none}
+  :root.final #hdr.hd .logo img{width:78px}
+  /* No Home on the homepage, so there the logo can stand at the exact middle */
+  :root.final #hdr.hd .hdr-in:not(:has(.hd-home)) .logo{position:absolute;left:50%;top:calc(var(--r1) / 2);margin:0;translate:-50% -50%}
+}
+@media(max-width:379px){:root.final #hdr.hd .rp-status{padding-left:14px}}
+@media(max-width:359px){
+  :root.final #hdr.hd .burger{gap:8px;padding:0 9px}:root.final #hdr.hd .hd-home{width:44px}
+  :root.final #hdr.hd .logo img{width:64px}:root.final #hdr.hd .hdr-signin{padding:0 5px}:root.final #hdr.hd .bag{padding-inline:5px 10px}
+}
+/* In the full-screen menu */
+.bk-home{display:none}
+@media(min-width:761px){
+  #bookStage .book-toolbar:has(.bk-home){grid-template:"back home tools" "menus menus menus" "bag bag bag"/auto auto minmax(0,1fr)}
+  .bk-home{grid-area:home;display:flex;align-items:center;gap:8px;min-height:44px;margin-left:4px;padding:0 12px;border-radius:var(--radius,8px);color:var(--brand-ink);font:600 16px/1 var(--f-b);text-decoration:none;transition:background-color .2s}
+  .bk-home svg{color:var(--action-bg)}
+  .bk-home:hover{background:var(--rose)}
+  .bk-home:focus-visible{outline:2px solid var(--action-bg);outline-offset:2px}
+}
+@media print{.hd-home,.bk-home{display:none!important}}
+
+/* Small and sideways screens */
+@media(max-width:600px){
+  .rv3 .ev-ask .ev-keep:has(>select){display:flex;align-items:center;gap:8px;width:100%;min-width:0}
+  .rv3 .ev-ask .ev-keep>select{flex:1;min-width:0;width:auto}
+}
+@media(max-height:520px){.join{display:none}}
+
+/* ---------- The branch and its hours ----------
+   One line on a wide screen. Where room is short the hours stand under the name, so they are never left out. */
+:root.final #hdr.hd .hd-place{display:contents}
+.n3 .loc-list [data-preview-branch]>span em{display:block;margin-top:2px;color:var(--text-muted);font:400 14px/1.3 var(--f-b)}
+@media(max-width:1439px){
+  :root.final #hdr.hd .hd-place{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;min-height:44px;padding:0 9px 0 36px;grid-area:loc}
+  :root.final #hdr.hd .hd-place .hdr-loc{position:static;min-width:0;min-height:0;padding:0;gap:0;font-weight:600;font-size:16px;line-height:1.1}
+  :root.final #hdr.hd .hd-place .hdr-loc::after{content:"";position:absolute;inset:0}
+  :root.final #hdr.hd .hd-place .hdr-loc .ico{position:absolute;left:8px;top:50%;translate:0 -50%}
+  :root.final #hdr.hd .hd-place .hdr-loc>span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+  :root.final #hdr.hd .hd-place .rp-status{display:flex;min-height:0;margin:0;padding:0;gap:6px;font-size:14px;line-height:1.1}
+  :root.final #hdr.hd .hd-place .rp-status span{display:inline}
+}
+@media(max-width:1099px){
+  :root.final #hdr.hd .hd-place{order:5;min-height:var(--r2);margin-right:auto;padding-left:40px}
+  :root.final #hdr.hd .hd-place .hdr-loc{display:flex;font-size:15.500px}
+  :root.final #hdr.hd .hd-place .hdr-loc .ico{left:14px}
+  :root.final #hdr.hd .hd-place .rp-status{font-size:13.500px}
+}
+@media(max-width:479px){
+  /* The dot gives open or closed at a glance, and the words are still there for a screen reader */
+  :root.final #hdr.hd .hd-place .rp-status strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+/* A phone: two rows, always */
+@media(max-width:599px){
+  :root.final #hdr.hd .bag i{position:absolute;top:9px;right:8px;min-width:19px;height:19px;font-size:12.500px;line-height:19px}
+}
+@media(max-width:430px){
+  :root.final #hdr.hd .hdr-order-more{display:none}
+  :root.final #hdr.hd .hd-place{flex:1 1 0;min-width:0;margin-right:0}
+  :root.final #hdr.hd .hd-place .rp-status{white-space:normal;text-wrap:balance}
+  :root.final #hdr.hd .hdr-order{padding:0 8px}
+}
+@media(max-width:349px){
+  :root.final #hdr.hd .hdr-order{padding:0 5px}
+  :root.final #hdr.hd .hd-place{padding-inline:10px 0}
+  :root.final #hdr.hd .hd-place .rp-status{font-size:13px}
+}
+/* The list of locations: name, hours, and the demo mark level with the name */
+@media(min-width:641px){.n3 .loc-content{grid-template-columns:272px minmax(0,1fr)}}
+.n3 .loc-list [data-preview-branch]{position:relative}
+.n3 .loc-list [data-preview-branch]>span em{white-space:nowrap}
+.n3 .loc-list [data-preview-branch]>small{position:absolute;top:8px;right:36px}
+@media(max-width:379px){
+  :root.final #hdr.hd .hd-place{padding:0 4px 0 12px}
+  :root.final #hdr.hd .hd-place .hdr-loc .ico{display:none}
+  :root.final #hdr.hd .hd-place .rp-status{font-size:13px}
+}
+
+/* ==================== The reservations page: "A table for 2, today, at…" reads as one line ==================== */
+@media(min-width:701px){
+  :root.final .sx-invite .ev-ask[data-part="sentence"]{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+  :root.final .sx-invite .ev-ask[data-part="sentence"] .ev-keep{display:inline-flex;align-items:center;gap:12px;width:auto}
+  :root.final .sx-invite .ev-ask[data-part="sentence"] select{width:auto;min-width:150px;margin:0}
+}
+
+/* ==================== Your bag, in the header ==================== */
+:root.final #hdr.hd .bag .bag-art{flex:none;width:34px;height:40px;stroke:none;overflow:visible;transform-origin:50% 88%}
+:root.final .bag-art .bc-handle{fill:none;stroke:#c08c3a;stroke-width:2.800;stroke-linecap:round}
+:root.final .bag-art .bc-food{transform:translateY(16px);opacity:0;transition:transform .5s var(--ease),opacity .2s}
+:root.final .has-food .bag-art .bc-food{transform:none;opacity:1}
+:root.final #hdr.hd .bag-label small{display:block;margin-top:2px;font:400 13.500px/1 var(--f-b);opacity:.92}
+:root.final #hdr.hd .bag-label small:empty{display:none}
+:root.final #hdr.hd .bag.has-food .bag-label small{font-weight:600;color:var(--action-bg);opacity:1}
+:root.final #hdr.hd:is([data-head="2"],[data-head="4"]) .bag.has-food .bag-label small{color:var(--spark)}
+@media(min-width:1100px){
+  /* At the right end of the navy strip, on burgundy, so it is found at once */
+  :root.final #hdr.hd[data-head="2"] .hdr-in .bag{align-self:stretch;justify-content:flex-start;gap:13px;box-sizing:border-box;width:auto;min-width:158px;margin-left:8px;padding:0 var(--edge2) 0 20px;background:var(--action-bg);line-height:1.05;text-align:left}
+  :root.final #hdr.hd[data-head="2"] .hdr-in .bag:hover{background:var(--action-hover);color:#f6efe0}
+  :root.final #hdr.hd[data-head="2"] .hdr-in .bag .bag-art{width:33px;height:38.500px}
+  :root.final #hdr.hd[data-head="2"] .hdr-in .bag i{position:absolute;top:3px;left:43px;right:auto;min-width:19px;height:19px;padding:0 5px;border-radius:10px;font-size:12.500px;line-height:19px}
+}
+@media(max-width:1099px){
+  :root.final #hdr.hd .bag .bag-art{width:33px;height:38.500px}
+  :root.final #hdr.hd .hdr-order{padding-right:16px}
+  :root.final #hdr.hd .bag i{position:absolute;top:7px;right:8px;min-width:20px;height:20px;border-radius:10px;font-size:12.500px;line-height:20px}
+}
+
+/* ==================== Reserve a table ====================
+   The folded card is the button. It stands on the bottom bar as it would on a table, and lifts a little when pointed at. */
+:root.final .n3 .table-card{display:block;width:var(--tc,150px);min-height:0;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;bottom:calc(var(--reserve-float-bottom) - 25px)}
+:root.final .n3 .table-card:is(:hover,:focus-visible){background:none;translate:none}
+.tc-art{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%;filter:drop-shadow(0 5px 7px rgb(20 12 28/.28));transition:transform .35s var(--ease)}
+.table-card:is(:hover,:focus-visible) .tc-art{transform:translateY(-3px) scale(1.05)}
+.tc-art .tc-shade{fill:#1b1022;opacity:.22}
+.tc-art .tc-edge{fill:none;stroke:#e6b36a;stroke-width:1}
+.tc-art .tc-scroll{fill:none;stroke:#e9c98f;stroke-width:1.800;stroke-linecap:round}
+.tc-art text{fill:#fdf1dc;font-family:var(--f-d)}
+@media(max-width:1099px){:root.final .n3 .table-card{--tc:132px}}
+@media(max-width:600px){:root.final .n3 .table-card{--tc:104px}}
+@media(prefers-reduced-motion:reduce){.tc-art,.bag-art .bc-food{transition:none!important}}
+
+/* ==================== The hero: quiet arrows ====================
+   One small pair of fine chevrons on ivory, low on the middle line under the logo: the words keep to the outer edges, on
+   whichever side they stand. On a phone the pair is at the foot of the picture.
+   The offers hold still while the pointer or the keyboard is on them, so there is no pause button. */
+.final .n3 .hero-controls #offerPause{display:none}
+.final .n3 .hero-controls:not([hidden]){position:absolute;inset:auto auto 16px 50%;translate:-50% 0;z-index:4;display:flex;border-radius:999px;background:color-mix(in srgb,var(--bg-3) 88%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--brass) 62%,transparent)}
+.final .n3 .hero-controls button[data-offer-step]{position:relative;inset:auto;translate:none;display:grid;place-items:center;width:46px;height:40px;padding:0;border:0;border-radius:999px;background:none;box-shadow:none;color:var(--brand-ink);opacity:.82;pointer-events:auto;backdrop-filter:none;transition:color .2s,opacity .2s}
+.final .n3 .hero-controls button+button::before{content:"";position:absolute;left:0;top:12px;width:1px;height:16px;background:color-mix(in srgb,var(--brass) 60%,transparent)}
+.final .n3 .hero-controls button .ico{width:20px;height:20px;stroke-width:1.500;transition:translate .25s var(--ease)}
+.final .n3 .hero-controls button[data-offer-step]:hover{background:none;color:var(--action-bg);opacity:1}
+.final .n3 .hero-controls button[data-offer-step="-1"]:hover .ico{translate:-2px 0}
+.final .n3 .hero-controls button[data-offer-step="1"]:hover .ico{translate:2px 0}
+.final .n3 .hero-controls button:focus-visible{outline:2px solid var(--action-bg);outline-offset:-3px}
+/* The first screen ends with the five facts standing whole above the bottom bar */
+@media(min-width:1100px){.final .n3 .hero.lk .hero-stage{min-height:clamp(330px,calc(100svh - 396px),540px)}}
+@media(max-width:900px){.final .n3 .hero-controls:not([hidden]){inset:calc(var(--hero-photo-height,78cqw) - 58px) 14px auto auto;translate:none}}
+/* A low window: the facts stand a little closer, so they still clear the dish in the bottom bar */
+@media(min-width:1100px) and (max-height:800px){.final .n3 .hero-jewels{padding-block:20px 22px}}
+/* A phone held sideways: the pair moves in from the Scan menu tab */
+@media(max-width:900px) and (max-height:450px) and (orientation:landscape){.final .n3 .hero-controls:not([hidden]){right:64px}}
+
+/* ==================== The drink menu, at the top of the Bar section ==================== */
+#bookMenuPage :is(.bk-note,.bk-link,.mn-empty)[hidden]{display:none}
+#bookMenuPage .bk-k:has(.bar-card){container:drinks/inline-size}
+#bookMenuPage .bar-card{position:relative;isolation:isolate;overflow:hidden;margin:6px 0 26px;padding:24px 28px 26px;border-radius:14px;background:var(--wine-2);color:#f6efe0}
+#bookMenuPage .bar-card::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,var(--wine-2) 10%,color-mix(in srgb,var(--wine-2) 84%,transparent) 60%,color-mix(in srgb,var(--wine-2) 66%,transparent)),url(resimages/interior-bar.webp) 50% 42%/cover no-repeat}
+#bookMenuPage .bar-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px}
+#bookMenuPage .bar-top h4{margin:0;color:#fffaf0;font:400 27px/1.2 var(--f-d)}
+#bookMenuPage .bar-top p{margin:0;color:#e6dcc8;font:400 15px/1.4 var(--f-b)}
+#bookMenuPage .bar-lists{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px}
+#bookMenuPage .bar-lists>div{padding:0 18px}
+#bookMenuPage .bar-lists>div:first-child{padding-left:0}
+#bookMenuPage .bar-lists>div+div{box-shadow:inset 1px 0 color-mix(in srgb,var(--brass) 55%,transparent)}
+#bookMenuPage .bar-lists h5{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px;color:#f0cd85;font:400 21px/1.2 var(--f-d)}
+#bookMenuPage .bar-lists h5 b{color:#fffaf0;font:400 23px/1 "Gilda Display",var(--f-d)}
+#bookMenuPage .bar-lists ul{margin:0;padding:0;list-style:none}
+#bookMenuPage .bar-lists li{padding:4px 0;font:500 16.500px/1.4 var(--f-b)}
+#bookMenuPage .bar-next{margin:0 0 12px;color:var(--brand-ink);font:400 27px/1.2 var(--f-d)}
+@container drinks (max-width:640px){
+  #bookMenuPage .bar-card{padding:20px 18px 20px}
+  #bookMenuPage .bar-lists{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 0}
+  #bookMenuPage .bar-lists>div{padding:0 0 0 16px}
+  #bookMenuPage .bar-lists>div:nth-child(odd){padding:0 16px 0 0;box-shadow:none}
+}

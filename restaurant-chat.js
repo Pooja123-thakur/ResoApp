@@ -95,7 +95,7 @@ window.RestaurantChat = (() => {
   const dishName = dish => onHome ? `<button type="button" class="chat-item-name" data-open-menu data-dish="${e(dish.id)}" aria-haspopup="dialog">${e(dish.name)}</button>`
     : `<a class="chat-item-name" href="${e(route('menu') + '&dish=' + dish.id)}" data-rpx-pass>${e(dish.name)}</a>`;
   const item = (photo, name, line, add) => `<li class="chat-item">${photo ? `<img src="${e(photo)}" alt="" width="64" height="64">` : ''}<div>${name}<small>${line}</small></div>${add}</li>`;
-  const addButton = (attrs, name) => `<button type="button" class="chat-add" ${attrs} aria-label="Add ${e(name)} to your bag"><span>Add</span></button>`;
+  const addButton = (attrs, name) => `<button type="button" class="chat-add" ${attrs} aria-label="Add ${e(name)} to your order"><span>Add</span></button>`;
   function drawItems(said) {
     const dishes = new Map(R.menuFor().map(dish => [dish.id, dish])), together = said.total != null; // a whole meal is added in one tap
     const rows = [
@@ -249,7 +249,7 @@ window.RestaurantChat = (() => {
     }
     if (said.ticket) drawTicket(log); else if (said.bill) drawBill(log);
     const links = (said.links || []).filter(link => !(link.menu && root.classList.contains('book-open')));
-    reply.innerHTML = (said.total == null ? '' : `<button type="button" class="sx-btn sx-solid chat-all" data-chat-say="Add it all to my bag">Add it all · ${money(said.total)}</button>`) + drawLinks(links) + drawAsks(said.asks) + drawServices(said.services)
+    reply.innerHTML = (said.total == null ? '' : `<button type="button" class="sx-btn sx-solid chat-all" data-chat-say="Add it all to my order">Add it all · ${money(said.total)}</button>`) + drawLinks(links) + drawAsks(said.asks) + drawServices(said.services)
       + (agent && view === views.host && R.bag.length && links.some(link => /view=bag/.test(link.url)) ? '<button type="button" class="sx-chip" data-order-start>Finish with MenuAssist</button>' : '');
     reply.hidden = !reply.children.length;
     [...reply.children].forEach((chip, index) => chip.style.setProperty('--i', index));
@@ -288,6 +288,7 @@ window.RestaurantChat = (() => {
     showTopic();
   }
   async function hear(text) {
+    if (window.RestaurantMenu?.browseRequest?.(text)) return;
     const [place, looking] = lookAround();
     concierge.look(place, looking);
     showTopic();
@@ -418,6 +419,7 @@ window.RestaurantChat = (() => {
   }
   const onDish = id => { const said = agent.viewing(id); return said ? { ...said, quiet: false, text: 'Hungry? Let me help! You’re looking at ' + said.text, then: undefined } : {}; };
   async function hearOrder(text) {
+    if (window.RestaurantMenu?.browseRequest?.(text)) return;
     bubble(text, 'guest-line', views.order);
     const said = agent.reply(text);
     seenBag = agent.snapshot(); // what it just did needs no second message

@@ -260,7 +260,7 @@
       offer = null;
       subject = feasts.length ? { type: 'feast', id: feasts.at(-1).id } : { type: 'dish', id: dishes[0].id };
       const names = cap(nameOf(change)), many = dishes.length + feasts.length > 1 || (dishes[0] || feasts[0]).n > 1 || /(?:chops|fries|noodles|drinks|wings)$/i.test(names);
-      const parts = [`${names} ${many ? 'are' : 'is'} in your bag, ${money(total())} so far.`];
+      const parts = [`${names} ${many ? 'are' : 'is'} in your order, ${money(total())} so far.`];
       const table = feasts.length === 1 && feastOf(feasts[0].id);
       if (table) parts.push(`${feasts[0].n > 1 ? 'They feed' : 'It feeds'} ${table.serves * feasts[0].n}.`);
       let asks = [];
@@ -352,19 +352,19 @@
       [/\btax\b|\btip\b|\bgratuity\b/, () => `The ${money(total())} is before tax and tip. Both are added when you pay.`],
       [/\b(?:utensils?|cutlery|napkins?|plates and|forks?|spoons?)\b/, () => 'I can’t promise those here. Ask when the Palace confirms your order.'],
       [/\b(?:reheat|keep (?:well|warm)|freeze|leftovers?|travel well)\b/, () => 'Curries, dal and biryani keep their heat best. Chaat is crispest when you eat it right away, so ask for the chutney on the side.'],
-      [/\breal person\b|\bhuman\b|\bspeak to\b|\btalk to\b|\bcall (?:you|the)\b/, () => `You can reach the Palace at ${phone()}. Your bag will still be here.`, () => callLink()]
+      [/\breal person\b|\bhuman\b|\bspeak to\b|\btalk to\b|\bcall (?:you|the)\b/, () => `You can reach the Palace at ${phone()}. Your order will still be here.`, () => callLink()]
     ];
 
     const help = () => go('I can add or change dishes, check allergens and nutrition, suggest enough food for your group, and set up pickup or delivery. Ask me anything along the way.');
     const changeMenu = () => say('What would you like to change?', { asks: ['The dishes', ...(state.method === 'delivery' ? ['The address'] : []), 'Pickup or delivery', 'The time', 'Name and phone', 'Allergies', 'Special notes'] });
     function restart(clear) {
-      if (!clear) { step = 'clear'; return say('Empty your bag and start again?', { asks: ['Yes, empty it', 'Keep my order'] }); }
+      if (!clear) { step = 'clear'; return say('Clear your order and start again?', { asks: ['Yes, empty it', 'Keep my order'] }); }
       const { name, phone: number } = state;
       state = { ...blank(), name, phone: number };
       [...R.bag].forEach(line => R.update(line.key, 0));
       R.setNote('');
       subject = null;
-      return go('Your bag is empty.');
+      return go('Your order is empty.');
     }
     function place() {
       next();
@@ -391,7 +391,7 @@
       if (/^(?:hi|hello|hey|namaste|good (?:morning|afternoon|evening))\b.{0,12}$/.test(tidyText)) return go('Hello! I’m MenuAssist, and I’ll take your order.');
       if (/^(?:i (?:want|would like|'d like|need) to (?:place an )?order|(?:can|help) (?:you )?(?:me )?(?:take my |to )?order|order|place an order|start an order)(?: .{0,14})?$/.test(tidyText) && !named.length) {
         if (!R.bag.length) return go('Happy to take your order. Name the dishes, or tell me how many are eating.');
-        return go(`You have ${R.quantity() === 1 ? 'one item' : R.quantity() + ' items'} in your bag, ${money(total())}.`);
+        return go(`You have ${R.quantity() === 1 ? 'one item' : R.quantity() + ' items'} in your order, ${money(total())}.`);
       }
       if (/\bwhat can you do\b|\bwho are you\b|^(?:i need |i want )?(?:some )?help(?: me)?$|\bare you (?:a )?(?:real|human|robot|bot|ai)\b/.test(tidyText)) return help();
 
@@ -405,16 +405,16 @@
       if (open === 'note') { step = ''; if (!finish && !/\ballerg/.test(text)) return go('No note, then.'); }
       if (/^(?:remove|delete|clear|no)(?: the| my)?(?: special)? notes?$/.test(tidyText)) { R.setNote(''); state.placed = false; return go('The note is off.'); }
       if (/^(?:(?:i (?:want|would like|need|'d like) to |can i |could i )?(?:add|leave|change|edit|make|write|put)\s+)?(?:a |an |my |the |some )?(?:special |order )?(?:notes?|instructions?)(?: please| for (?:the |my )?(?:kitchen|order|driver))?\??$/.test(text.trim())) {
-        if (!R.bag.length) return go('Happy to add a note once there’s something in your bag.');
+        if (!R.bag.length) return go('Happy to add a note once there’s something in your order.');
         step = 'note';
         return say(`${R.note ? `Your note says “${R.note}”. ` : ''}What should the note say?`, { asks: ['Extra napkins and cutlery', 'Sauce on the side', 'No note'] });
       }
 
       /* the order itself */
       if (open === 'clear') { if (yes || /empty it/.test(text)) return restart(true); if (no || /keep/.test(text)) return go('Kept just as it was.'); }
-      if (/\b(?:start over|start a new order|new order|empty (?:my |the )?(?:bag|cart)|clear (?:my |the )?(?:bag|cart|order|everything)|cancel (?:my |the |this )?order|remove everything)\b/.test(text)) return R.bag.length ? restart(state.placed && /new order/.test(text)) : go('Your bag is already empty.');
+      if (/\b(?:start over|start a new order|new order|empty (?:my |the )?(?:bag|cart)|clear (?:my |the )?(?:bag|cart|order|everything)|cancel (?:my |the |this )?order|remove everything)\b/.test(text)) return R.bag.length ? restart(state.placed && /new order/.test(text)) : go('Your order is already empty.');
       if (/\b(?:what's|what is|show|see|review|read|check)\b.{0,14}\b(?:my|the|whole)\b.{0,8}\b(?:order|bag|cart)\b|^\W*my (?:order|bag|cart)\W*$|\b(?:my|the|order) total\b|^\s*total\b|\bhow much (?:is it|do i owe|so far|is (?:my|the) (?:order|total))\b.{0,10}$/.test(text) && !named.length && !(subject && /how much is it/.test(text))) {
-        return R.bag.length ? { ...go(`You have ${list(R.bag.map(line => times(line.quantity, lineName(line))))}. That’s ${money(total())} before tax.`), bill: true } : go('Your bag is empty so far.');
+        return R.bag.length ? { ...go(`You have ${list(R.bag.map(line => times(line.quantity, lineName(line))))}. That’s ${money(total())} before tax.`), bill: true } : go('Your order is empty so far.');
       }
 
       /* allergies and allergens */
@@ -422,7 +422,7 @@
       const allergic = /\ballerg(?:ic|y|ies)\b|\bintoleran|\bceliac\b|\bcoeliac\b|\bcan't (?:eat|have)\b|\bcannot (?:eat|have)\b|\bavoid\b/.test(text);
       const inOrder = /\b(?:my|the|whole|our) (?:order|bag|cart|meal)\b|\banything (?:i|we)(?:'ve| have)?\b|\bthese dishes\b/.test(text) || open === 'review' && !named.length && /\b(?:it|this|that)\b/.test(text);
       if (wanted.length && (allergic && !named.length && !(question && !inOrder && !/\b(?:i'm|i am|we|my|someone|son|daughter|wife|husband|kid|child)\b/.test(text)) || !question && !named.length && (open === 'allergies' || tidyText.split(' ').length < 5 && !/\b(?:free|something|show|options?)\b/.test(text)) || /^(?:no|without) \w+(?: please)?$/.test(tidyText) || inOrder && question)) {
-        if (question && inOrder && !allergic) { const check = checkBag(wanted); return go(R.bag.length ? `${check.text} ${CONFIRM}` : 'Your bag is empty so far.', { asks: check.asks }); }
+        if (question && inOrder && !allergic) { const check = checkBag(wanted); return go(R.bag.length ? `${check.text} ${CONFIRM}` : 'Your order is empty so far.', { asks: check.asks }); }
         state.allergies = [...new Set([...(state.allergies || []), ...wanted.map(item => item.id)])];
         if (!R.bag.length) return go(`Noted: no ${list(wanted.map(item => item.id), 'or')}. I’ll check every dish you pick.`, { dishes: clear(wanted, dish => MAINS.includes(dish.category)).slice(0, 3).map(dish => ({ id: dish.id, n: 1 })) });
         const check = checkBag(wanted);
@@ -473,7 +473,7 @@
       const swap = text.match(/\b(?:swap|replace|switch|change|exchange)\b(.+?)\b(?:for|with|to|by)\b(.+)/), from = swap && dishesIn(' ' + swap[1] + ' ')[0]?.dish, to = swap && dishesIn(' ' + swap[2] + ' ')[0]?.dish;
       if (from && to) {
         const line = R.bag.find(item => item.dishId === from.id);
-        if (!line) return go(`${short(from)} isn’t in your bag.`);
+        if (!line) return go(`${short(from)} isn’t in your order.`);
         const count = line.quantity, kept = state.heat[line.key], before = snapshot();
         R.update(line.key, 0);
         R.add(to.id, count);
@@ -483,9 +483,9 @@
         return picked(difference(before), `Swapped out the ${short(from)}.`);
       }
       if (/\b(?:remove|delete|take (?:off|out|away)|drop|get rid of|scratch|cancel)\b/.test(text) || named.length && /\b(?:don't want|do not want|no more)\b/.test(text)) {
-        if (!R.bag.length) return go('Your bag is empty so far.');
+        if (!R.bag.length) return go('Your order is empty so far.');
         const lines = linesIn(text);
-        if (!lines.length) return go('That isn’t in your bag.');
+        if (!lines.length) return go('That isn’t in your order.');
         const some = text.match(new RegExp(`\\b(?:remove|delete|take off|take out|take away|drop|cancel)\\s+(${COUNT})\\b`)), gone = some ? toNumber(some[1]) : 0;
         const names = lines.map(line => gone && gone < line.quantity ? `${gone} ${lineName(line)}` : lineName(line));
         lines.forEach(line => R.update(line.key, gone ? Math.max(0, line.quantity - gone) : 0));
@@ -564,7 +564,7 @@
       /* which restaurant, and changing a detail */
       if (/\b(?:change|switch|different|other|another|nearest|closest|which|more)\b.{0,16}\b(?:locations?|restaurants?|branch(?:es)?|stores?)\b|\bhow many locations\b|\bnear me\b/.test(text)) return locations(text);
       const switchTo = R.branches.length > 1 && R.branches.find(item => text.includes(plain(item.name).trim()));
-      if (switchTo && /\b(?:order from|switch|use|from)\b/.test(text)) return R.select(switchTo.id) ? go(`You’re ordering from ${switchTo.name} now.`) : go('Kept your location and bag as they were.');
+      if (switchTo && /\b(?:order from|switch|use|from)\b/.test(text)) return R.select(switchTo.id) ? go(`You’re ordering from ${switchTo.name} now.`) : go('Kept your location and order as they were.');
       if (/^(?:change something|change (?:my |the )?order|something'?s wrong|edit)$/.test(tidyText)) { state.placed = false; return changeMenu(); }
       const fixing = CHANGE.test(text) || /^(?:the )?(?:dishes|items|address|time|name and phone|name|phone|allergies|pickup or delivery)$/.test(tidyText);
       if (fixing && !question && !streetIn(raw)) {
@@ -581,7 +581,7 @@
       }
 
       /* answers to the open question */
-      if (finish && !R.bag.length) return go('Your bag is empty so far, so let’s start there.');
+      if (finish && !R.bag.length) return go('Your order is empty so far, so let’s start there.');
       if (open === 'more' && (no || finish) || finish && R.bag.length && open !== 'review') {
         state.done = true;
         if (state.placed) return go();
@@ -676,10 +676,10 @@
       else if (said.dishes?.length === 1) subject = { type: 'dish', id: said.dishes[0].id };
       else if (said.combos?.length === 1) subject = { type: 'combo', id: said.combos[0] };
       else if (said.feasts?.length === 1 && said.total == null) subject = { type: 'feast', id: said.feasts[0].id };
-      const links = said.links?.filter(link => !/Review my bag|Order online/.test(link.label));
+      const links = said.links?.filter(link => !/Review my order|Order online/.test(link.label));
       const text = said.text.replace(/ ?(?:Want help choosing first|Shall we fill it)\?/, '').replace(/ The menu doesn’t rate heat[^.]*\./, ' I’ll note how hot you want it for the kitchen.');
       relay = /\?\s*$/.test(text) || said.total != null;
-      const asks = (said.asks || []).filter(ask => !/What’s in my bag|Reserve a table|Add a d/.test(ask) && !(R.bag.length && /^Dinner for/.test(ask)) && !(results > 1 && /goes with it/.test(ask)));
+      const asks = (said.asks || []).filter(ask => !/What’s in my order|Reserve a table|Add a d/.test(ask) && !(R.bag.length && /^Dinner for/.test(ask)) && !(results > 1 && /goes with it/.test(ask)));
       if (relay || !R.bag.length && asks.length) return say(text, { ...said, text, links, asks: asks.slice(0, 4) });
       const { text: spoken, ...rest } = said;
       return go(text, { ...rest, links, asks: asks.slice(0, 2) });
@@ -689,7 +689,7 @@
       // "Dinner for 4", then "4 people" or "something different": the host is still working that out.
       if (relay) {
         const text = plain(raw);
-        if (/^\s*(?:just me|\d{1,3}(?: people)?|something different|another idea|choose dish by dish|vegetarian instead|with meat instead|keep it under \$?\d+|add it all(?: to my bag)?|yes|yes please|add it)\s*$/.test(text)) { relay = false; const said = fromHost(raw); if (said.then === undefined && !said.ticket) step = step || 'dishes'; save(); return said; }
+        if (/^\s*(?:just me|\d{1,3}(?: people)?|something different|another idea|choose dish by dish|vegetarian instead|with meat instead|keep it under \$?\d+|add it all(?: to my order)?|yes|yes please|add it)\s*$/.test(text)) { relay = false; const said = fromHost(raw); if (said.then === undefined && !said.ticket) step = step || 'dishes'; save(); return said; }
       }
       heard = raw;
       const said = think(raw);
@@ -707,7 +707,7 @@
         host.open('menu', looking);
         if (!R.bag.length) return { ...go('Hungry? Let me help! I’m MenuAssist, and I’ll take your order from start to finish.'), then: 'What are you in the mood for? Name a dish, or tell me how many are eating.' };
         const n = R.quantity();
-        return go(state.done ? 'Welcome back. Let’s finish your order.' : `Hungry? Let me help! You have ${n === 1 ? 'one item' : n + ' items'} in your bag, ${money(total())}.`);
+        return go(state.done ? 'Welcome back. Let’s finish your order.' : `Hungry? Let me help! You have ${n === 1 ? 'one item' : n + ' items'} in your order, ${money(total())}.`);
       },
       reply,
       picked,

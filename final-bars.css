@@ -1,0 +1,115 @@
+/* The bottom bar. The site wears number 5, the floating tray, on every screen. Numbers 1 to 4 are for laptops and desktops and only
+   for trying: bar-options.html, or ?bar=3 in the address. ?bar=0 is the earlier bar, in final-layouts.css, which all of them build on. */
+@media(min-width:1100px){
+  :root.final[data-bar]{--L:calc((100% - var(--wrap)) / 2)}
+  /* The card stands in the bar, as tall as the dish beside it, and stays while the conversation is open */
+  :root.final[data-bar] body.n3 .table-card{z-index:57;right:auto;bottom:5px;width:var(--cw2,120px)}
+  :root.final[data-bar].chat-open:not(.menu-open,.book-open,.r3-open) body.n3 .table-card{visibility:visible}
+  :root.final[data-bar] .connect-items .connect-shortcut{font-size:clamp(12px,.950vw,14px)}
+
+  /* 1 · Royal pair. The dish and the card stand together in the middle, and both halves are the same width. */
+  :root.final[data-bar="1"] body.n3 #menuTab{left:calc(50% - 160px);width:170px}
+  :root.final[data-bar="1"] body.n3 .table-card{left:calc(50% + 14px)}
+  :root.final[data-bar="1"] body.n3 .ask3{right:calc(50% + 164px)}
+  :root.final[data-bar="1"] body.n3 .connect-inner{margin-left:calc(50% + 152px)}
+
+  /* 2 · In reading order. Ask, then the menu, then how to reach us, and the card closes the line at the page's edge. */
+  :root.final[data-bar="2"] body.n3 .ask3{right:auto;width:calc(var(--wrap) * .3)}
+  :root.final[data-bar="2"] body.n3 #menuTab{left:calc(var(--L) + var(--wrap) * .3 + 6px);width:166px}
+  :root.final[data-bar="2"] body.n3 .connect-inner{margin:0 calc(var(--L) + 142px) 0 calc(var(--L) + var(--wrap) * .3 + 176px)}
+  :root.final[data-bar="2"] body.n3 .table-card{right:var(--L)}
+
+  /* 3 · Bookends. The dish opens the bar, the card closes it, and the ask field is in the middle with contact links beside it. */
+  :root.final[data-bar="3"]{--am:clamp(318px,30vw,430px)}
+  :root.final[data-bar="3"] body.n3 #menuTab{left:calc(var(--L) - 8px);width:150px}
+  :root.final[data-bar="3"] body.n3 .table-card{right:calc(var(--L) + 8px)}
+  :root.final[data-bar="3"] body.n3 .ask3{left:calc(50% - var(--am) / 2);right:auto;width:var(--am)}
+  :root.final[data-bar="3"] body.n3 .connect-inner{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--am) + 22px) minmax(0,1fr);margin:0 calc(var(--L) + 146px)}
+  :root.final[data-bar="3"] body.n3 .connect-inner .connect-items{display:contents}
+
+  :root.final[data-bar="3"] .connect-near li:last-child{grid-column:3}
+
+  /* 4 · Navy evening. The two main choices first, side by side, on royal navy with a gold edge. */
+  :root.final[data-bar="4"] body.n3 .restaurant-connect{--ci:var(--brass);background:var(--wine-2);color:#f6efe0}
+  :root.final[data-bar="4"] body.n3 #menuTab{left:calc(var(--L) - 8px);width:150px;color:#f6efe0}
+  :root.final[data-bar="4"] body.n3 #menuTab:is(:hover,:focus-visible){color:var(--spark)}
+  :root.final[data-bar="4"] #menuTab .menu-tab-dish{box-shadow:0 0 0 2px var(--brass),0 0 0 7px var(--wine-2),0 -4px 18px 4px color-mix(in srgb,var(--ink) 34%,transparent)}
+  :root.final[data-bar="4"] body.n3 .table-card{left:calc(var(--L) + 148px)}
+  :root.final[data-bar="4"] body.n3 .ask3{left:calc(var(--L) + 290px);right:auto;width:calc(var(--wrap) * .33);background:var(--bg-3)}
+  :root.final[data-bar="4"] body.n3 .connect-inner{margin-left:calc(var(--L) + var(--wrap) * .33 + 302px)}
+
+  /* 5 · Floating tray. An ivory tray with round ends, lifted off the edge of the screen. Call and Directions sit beside the menu. */
+  :root.final[data-bar="5"]{--dk:88px;--foot-clear:168px}
+  :root.final[data-bar="5"] body.n3 .restaurant-connect{bottom:14px;background:none;box-shadow:none;pointer-events:none}
+  :root.final[data-bar="5"] body.n3 .restaurant-connect::before{content:"";position:absolute;inset:0 calc(var(--L) - 10px);border-radius:38px;background:var(--bg-3);box-shadow:0 0 0 1.500px var(--brass),0 16px 36px -12px color-mix(in srgb,var(--ink) 62%,transparent)}
+  :root.final[data-bar="5"] body.n3 .connect-inner{position:relative;margin:0 calc(var(--L) + 158px) 0 calc(50% + 92px);pointer-events:auto}
+  :root.final[data-bar="5"] body.n3 #menuTab{bottom:14px}
+  :root.final[data-bar="5"] body.n3 .ask3{bottom:22px;right:calc(50% + 108px)}
+  :root.final[data-bar="5"] body.n3 .table-card{right:calc(var(--L) + 22px);bottom:20px}
+  :root.final[data-bar="5"] .connect-near{justify-content:space-evenly}
+  :root.final[data-bar="5"] .connect-near li{flex:0 0 auto}
+  :root.final[data-bar="5"] .connect-near .connect-shortcut{min-width:84px;padding:0 10px}
+}
+@media(min-width:1100px) and (max-width:1279px){
+  :root.final[data-bar="5"] .connect-near .connect-shortcut{min-width:0;padding:0 6px}
+  :root.final[data-bar="5"] body.n3 .connect-inner{margin:0 calc(var(--L) + 144px) 0 calc(50% + 82px)}
+}
+/* Number 5 on a phone or a tablet: the same tray. Above, the question, the dish and the card. Call and Directions flank the menu label. */
+@media(max-width:1099px){
+  :root.final[data-bar="5"]{--pi:46px;--pa:58px;--gap:8px;--dk:calc(var(--pa) + var(--pi) + var(--gap));--S:max(8px,(100% - 660px) / 2);--mid:124px}
+  :root.final[data-bar="5"] body.n3 .restaurant-connect{bottom:0;height:calc(var(--dk) + var(--safe));padding:0;background:none;box-shadow:none;pointer-events:none}
+  :root.final[data-bar="5"] body.n3 .restaurant-connect::before{content:"";position:absolute;inset:0 var(--S) calc(var(--gap) + var(--safe));border-radius:26px;background:var(--bg-3);box-shadow:0 0 0 1.500px var(--brass),0 12px 28px -10px color-mix(in srgb,var(--ink) 66%,transparent)}
+  :root.final[data-bar="5"] body.n3 .connect-inner{position:absolute;inset:var(--pa) calc(var(--S) + 10px) auto;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) var(--mid) minmax(0,1fr);width:auto;height:44px;margin:0;pointer-events:auto}
+  :root.final[data-bar="5"] body.n3 .connect-inner .connect-items{display:contents}
+  :root.final[data-bar="5"] body.n3 .connect-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr) var(--mid) minmax(0,1fr) minmax(0,1fr)}
+  :root.final[data-bar="5"] .connect-near li:nth-child(1){grid-column:1}
+  :root.final[data-bar="5"] .connect-near li:nth-child(2){grid-column:2}
+  :root.final[data-bar="5"] .connect-near li:nth-child(3){grid-column:4 / 6}
+  :root.final[data-bar="5"] .connect-near .connect-shortcut{font-size:12px;gap:2px}
+  :root.final[data-bar="5"] .connect-items .connect-shortcut .connect-icon{width:25px;height:25px}
+  :root.final[data-bar="5"] body.n3 #menuTab{left:calc(50% - var(--mid) / 2);bottom:calc(var(--gap) + var(--safe));width:var(--mid);height:118px;padding-bottom:12px}
+  :root.final[data-bar="5"] body.n3 .ask3{left:calc(var(--S) + 14px);right:calc(50% + var(--mid) / 2 - 4px);bottom:calc(var(--gap) + var(--pi) + var(--safe));height:var(--pa);padding:0}
+  :root.final[data-bar="5"] body.n3 .table-card{z-index:57;right:calc(var(--S) + 14px);bottom:calc(var(--gap) + var(--pi) + var(--safe) - 1px);width:94px}
+  :root.final[data-bar="5"]:has(#menuTab) body.n3 .ends{bottom:calc(var(--dk) + var(--safe) + 16px)}
+  :root.final[data-bar="5"].has-ev-bar:has(#menuTab) body.n3 .ends{bottom:calc(var(--dk) + var(--safe) + 102px)}
+}
+@media(min-width:601px) and (max-width:1099px){
+  :root.final[data-bar="5"]{--mid:150px}
+  :root.final[data-bar="5"] body.n3 .ask3{left:calc(var(--S) + 24px)}
+  :root.final[data-bar="5"] body.n3 .table-card{right:calc(var(--S) + 70px)}
+}
+@media(max-width:359px){
+  :root.final[data-bar="5"]{--mid:108px}
+  :root.final[data-bar="5"] body.n3 #menuTab{font-size:16px}
+  :root.final[data-bar="5"] body.n3 .connect-inner{inset-inline:calc(var(--S) + 6px)}
+  :root.final[data-bar="5"] body.n3 .table-card{right:calc(var(--S) + 8px);width:82px}
+}
+/* The running total of an event stands on the tray: room under its button, so the Reserve card never touches it */
+:root.final[data-bar="5"].has-ev-bar .ev-bar{padding-bottom:26px}
+/* Explore Menu: the serving dish in its gold ring, and the name under it in the bold script of "India Palace" in the logo,
+   straight on the tray. The dish is small enough to stay under the five facts on the first screen. */
+:root.final[data-bar="5"] body.n3 #menuTab{height:104px;gap:0;padding-bottom:5px}
+:root.final[data-bar="5"] body.n3 #menuTab .menu-tab-dish{position:relative;width:60px;height:60px;margin-bottom:0;box-shadow:0 0 0 2px #dcb264,0 0 0 5px var(--bg-3),0 0 0 6px #dcb264}
+:root.final[data-bar="5"] body.n3 #menuTab>span:last-child{color:var(--action-bg);-webkit-text-stroke:.8px currentColor;font:400 33px/39px "Great Vibes",cursive;letter-spacing:.01em;transition:color .25s}
+:root.final[data-bar="5"] body.n3 #menuTab:is(:hover,:focus-visible)>span:last-child{color:var(--wine-2)}
+:root.final[data-bar="5"] body.n3 #menuTab:focus-visible{outline:0}
+:root.final[data-bar="5"] body.n3 #menuTab:focus-visible>span:last-child{outline:3px solid var(--action-bg);outline-offset:1px;border-radius:10px}
+@media(max-width:1099px){
+  :root.final[data-bar="5"] body.n3 #menuTab{height:112px;padding-bottom:9px}
+  :root.final[data-bar="5"] body.n3 #menuTab .menu-tab-dish{width:64px;height:64px}
+  :root.final[data-bar="5"] body.n3 #menuTab>span:last-child{font-size:29px;line-height:36px}
+}
+@media(max-width:599px){
+  :root.final[data-bar="5"] body.n3 #menuTab>span:last-child{font-size:clamp(22px,6.200vw,27px);-webkit-text-stroke-width:.65px}
+}
+
+/* Phones: the three labels fit whole; on the narrowest screens the icons stand alone (their names stay for screen readers) */
+@media(max-width:599px){
+  :root.final[data-bar="5"]{--mid:112px}
+  :root.final[data-bar="5"] .connect-near .connect-shortcut{font-size:clamp(10.500px,2.950vw,12px);text-overflow:clip;overflow:visible;letter-spacing:0}
+  :root.final[data-bar="5"] .connect-near .connect-shortcut span{max-width:none;overflow:visible;text-overflow:clip}
+}
+@media(max-width:359px){
+  :root.final[data-bar="5"]{--mid:100px}
+  :root.final[data-bar="5"] .connect-near .connect-shortcut span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}

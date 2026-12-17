@@ -17,7 +17,7 @@ function design() {
   vm.runInContext(source('final.js'), context);
   return context.final;
 }
-const { LOOKS, GUIDE, aboutText } = design();
+const { LOOKS, GUIDE, aboutText, placeOf } = design();
 
 const rgb = hex => [1, 3, 5].map(at => parseInt(hex.slice(at, at + 2), 16));
 const light = color => { const [r, g, b] = color.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
@@ -69,10 +69,32 @@ test('every example question gets an answer', () => {
 });
 
 test('every point to mention is ticked by its own example, and not before', () => {
-  for (const { say } of Object.values(GUIDE)) for (const [name, words, is] of say) {
+  for (const { say } of Object.values(GUIDE)) for (const [name, words, is, line] of say) {
     assert.ok(is.test(words), name);
+    assert.ok(is.test(line), line);
     assert.ok(!is.test('hello'), name);
   }
+});
+
+test('a tap on a point starts the conversation, and is understood', () => {
+  for (const [topic, { say }] of Object.entries(GUIDE)) for (const [, , , line] of say) {
+    const page = assistants(), said = topic === 'order' ? page.RestaurantOrder.create() : topic === 'event' ? null : page.RestaurantConcierge.create();
+    if (topic === 'order') said.open();
+    const answer = said ? said.reply(line) : { text: placeOf(line, 'bar', 'event').view };
+    assert.ok(answer && !answer.unknown && (answer.text || answer.handOver), `${topic}: ${line}`);
+  }
+});
+
+test('the page behind the chat follows the subject', () => {
+  const where = (text, from = 'bar', lean = 'order') => { const to = placeOf(text, from, lean); return to ? to.view || 'menu: ' + to.menu : ''; };
+  const places = { 'Dinner for 4 people': 'menu: show all combos', 'Something mild': 'menu: something mild', 'See the $100 tables': 'menu: show all combos', 'two garlic naan': 'menu: menu', 'Show me the halls': 'banquets',
+    'Catering for 40': 'catering', 'Décor for a wedding': 'decor', 'A ballroom reception': 'ballroom', 'Table for 4 people': 'reservations', '$100 gift card': 'gift-cards', 'How do rewards work?': 'rewards', 'Opening hours': 'contact' };
+  for (const [text, place] of Object.entries(places)) assert.equal(where(text), place, text);
+  // Said to MenuAssist, checking out and everyday questions leave the menu where it is
+  for (const text of ['Place order', 'Are you open now?', 'That’s everything']) assert.equal(where(text, 'order'), '', text);
+  assert.equal(where('I also need catering for 50 people', 'order'), 'catering');
+  // "Wedding" is an answer to an event agent, not a new subject
+  assert.equal(where('Wedding', 'agent'), '');
 });
 
 const helper = topic => ['order', 'event'].includes(topic) ? topic : 'host';

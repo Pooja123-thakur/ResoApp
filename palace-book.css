@@ -389,6 +389,12 @@ html.book-open .chat-hello{display:none}
 .bk-card-actions .mn-more{color:var(--wine);text-decoration:none}
 .bk-card-actions .mn-more:hover{text-decoration:underline}
 .bk-card-actions .mn-more span{font-size:1.25em}
+.bk-in-bag:not([hidden]){
+  display:inline-flex;width:fit-content;align-items:center;align-self:start;padding:2px 7px;
+  border:1px solid var(--surface-rule);border-radius:5px;background:var(--bg-2);color:var(--text);
+  font:600 13px/1.25 var(--f-b)
+}
+.bi-hero .bk-in-bag:not([hidden]){margin-inline-start:6px}
 @container book-dishes (max-width:500px){
   .bk-dish-card{grid-template-columns:minmax(0,23%) minmax(0,1fr);grid-template-areas:"photo copy" "actions actions"}
   .bk-dish-card:not(:has(.bk-card-photo)){grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "actions"}

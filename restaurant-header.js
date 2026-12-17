@@ -179,7 +179,7 @@
     const quantity = R.quantity();
     count.textContent = quantity;
     count.classList.toggle('on', quantity > 0);
-    $('[data-bag-link]').setAttribute('aria-label', `Review your bag, ${quantity} ${quantity === 1 ? 'item' : 'items'}`);
+    $('[data-bag-link]').setAttribute('aria-label', `Review your order, ${quantity} ${quantity === 1 ? 'item' : 'items'}`);
   }
   document.addEventListener('restaurant:bag', updateBag);
   if (safeUrl(data.logo)) header.querySelector('.brand-mark').src = data.logo;

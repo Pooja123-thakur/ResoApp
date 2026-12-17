@@ -53,6 +53,7 @@
   function openOptions(button) {
     if (dialog.open) return;
     opener = button;
+    dialog.toggleAttribute('data-from-splash', Boolean(button.closest('#joinSplash')));
     paint();
     dialog.showModal();
     dialog.scrollTop = 0;

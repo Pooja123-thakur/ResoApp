@@ -328,6 +328,7 @@ window.new3 = (() => {
       bar.classList.remove('is-open');
       input.blur();
       document.dispatchEvent(new CustomEvent('new3:said', { detail: text }));
+      if (window.RestaurantMenu?.browseRequest?.(text)) return;
       if (id === 'order') { tap('data-order-ask', text); $('[data-view="order"]', chat)?.g3?.fold(false); return; }
       const own = id === 'event' && SERVICES.includes(view);
       if (own) $('.chat-button', chat).click(); else tap('data-chat-site');

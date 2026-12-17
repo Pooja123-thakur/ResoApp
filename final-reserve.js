@@ -175,6 +175,7 @@
 
   /* palace.js runs on these pages too, and would draw the older table block over the combo section on Offers */
   const offers = window.RestaurantOffers;
+  window.final?.continueChat?.(); // a conversation begun on another page goes on here: final.js
   if (offers) {
     const { mountTables } = offers;
     offers.mountTables = (host, options) => { if (!host.classList.contains('sx-meals')) mountTables(host, options); };

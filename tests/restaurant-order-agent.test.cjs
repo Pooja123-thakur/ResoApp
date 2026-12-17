@@ -108,7 +108,7 @@ test('an order survives a page change, and starting again empties it', () => {
 
 test('a special note stays with the order, from the bag or the chat', () => {
   const { R, agent, tell } = setup();
-  assert.match(tell('special notes').text, /something in your bag/);
+  assert.match(tell('special notes').text, /something in your order/);
   tell('butter chicken', 'mild');
   R.setNote('Ring the bell');
   assert.match(agent.summary(), /Notes: Ring the bell/);

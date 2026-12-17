@@ -1,6 +1,6 @@
 /* The opening of the homepage: a paper panel slides across the stage and swaps the photograph, so the picture
    is on the right for one offer and on the left for the next. The headline sits on the edge of the paper and
-   changes colour where the photograph begins. Every offer is listed underneath.
+   changes colour where the photograph begins. Arrows on the hero let guests move between offers.
 
    What appears, and in what order, is heroOffers in restaurant-plans.js. Prices, savings, dates and rates
    are read from the menu, events and plans, so this file holds no figures of its own.
@@ -9,8 +9,8 @@
    `detailImage` for the small picture. If it has an end, its last day is shown. */
 window.PalaceHero = (() => {
   const R = window.Restaurant, data = R.data, root = document.documentElement;
-  const stage = document.querySelector('#offerStage'), rail = document.querySelector('#offerRail');
-  const railShell = rail?.parentElement;
+  const stage = document.querySelector('#offerStage'), carousel = stage?.parentElement;
+  const controls = carousel?.querySelector('.hero-controls');
   const pause = document.querySelector('#offerPause'), status = document.querySelector('#offerStatus');
   const e = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const money = minor => R.money(minor).replace(/\.00$/, '');
@@ -32,7 +32,7 @@ window.PalaceHero = (() => {
     return { key: id, wall, figure: money(table.price), title: table.title, lines: lines(table.serves, money(table.price)), copy: table.line,
       unit: 'for ' + table.serves, note: table.saving ? `<s>${money(table.menuPrice)}</s> on the menu. You save ${money(table.saving)}.` : `Feeds ${e(table.serves)}.`,
       image: 'resimages/' + table.image + '.webp', detail,
-      action: `<button type="button" class="btn btn-solid" data-hero-feast="${e(id)}">Add to bag</button>` + more('See what’s in it', '#hundredTables', `data-rpx-pass data-hero-table="${e(id)}"`) };
+      action: `<button type="button" class="btn btn-solid" data-hero-feast="${e(id)}">Add to order</button>` + more('See what’s in it', '#hundredTables', `data-rpx-pass data-hero-table="${e(id)}"`) };
   }
   const builders = {
     'tandoor-table': ({ branch }) => tableSlide('tandoor-table', branch, { wall: '#74200f', detail: 'resimages/rip/sample-garlic-naan.webp', lines: (serves, price) => [`Dinner for ${serves}, ${price}`, 'from the tandoor'] }),
@@ -107,7 +107,7 @@ window.PalaceHero = (() => {
       action: main(offer.cta || 'See the offer', url) };
   }
 
-  let slides = [], index = 0, print = '', stopped = false, photoLeft = false, bagTimer;
+  let slides = [], index = 0, print = '', photoLeft = false, bagTimer;
   const hero = stage?.closest('.hero');
 
   /* index.html dresses these slides with palace-candle.css, which always has a line under the headline.
@@ -147,13 +147,12 @@ window.PalaceHero = (() => {
       <div class="hs-card">
         <span class="hs-thumb"><img src="${e(slide.detail)}" alt="" width="800" height="800"${looks ? ' loading="lazy"' : ''} decoding="async"></span>
         <div class="hs-about"><h3>${e(slide.title)}</h3>${slide.note ? `<p>${slide.note}</p>` : looks && slide.copy ? `<p class="is-spare">${e(firstSentence(slide.copy))}</p>` : ''}<div class="hs-actions">${slide.action}</div></div>
-      </div>${trying ? parts(slide) : ''}
+      </div>${trying ? parts(slide) : ''}<span class="hero-slide-clock" aria-hidden="true"></span>
     </article>`;
     }).join('');
-    rail.innerHTML = slides.map((slide, i) => `<li style="--i:${i}"><button type="button" data-hero-go="${i}" aria-controls="offerStage"><img src="${e(slide.image)}" alt="" width="52" height="52"${slide.focus ? ` style="object-position:${slide.focus}"` : ''}>
-      <span><strong>${e(slide.short || slide.title)}</strong>${slide.figure ? `<small>${e(slide.figure)}</small>` : ''}</span><i class="hs-time" aria-hidden="true"></i></button></li>`).join('');
     hero.style.setProperty('--count', slides.length);
-    railShell.hidden = slides.length < 2;
+    controls.hidden = slides.length < 2;
+    carousel.classList.toggle('has-offer-controls', !controls.hidden);
     show(index);
   }
   function show(to, announce) {
@@ -176,55 +175,40 @@ window.PalaceHero = (() => {
       }
       slide.inert = i !== index;
     });
-    [...rail.children].forEach((item, i) => {
-      const button = item.firstElementChild;
-      if (i === index) button.setAttribute('aria-current', 'true'); else button.removeAttribute('aria-current');
-    });
-    // Only scroll the rail when the selected card is outside its visible area.
-    const item = rail.children[index];
-    if (rail.scrollWidth > rail.clientWidth) {
-      const bounds = rail.getBoundingClientRect();
-      const card = item.getBoundingClientRect();
-      if (card.left < bounds.left || card.right > bounds.right) {
-        rail.scrollBy({ left: card.left - bounds.left, behavior: moving() ? 'smooth' : 'auto' });
-      }
-    }
-    if (announce) status.textContent = [...slides[index].lines, slides[index].title].join(' ');
-  }
-  function setStopped(value) {
-    stopped = value;
-    railShell.classList.toggle('is-stopped', stopped);
-    pause.setAttribute('aria-label', stopped ? 'Play the offers' : 'Pause the offers');
+    if (announce) status.textContent = `Offer ${index + 1} of ${slides.length}. ${slides[index].lines.join(' ')}`;
   }
 
   if (stage) {
-    // The line that fills under the current offer is also the timer, so the two can never disagree.
-    rail.addEventListener('animationend', event => { if (event.animationName === 'hero-time' && moving()) show(index + 1); });
-    rail.addEventListener('click', event => {
-      const button = event.target.closest('[data-hero-go]');
-      if (button) show(Number(button.dataset.heroGo), true);
+    if (data.autoRotateHero === false) {
+      carousel.classList.add('is-stopped');
+      pause.hidden = true;
+    }
+    pause.addEventListener('click', () => {
+      const stopped = carousel.classList.toggle('is-stopped');
+      pause.setAttribute('aria-label', stopped ? 'Play offers' : 'Pause offers');
     });
-    rail.addEventListener('keydown', event => {
+    stage.addEventListener('animationend', event => {
+      if (event.animationName === 'hero-slide-clock' && moving() && !carousel.classList.contains('is-stopped')) show(index + 1);
+    });
+    controls.addEventListener('click', event => {
+      const button = event.target.closest('[data-offer-step]');
+      if (button) show(index + Number(button.dataset.offerStep), true);
+    });
+    controls.addEventListener('keydown', event => {
       const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
       if (!step) return;
       event.preventDefault();
       show(index + step, true);
-      rail.children[index].firstElementChild.focus({ preventScroll: true });
     });
-    railShell.querySelectorAll('[data-offer-step]').forEach(button => {
-      button.addEventListener('click', () => show(index + Number(button.dataset.offerStep), true));
-    });
-    pause.addEventListener('click', () => setStopped(!stopped));
-    if (data.autoRotateHero === false) { setStopped(true); pause.hidden = true; }
     stage.addEventListener('click', event => {
       const table = event.target.closest('[data-hero-table]');
       if (table) document.getElementById('feast-tab-' + table.dataset.heroTable)?.click();
       const add = event.target.closest('[data-hero-feast]');
       if (!add) return;
-      add.textContent = R.addFeast(add.dataset.heroFeast, 1) ? 'Added to your bag' : 'Could not be added';
+      add.textContent = R.addFeast(add.dataset.heroFeast, 1) ? 'Added to your order' : 'Could not be added';
       status.textContent = add.textContent;
       clearTimeout(bagTimer);
-      bagTimer = setTimeout(() => stage.querySelectorAll('[data-hero-feast]').forEach(button => { button.textContent = 'Add to bag'; }), 2000);
+      bagTimer = setTimeout(() => stage.querySelectorAll('[data-hero-feast]').forEach(button => { button.textContent = 'Add to order'; }), 2000);
     });
     let startX = 0, startY = 0;
     stage.addEventListener('touchstart', event => { ({ clientX: startX, clientY: startY } = event.changedTouches[0]); }, { passive: true });
@@ -232,7 +216,7 @@ window.PalaceHero = (() => {
       const x = event.changedTouches[0].clientX - startX, y = event.changedTouches[0].clientY - startY;
       if (Math.abs(x) > 48 && Math.abs(x) > Math.abs(y) * 1.6) show(index + (x < 0 ? 1 : -1), true);
     }, { passive: true });
-    new IntersectionObserver(([entry]) => railShell.classList.toggle('is-away', !entry.isIntersecting)).observe(stage);
+    new IntersectionObserver(([entry]) => carousel.classList.toggle('is-away', !entry.isIntersecting)).observe(stage);
   }
   return { paint, step: by => show(index + by, true) };
 })();

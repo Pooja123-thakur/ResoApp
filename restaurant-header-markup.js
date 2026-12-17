@@ -53,7 +53,7 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
   // row: 'one' sets location, hours, ordering, sign in, bag and reservation beside the logo, with no bar above.
   const full = links === 'full', one = full && row === 'one';
   const at = view => servicePage === view ? ' aria-current="page"' : '';
-  const perks = [['events', 'Events'], ['rewards', 'Rewards'], ['gift-cards', 'Gift Cards']];
+  const perks = [...(one ? [] : [['events', 'Events']]), ['rewards', 'Rewards'], ['gift-cards', 'Gift Cards']];
   const icon = restaurantNavIcon;
   const navLabel = (view, label) => `${icon(view)}<span>${label}</span>`;
   const perkLinks = perks.map(([view, label]) => `<a href="restaurant.html?view=${view}"${at(view)}>${navLabel(view, label)}</a>`).join('');
@@ -61,20 +61,32 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
         <summary class="hdr-signin"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span class="signin-label" id="customerAccountLabel">Sign In / Join</span></summary>
         <div class="account-menu" id="customerAccountMenu"></div>
       </details>`;
-  const logo = `<a class="logo" href="${home}" aria-label="Royal India Palace home"><img class="brand-mark header-mark" src="resimages/rip/logo.webp" width="1400" height="1008" alt=""></a>`;
+  const homeLabel = document.body.classList.contains('n3')
+    ? `<span class="hdr-home-label">${icon('home')}<span>Home</span></span>` : '';
+  const logo = `<a class="logo" href="${home}" aria-label="Royal India Palace home"${servicePage ? '' : ' aria-current="page"'}>
+    <img class="brand-mark header-mark" src="resimages/rip/logo.webp" width="1400" height="1008" alt="">${homeLabel}</a>`;
   // Pages with the new menu carry the Palace's carry-out bag. The older previews keep the plain one.
   const carryOut = document.querySelector('link[href^="palace-menu.css"]') ? 'i-takeout' : 'i-bag';
-  const bag = '<a class="bag" href="restaurant.html?view=bag" data-bag-link data-rpx-pass aria-label="Review your bag" aria-haspopup="dialog" aria-controls="bagDrawer"><svg class="ico" aria-hidden="true"><use href="#' + carryOut + '"/></svg><span class="bag-label">Bag</span><i id="bagCount">0</i></a>';
+  const bag = '<a class="bag" href="restaurant.html?view=bag" data-bag-link data-rpx-pass aria-label="Review your order" aria-haspopup="dialog" aria-controls="bagDrawer"><svg class="ico" aria-hidden="true"><use href="#' + carryOut + '"/></svg><span class="bag-label">Your Order</span><i id="bagCount">0</i></a>';
   const menuLink = servicePage
     ? `<a href="${servicePage === 'menu' ? 'restaurant.html?view=menu' : home + '#menu-book'}"${at('menu')}>${navLabel('menu', 'Explore Menu')}</a>`
     : `<button type="button" data-open-menu aria-haspopup="dialog" aria-controls="bookStage" aria-expanded="false">${navLabel('menu', 'Explore Menu')}</button>`;
   const signatures = `<a href="${servicePage ? home : ''}#signature" id="signatureNav" data-rpx-pass>${navLabel('signatures', 'Signatures')}</a>`;
   const catering = `<a href="restaurant.html?view=catering"${at('catering')}>${navLabel('catering', 'Catering')}</a>`;
-  const reserve = `<a class="hdr-reserve" href="restaurant.html?view=reservations"${at('reservations')} aria-label="Reserve a table">${icon('reservations')}<span>Reserve<span class="hdr-reserve-more"> a table</span></span></a>`;
-  // One row below the logo. On narrow screens each group of four takes its own row.
+  const floatingReserve = one && document.body.classList.contains('n3');
+  const reservationPage = document.documentElement.classList.contains('final') ? 'final-pages.html' : 'new3-pages.html';
+  const reservationUrl = floatingReserve ? reservationPage + '?view=reservations' + (window.Restaurant.preview ? '&amp;preview=1' : '') : 'restaurant.html?view=reservations';
+  const reserve = `<a class="${floatingReserve ? 'table-card' : 'hdr-reserve'}" href="${reservationUrl}"${at('reservations')}${floatingReserve ? ' data-rpx-pass' : ''}>${icon('reservations')}<span>Reserve a table</span></a>`;
+  const offersLink = `<a href="restaurant.html?view=offers" class="hdr-offers"${at('offers')}${servicePage ? '' : ' data-home-offers'}>${navLabel('offers', 'Offers')}</a>`;
+  const eventsLink = `<a href="restaurant.html?view=events"${at('events')}>${navLabel('events', 'Events')}</a>`;
   const fullNav = `<nav class="platform-nav" aria-label="Explore the restaurant">
-      <div class="nav-half">${menuLink}${signatures}${catering}<a href="restaurant.html?view=banquets"${at('banquets')}>${navLabel('banquets', 'Banquets')}</a></div>
-      <div class="nav-half"><a href="restaurant.html?view=offers" class="hdr-offers"${at('offers')}${servicePage ? '' : ' data-home-offers'}>${navLabel('offers', 'Offers')}</a>${perkLinks}</div>
+      <div class="nav-half">${signatures}${catering}<a href="restaurant.html?view=banquets"${at('banquets')}>${navLabel('banquets', 'Banquets')}</a></div>
+      <div class="nav-half">
+        <details class="hdr-offer-group">
+          <summary>${navLabel('offers', 'Offers &amp; Events')}<svg class="ico hdr-offer-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="hdr-offer-links">${offersLink}${eventsLink}</div>
+        </details>${perkLinks}
+      </div>
     </nav>`;
   const status = '<span class="rp-status" id="utilityBranchStatus"><strong>Hours unavailable</strong> <span></span></span>';
   const burger = `<button class="burger" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span class="burger-icon" aria-hidden="true"></span><span class="burger-label">Menu</span>${one ? '' : '<svg class="ico hdr-inline-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg>'}</button>`;
@@ -98,7 +110,7 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
     </div>
     ${logo}
     ${fullNav}
-    <div class="hdr-r">${order}${account}${bag}${reserve}</div>
+    <div class="hdr-r">${order}${account}${bag}${floatingReserve ? '' : reserve}</div>
   </div>` : `<div class="utility-bar">
     <div class="utility-inner">
       <div class="utility-branch">
@@ -178,6 +190,20 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
   ${restaurantSiteMenu({ servicePage })}
   <div class="site-menu-foot"><a href="tel:${window.Restaurant.branch?.phone || ''}">${window.Restaurant.branch?.phoneLabel || ''}</a><button id="serviceTheme" type="button">Theme</button></div>
 </dialog>` : ''}`);
+  const offerGroup = header.querySelector('.hdr-offer-group');
+  if (offerGroup) {
+    const summary = offerGroup.querySelector('summary');
+    document.addEventListener('click', event => {
+      if (!offerGroup.contains(event.target) || event.target.closest('.hdr-offer-links a')) offerGroup.open = false;
+    });
+    offerGroup.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !offerGroup.open) return;
+      event.stopPropagation();
+      offerGroup.open = false;
+      summary.focus();
+    });
+  }
+  if (floatingReserve) header.insertAdjacentHTML('afterend', reserve);
   header.insertAdjacentHTML('beforebegin', `
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="wordmark-contrast" color-interpolation-filters="sRGB">
@@ -214,6 +240,7 @@ window.mountRestaurantHeader = (header, { servicePage = '', home = '#top', links
   <symbol id="i-delivery" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="19" cy="17.5" r="2.5"/><path d="M8 17.5h5.5l3-6-1.5-6h3M16.5 11.5h2l2 3.5M3 15l2-4h5l1 6.5M3.5 7H9v4H3.5z"/></symbol>
   <symbol id="i-header-layout" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-12 0v9"/></symbol>
   <symbol id="i-nav-menu" viewBox="0 0 24 24"><path d="M12 6a7 7 0 0 0-9-1v14a7 7 0 0 1 9 1 7 7 0 0 1 9-1V5a7 7 0 0 0-9 1v14M6 9l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/></symbol>
+  <symbol id="i-nav-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5V15h4v4.5"/></symbol>
   <symbol id="i-nav-signatures" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
   <symbol id="i-nav-catering" viewBox="0 0 24 24"><path d="M3 17h18M5 17v-2a7 7 0 0 1 14 0v2M12 8V5m-1.5 0h3M5 21h14"/></symbol>
   <symbol id="i-nav-banquets" viewBox="0 0 24 24"><path d="m4 4 7 2-1.5 5a3.6 3.6 0 0 1-7-2zm16 0-7 2 1.5 5a3.6 3.6 0 0 0 7-2zM6 13.5l-2 6m-2-.6 4 1.2m12-6.6 2 6m-2 .6 4-1.2"/></symbol>

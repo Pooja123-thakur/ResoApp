@@ -16,7 +16,8 @@
     } catch { return '#'; }
   };
   const route = view => 'restaurant.html?view=' + view + (R.preview ? '&preview=1' : '');
-  const home = 'index.html' + (R.preview ? '?preview=1' : '');
+  const homeFile = typeof window.new3 !== 'undefined' ? 'new3.html' : 'index.html';
+  const home = homeFile + (R.preview ? '?preview=1' : '');
   const link = (label, url, primary = false) => url ? `<a class="rp-btn${primary ? ' rp-primary' : ''}" href="${href(url)}">${e(label)}</a>` : '';
   const image = (url, alt = '', css = '') => url ? `<img class="${css}" src="${href(url)}" alt="${e(alt)}" loading="lazy">` : '';
   const amount = value => e(R.money(value));
@@ -48,7 +49,7 @@
       trigger.setAttribute('aria-expanded', 'false');
       if (!document.documentElement.classList.contains('book-open')) trigger.focus({ preventScroll: true });
     });
-    footer.innerHTML = `<div class="rp-wrap"><nav aria-label="More about the restaurant"><a href="${route('about')}">Our story</a><a href="${route('offers')}">Offers</a><a href="${route('events')}">Events</a><a href="${route('rewards')}">Rewards</a><a href="${route('gift-cards')}">Gift Cards</a><a href="${home}#download-app">Download the app</a><a href="${home}#newsletter">Newsletter</a><a href="${route('contact')}">Contact</a><a href="${route('help')}">Help</a><a href="${route('careers')}">Careers</a><a href="${href(data.officialMenu)}">Official menu</a></nav><p>${e(R.address(R.branch))}</p></div>`;
+    footer.innerHTML = `<div class="rp-wrap"><nav aria-label="More about the restaurant"><a href="${route('about')}">Our story</a><a href="${route('offers')}">Offers</a><a href="${route('events')}">Events</a><a href="${route('rewards')}">Rewards</a><a href="${route('gift-cards')}">Gift Cards</a><a href="${home}#download-app">Download the app</a><a href="${home}#newsletter">Newsletter</a><a href="${route('contact')}">Contact</a><a href="${route('help')}">Help</a><a href="${route('careers')}">Careers</a><a href="${href(data.officialMenu)}">Official menu</a></nav><ul data-restaurant-social aria-label="Find us on"></ul><p>${e(R.address(R.branch))}</p></div>`;
     const theme = document.querySelector('#serviceTheme');
     const setTheme = mode => {
       document.documentElement.dataset.theme = mode;
@@ -188,8 +189,8 @@
       ${dish.price == null ? empty('Price unavailable. Contact the restaurant for details.') : `<form class="rp-form" id="detailForm">
       ${modifiers.length ? `<fieldset><legend>Customize</legend>${modifiers.map(option => `<label class="rp-check"><input type="checkbox" name="option" value="${e(option.id)}"> ${e(option.label)} ${option.price ? '· ' + amount(option.price) : ''}</label>`).join('')}</fieldset>` : ''}
       <label>Quantity<input type="number" name="quantity" min="1" max="99" value="1" required></label>
-      <button class="rp-btn rp-primary" type="submit">Add to bag · <span id="detailPrice">${amount(dish.price)}</span></button>
-      <p role="status" id="detailStatus"></p>${link('View bag',route('bag'))}</form>`}`;
+      <button class="rp-btn rp-primary" type="submit">Add to order · <span id="detailPrice">${amount(dish.price)}</span></button>
+      <p role="status" id="detailStatus"></p>${link('View order',route('bag'))}</form>`}`;
     dialog.querySelector('#closeDish').addEventListener('click', () => dialog.close());
     const form = dialog.querySelector('#detailForm');
     if (form) {
@@ -198,7 +199,7 @@
       form.addEventListener('input', () => { dialog.querySelector('#detailPrice').textContent = R.money(unit() * (Number(form.elements.quantity.value) || 1)); });
       form.addEventListener('submit', event => {
         event.preventDefault();
-        dialog.querySelector('#detailStatus').textContent = R.add(dish.id, Number(form.elements.quantity.value), getSelection()) ? 'Added to your preview bag.' : 'This item could not be added.';
+        dialog.querySelector('#detailStatus').textContent = R.add(dish.id, Number(form.elements.quantity.value), getSelection()) ? 'Added to your order.' : 'This item could not be added.';
       });
     }
     dialog.showModal();
@@ -212,7 +213,7 @@
     main.className = 'sx mn-view';
     main.innerHTML = `<div class="sx-wrap">
         <header class="mn-intro"><h1>The menu</h1>
-          <p>${dishes(menuItems.length)} from the Palace kitchen. Fill a bag here, then order online or by phone.</p>
+          <p>${dishes(menuItems.length)} from the Palace kitchen. Build your order here, then place it online or by phone.</p>
           ${window.RestaurantMenu.allergenHelp()}</header>
         <div class="mn-tools">
           <label>Search dishes<input type="search" id="dishSearch" autocomplete="off"></label>
@@ -235,7 +236,7 @@
         <div class="mn-facts">${highlights(dish)}${facts(dish)}</div>
         <div class="mn-acts">
           <button class="${dish.price != null && dish.modifiers?.length ? 'mn-add' : 'mn-more'}" type="button" data-detail="${e(dish.id)}" aria-label="${dish.modifiers?.length ? 'Choose options for' : 'Details for'} ${e(dish.name)}">${dish.price != null && dish.modifiers?.length ? 'Choose options' : 'Details'}</button>
-          ${dish.price != null && !dish.modifiers?.length ? `<button class="mn-add" type="button" data-add-menu-item="${e(dish.id)}" aria-label="Add ${e(dish.name)} to bag">Add to bag</button>` : ''}
+          ${dish.price != null && !dish.modifiers?.length ? `<button class="mn-add" type="button" data-add-menu-item="${e(dish.id)}" aria-label="Add ${e(dish.name)} to order">Add to order</button>` : ''}
         </div></li>`;
     function show() {
       const search = field('dishSearch').value.toLowerCase().trim();
@@ -263,10 +264,10 @@
       const quantity = R.quantity();
       const added = R.add(dish.id, 1) && R.quantity() > quantity;
       const total = R.quantity();
-      field('menuBagStatus').textContent = added ? `${dish.name} added. Bag has ${total} ${total === 1 ? 'item' : 'items'}.` : `${dish.name} could not be added.`;
-      button.textContent = added ? 'Added. Add another' : 'Add to bag';
+      field('menuBagStatus').textContent = added ? `${dish.name} added. Your order has ${total} ${total === 1 ? 'item' : 'items'}.` : `${dish.name} could not be added.`;
+      button.textContent = added ? 'Added. Add another' : 'Add to order';
       button.classList.toggle('done', added);
-      button.setAttribute('aria-label', added ? `${dish.name} added. Add another` : `Add ${dish.name} to bag`);
+      button.setAttribute('aria-label', added ? `${dish.name} added. Add another` : `Add ${dish.name} to your order`);
     });
     show();
     const reader = follow(result, { offset: () => {
@@ -282,7 +283,7 @@
   }
 
   function bag() {
-    main.innerHTML = heading('Your order','Your preview bag', 'This bag is for planning. It does not submit an order or transfer items to the restaurant’s checkout.') + '<div id="bagPageItems"></div>';
+    main.innerHTML = heading('Pickup & delivery','Your Order', 'Use this list to plan your order. It does not submit an order or transfer items to the restaurant’s checkout.') + '<div id="bagPageItems"></div>';
     window.RestaurantBag.mount(main.querySelector('#bagPageItems'));
   }
 
@@ -357,14 +358,14 @@
   }
   function contact() {
     const branch = R.branch;
+    const whatsapp = R.whatsappUrl(branch);
     const approved = (branch?.contacts || []).filter(item => item.public === true);
     main.innerHTML = heading('Contact', 'Talk to the restaurant') + (branch ? `<div class="rp-cols">
       ${locationCard(branch)}<section class="rp-card"><h2>How can we help?</h2>
       <div class="rp-shortcuts">${link('Call ' + (branch.phoneLabel || branch.phone),branch.phone && 'tel:' + branch.phone)}
+      ${whatsapp ? `<a class="rp-btn" href="${href(whatsapp)}" target="_blank" rel="noopener noreferrer"><img class="connect-icon" src="resimages/social/whatsapp.svg" alt="" width="19" height="19">WhatsApp</a>` : '<span class="rp-btn" aria-disabled="true">WhatsApp unavailable</span>'}
       ${link('Email the restaurant',branch.email && 'mailto:' + branch.email)}
-      ${approved.map(item=>link(item.label,item.number && 'tel:'+item.number)).join('')}
-      ${link('WhatsApp', R.whatsappUrl(branch))}
-      ${(data.social || []).map(([name,url])=>link(name,url)).join('')}</div>${inquiry('Contact')}</section></div>` : empty('No public contact details are configured.'));
+      ${approved.map(item=>link(item.label,item.number && 'tel:'+item.number)).join('')}</div>${inquiry('Contact')}</section></div>` : empty('No public contact details are configured.'));
     wireInquiry();
   }
   function help() {

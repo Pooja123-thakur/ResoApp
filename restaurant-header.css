@@ -210,6 +210,50 @@ body .rpx[data-skin="noir"] :is(.rpx-brand,.rpx-hall-orn) img[src$="/rip/logo.we
 .logo{display:block;justify-self:center;width:132px}
 .logo .brand-mark{width:100%}
 .header-mark[src$="/rip/logo.webp"]{aspect-ratio:1.76;object-fit:fill}
+.n3 #hdr .logo:has(.hdr-home-label){
+  display:grid;justify-items:center;align-content:center;gap:0;min-height:44px;
+  text-decoration:none
+}
+.n3 #hdr .hdr-home-label{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:18px;padding:1px 6px;
+  border-radius:4px;color:var(--hi,var(--header-ink,var(--text)));font:600 13px/1.15 var(--f-b);white-space:nowrap
+}
+.n3 #hdr .logo .hdr-home-label .ico{width:13px;height:13px;margin:0;color:inherit}
+.n3 #hdr .logo:is(:hover,:focus-visible) .hdr-home-label{text-decoration:underline;text-underline-offset:3px}
+.n3{
+  --reserve-float-edge:max(16px,env(safe-area-inset-right,0px));
+  --reserve-float-width:176px;
+  --reserve-float-bottom:calc(var(--connect-bar-height,74px) + var(--lift,0px) + 82px)
+}
+.final .n3{
+  --reserve-float-edge:72px;
+  --reserve-float-bottom:calc(var(--connect-bar-height,74px) + var(--lift,0px) + 24px)
+}
+.n3 .table-card{
+  position:fixed;z-index:54;inset:auto var(--reserve-float-edge) var(--reserve-float-bottom) auto;
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;
+  width:var(--reserve-float-width);min-height:48px;padding:6px 10px;border:1px solid var(--brass,var(--gold));border-radius:9px;
+  background:var(--action-bg);color:var(--on-cta,var(--on-photo));text-decoration:none;
+  font:600 16px/1.12 var(--f-b);transition:translate .2s,background-color .2s;
+  box-shadow:0 8px 24px -10px var(--ink)
+}
+.n3 .table-card .ico{width:20px;height:20px;color:var(--brass,var(--champagne))}
+.n3 .table-card:is(:hover,:focus-visible){translate:0 -3px;background:var(--action-hover)}
+.n3 .table-card:focus-visible{outline:2px solid var(--brass,var(--gold));outline-offset:3px}
+:root:is(.menu-open,.book-open,.chat-open,.rpx-open,.r3-open) .n3 .table-card,
+:root:has(dialog[open]) .n3 .table-card{visibility:hidden}
+:root:not(.final):has(#menuTab) body.n3:has(.table-card) .ends{bottom:calc(var(--reserve-float-bottom) + 62px)}
+@media(max-width:600px){
+  .n3,.final .n3{--reserve-float-edge:max(12px,env(safe-area-inset-right,0px));--reserve-float-width:96px}
+  .n3 .table-card{gap:5px;min-height:50px;padding:5px 6px;font-size:14px}
+  .n3 .table-card .ico{width:16px;height:16px}
+}
+@media print{.n3 .table-card{display:none}}
+@media(max-width:1099px){
+  .n3 #hdr.hd .logo:has(.hdr-home-label){top:calc((var(--r1,62px) - 58px) / 2)}
+  .n3 #hdr .logo .brand-mark{max-height:40px;object-fit:contain}
+  .n3 #hdr .hdr-home-label{font-size:12px}
+}
 
 @media (max-width:860px){
   .hdr-in{padding-inline:12px}
@@ -403,3 +447,24 @@ body .rpx[data-skin="noir"] :is(.rpx-brand,.rpx-hall-orn) img[src$="/rip/logo.we
   .hdr-linear .hdr-layout-options{inset-inline-end:0}
   .hdr-linear .bag i{inset-inline-end:8px}
 }
+
+/* Two destinations under one header item. */
+.hdr-offer-group{position:relative;color:var(--hi,var(--header-ink,var(--wine)))}
+.hdr-offer-group summary{
+  display:flex;align-items:center;gap:6px;min-height:44px;padding-inline:clamp(7px,.85vw,14px);
+  list-style:none;cursor:pointer;white-space:nowrap;font:400 clamp(16px,1.32vw,19.5px)/1.1 var(--f-d)
+}
+.hdr-offer-group summary::-webkit-details-marker{display:none}
+.hdr-offer-group summary:is(:hover,:focus-visible),.hdr-offer-group[open] summary{color:var(--hh,var(--action-bg))}
+.hdr-offer-group summary .hdr-offer-chevron{display:block;width:14px;height:14px;color:inherit}
+.hdr-offer-group[open] .hdr-offer-chevron{rotate:180deg}
+.hdr-offer-links{
+  position:absolute;z-index:2;inset:100% auto auto 0;display:grid;min-width:156px;padding:5px;
+  background:var(--bg-3);border:1px solid var(--brass,var(--gold));border-radius:8px;box-shadow:0 12px 28px var(--shadow)
+}
+#hdr :is(.platform-nav,.nav-half) .hdr-offer-links a{
+  display:flex;align-items:center;gap:7px;min-height:44px;padding:0 9px;border-radius:5px;
+  color:var(--text);font:600 15px/1.2 var(--f-b);text-decoration:none
+}
+#hdr .hdr-offer-links a::after{display:none}
+#hdr :is(.platform-nav,.nav-half) .hdr-offer-links a:is(:hover,:focus-visible,[aria-current]){background:var(--rose);color:var(--wine)}

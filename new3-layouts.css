@@ -593,10 +593,8 @@
 :root:not([data-dock="1"]) .connect-items li{flex:1 1 0;min-width:0;max-width:none;padding:0;border:0}
 :root:not([data-dock="1"]) .connect-items .connect-shortcut{box-sizing:border-box;width:100%;height:100%;min-height:40px;flex-direction:column;gap:4px;padding:0 2px;border:0;border-radius:0;background:none;color:inherit;font:500 14px/1.1 var(--f-b);white-space:nowrap;transition:color .2s,background-color .2s}
 :root:not([data-dock="1"]) .connect-items .connect-shortcut .connect-icon{width:23px;height:23px;color:var(--ci,var(--brass))}
-:root:not([data-dock="1"]) .connect-assist .connect-action .connect-icon{fill:var(--ci,var(--brass))}
 :root:not([data-dock="1"]) .connect-items .connect-shortcut:is(a,button):hover{background:color-mix(in srgb,currentColor 12%,transparent);color:inherit}
 :root:not([data-dock="1"]) .connect-items .connect-shortcut:focus-visible{outline:2px solid var(--spark);outline-offset:-3px}
-:root:not([data-dock="1"]) .connect-tip{right:0;left:auto;border-radius:12px 12px 3px}
 /* on ivory */
 :root:is([data-dock="4"],[data-dock="5"],[data-dock="6"],[data-dock="9"]) body.n3 .restaurant-connect{--ci:var(--action-bg);background:var(--bg-3);color:var(--brand-ink)}
 
@@ -761,8 +759,9 @@
   :root[data-dock="6"] body.n3 .restaurant-connect{height:calc(112px + var(--safe));box-shadow:0 -2px var(--brass)}
   :root[data-dock="6"] .connect-heading{position:absolute;inset:0 10px auto auto;display:flex;align-items:center;width:calc(50% - 70px);height:58px;color:var(--brand-ink);font:400 17.500px/1.15 var(--f-d)}
   :root[data-dock="6"] .connect-emblem{display:none}
-  :root[data-dock="6"] .connect-items{position:absolute;inset:58px 0 auto;display:grid;grid-template-columns:repeat(2,1.500fr) 128px repeat(3,1fr);height:54px}
-  :root[data-dock="6"] .connect-items li:nth-child(3){grid-column:4}
+  :root[data-dock="6"] .connect-items{position:absolute;inset:58px 0 auto;display:grid;grid-template-columns:minmax(0,1fr) 124px minmax(0,1fr);height:54px}
+  :root[data-dock="6"] .connect-near li:last-child{grid-column:3}
+  :root[data-dock="6"] .connect-items .connect-shortcut{font-size:clamp(10px,2.5vw,13px);padding-inline:0}
   :root[data-dock="6"] .connect-items .connect-shortcut span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   :root[data-dock="6"] #menuTab{left:calc(50% - 62px);bottom:var(--safe);width:124px;height:126px;padding-bottom:10px;font-size:17px}
   :root[data-dock="6"] #menuTab .menu-tab-dish{width:78px;height:78px}

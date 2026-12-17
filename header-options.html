@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Header options · Royal India Palace</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{display:grid;grid-template-rows:auto minmax(0,1fr);background:#101b33;color:#f6efe0;font:400 16px/1.3 system-ui,sans-serif}
+  .pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 18px}
+  .pick button{display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 16px 4px 8px;border:1px solid #52607f;border-radius:24px;background:none;color:inherit;font:inherit;cursor:pointer}
+  .pick button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#26365c;font-weight:700}
+  .pick button:hover{border-color:#f2a93b}
+  .pick button[aria-pressed="true"]{border-color:#f2a93b;background:#f2a93b;color:#101b33;font-weight:600}
+  .pick button[aria-pressed="true"] b{background:#101b33;color:#f6efe0}
+  .pick p{margin:0 0 0 auto;color:#cfd5e3}
+  iframe{display:block;width:100%;height:100%;border:0;background:#fffdf5}
+  :focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
+</style>
+</head>
+<body>
+<nav class="pick" aria-label="Header options">
+  <button type="button" data-head="1"><b>1</b>Grand hotel</button>
+  <button type="button" data-head="2"><b>2</b>Crest in the middle (now)</button>
+  <button type="button" data-head="3"><b>3</b>Navy link band</button>
+  <button type="button" data-head="4"><b>4</b>Navy crown</button>
+  <button type="button" data-head="5"><b>5</b>Slim strip</button>
+  <p>Press 1 to 5 to switch</p>
+</nav>
+<iframe title="The website with this header"></iframe>
+<script>
+  const frame = document.querySelector('iframe'), buttons = [...document.querySelectorAll('[data-head]')];
+  const show = head => {
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.head === head)));
+    history.replaceState(null, '', '#' + head);
+    frame.contentWindow.location.replace('index.html?header=' + head);
+  };
+  buttons.forEach(button => button.addEventListener('click', () => show(button.dataset.head)));
+  addEventListener('keydown', event => { if (/^[1-5]$/.test(event.key)) show(event.key); });
+  show(/^#[1-5]$/.test(location.hash) ? location.hash.slice(1) : '2');
+</script>
+</body>
+</html>

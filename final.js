@@ -234,21 +234,22 @@ window.final = (() => {
   }
 
   /* ---------- what to ask, and what to mention ----------
-     `ask` is sent as it stands, and `quick` are the two in the ask bar. `say` adds words to the message being written. `is` ticks a point off once the
-     message covers it. Each example is tested against the assistants in tests/final-looks.test.cjs. */
+     `ask` is sent as it stands, and `quick` are the two in the ask bar. `say` is a point to start from: [name, the words shown, what ticks it off, the line
+     a tap sends]. With words already in the box, the tap adds its own to them and sends both. Each line is tested against the assistants in
+     tests/final.test.cjs. */
   const PEOPLE = /\b(?:for|of|we(?:’|')?re|are|party of)\s+(?:\d+|two|three|four|five|six|seven|eight|nine|ten|twelve)\b|\b\d+\s*(?:people|guests|adults|kids|of us)\b/i;
   const DAY = /\b(?:today|tonight|tomorrow|this weekend|next week|mon|tues?|wed(?:nes)?|thur?s?|fri|sat(?:ur)?|sun)(?:day)?\b|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b\d{1,2}\/\d{1,2}\b/i;
   const TIME = /\b\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m|p\.m)\b|\bnoon\b/i, MONEY = /\$\s*\d+|\bbudget\b/i;
   const GUIDE = {
     order: { label: 'Order food', hint: 'Dinner for 4, mild, no nuts', quick: ['Dinner for 4', 'Show all combos'], ask: ['Dinner for 4', 'Show all combos', 'Something vegetarian'],
-      say: [['How many are eating', 'for 4 people', PEOPLE], ['How spicy', 'mild', /\b(?:mild|medium|hot|spicy|no spice)\b/i], ['Allergies', 'no nuts', /\ballerg|\bno (?:nuts?|dairy|egg|gluten)|(?:nut|dairy|gluten)[- ]free/i], ['Your budget', 'under $60', MONEY]] },
+      say: [['How many are eating', 'for 4 people', PEOPLE, 'Dinner for 4 people'], ['How spicy', 'mild', /\b(?:mild|medium|hot|spicy|no spice)\b/i, 'Something mild'], ['Allergies', 'no nuts', /\ballerg|\bno (?:nuts?|dairy|egg|gluten)|(?:nut|dairy|gluten)[- ]free/i, 'No nuts, please'], ['Your budget', 'under $60', MONEY, 'Dinner under $60']] },
     table: { label: 'Book a table', hint: 'Table for 4 tonight at 7 PM', quick: ['Table for 2 tonight', 'Are you open?'], ask: ['Table for 4 tonight at 7 PM', 'Are you open on Christmas?', 'Are you open now?'],
-      say: [['How many people', 'for 4 people', PEOPLE], ['Which day', 'tonight', DAY], ['What time', 'at 7 PM', TIME]] },
+      say: [['How many people', 'for 4 people', PEOPLE, 'Table for 4 people'], ['Which day', 'tonight', DAY, 'Reserve a table for tonight'], ['What time', 'at 7 PM', TIME, 'Reserve a table at 7 PM']] },
     event: { label: 'Plan an event', hint: 'Wedding for 150 guests in June', quick: ['Show me the halls', 'Catering for 40'], ask: ['Show me the halls', 'Wedding for 150 guests in June', 'Catering for 40 people'],
-      say: [['The occasion', 'a birthday', /\b(?:wedding|birthday|anniversary|engagement|shower|party|corporate|office|reception|sweet 16|graduation|catering)\b/i], ['Number of guests', 'for 80 guests', PEOPLE], ['The date', 'in June', DAY], ['Your budget', 'around $3,000', MONEY]] },
+      say: [['The occasion', 'a birthday', /\b(?:wedding|birthday|anniversary|engagement|shower|party|corporate|office|reception|sweet 16|graduation|catering)\b/i, 'Plan a birthday party'], ['Number of guests', 'for 80 guests', PEOPLE, 'A hall for 80 guests'], ['The date', 'in June', DAY, 'A birthday party in June'], ['Your budget', 'around $3,000', MONEY, 'A party with a $3,000 budget']] },
     offers: { label: 'Offers & gifts', hint: 'Best offer for 4 people', quick: ['See the $100 tables', '$100 gift card'], ask: ['See the $100 tables', 'How do rewards work?', '$100 gift card'],
-      say: [['How many are eating', 'for 4 people', PEOPLE], ['Gift card amount', '$100 gift card', /\$\s*\d+/]] },
-    visit: { label: 'Visit us', hint: 'Are you open on Sunday?', quick: ['Opening hours', 'How do I get there?'], ask: ['How do I get there?', 'Opening hours', 'Talk to someone'], say: [['Which day', 'on Sunday', DAY]] }
+      say: [['How many are eating', 'for 4 people', PEOPLE, 'Best offer for 4 people'], ['Gift card amount', '$100 gift card', /\$\s*\d+/, '$100 gift card']] },
+    visit: { label: 'Visit us', hint: 'Are you open on Sunday?', quick: ['Opening hours', 'How do I get there?'], ask: ['How do I get there?', 'Opening hours', 'Talk to someone'], say: [['Which day', 'on Sunday', DAY, 'Are you open on Sunday?']] }
   };
   const VIEWS = { reservations: 'table', menu: 'order', bag: 'order', celebrate: 'event', 'my-events': 'event', offers: 'offers', rewards: 'offers', 'gift-cards': 'offers', ...Object.fromEntries(SERVICES.map(id => [id, 'event'])) };
   const pageTopic = onHome ? 'order' : VIEWS[view] || 'visit';
@@ -256,13 +257,13 @@ window.final = (() => {
   // The inside of a guide: subjects, questions to tap, and points to mention
   const guideHTML = (id, tabs) => { const now = GUIDE[id]; return `<div class="g3-in">${tabs.length ? `<div class="g3-tabs" role="group" aria-label="Choose a subject">${tabs.map(key => `<button type="button" data-topic="${key}" aria-pressed="${key === id}">${e(GUIDE[key].label)}</button>`).join('')}</div>` : ''}
         <p>Tap a question to send it</p><div class="g3-asks">${now.ask.map(text => `<button type="button" data-g3-ask="${e(text)}">${e(text)}</button>`).join('')}</div>
-        <p>Or write your own, and mention</p><ul class="g3-say">${now.say.map(([name, words], index) => `<li><button type="button" data-g3-say="${index}"><i aria-hidden="true"></i><span>${e(name)}<small>“${e(words)}”</small></span></button></li>`).join('')}</ul></div>`; };
+        <p>Or start with one of these</p><ul class="g3-say">${now.say.map(([name, words], index) => `<li><button type="button" data-g3-say="${index}"><i aria-hidden="true"></i><span>${e(name)}<small>“${e(words)}”</small></span></button></li>`).join('')}</ul></div>`; };
   const tickOff = (box, id, text) => $$('.g3-say button', box).forEach((button, index) => { const on = GUIDE[id].say[index][2].test(text); button.classList.toggle('is-said', on); button.title = on ? 'Mentioned' : ''; });
-  function addWords(id, index, input) {
-    const [, words, is] = GUIDE[id].say[index];
-    if (!is.test(input.value)) input.value = (input.value.trim() + ' ' + words).trim();
-    input.focus({ preventScroll: true });
-  }
+  // The line a tap on a point sends
+  const lineFor = (id, index, written) => {
+    const [, words, is, line] = GUIDE[id].say[index], sofar = written.trim();
+    return !sofar ? line : is.test(sofar) ? sofar : `${sofar.replace(/[.,!?]+$/, '')}, ${words}`;
+  };
   function guide(viewBox) {
     const form = $('.sx-say', viewBox), input = form && $('input', form);
     if (!form || $('.g3', viewBox)) return;
@@ -285,7 +286,7 @@ window.final = (() => {
       const { topic: next, g3Ask, g3Say } = button.dataset;
       if (next) { topic = next; paint(); $(`[data-topic="${next}"]`, box)?.focus({ preventScroll: true }); }
       else if (g3Ask) { input.value = g3Ask; form.requestSubmit(); }
-      else if (g3Say) { addWords(id(), g3Say, input); tick(); }
+      else if (g3Say) { input.value = lineFor(id(), g3Say, input.value); form.requestSubmit(); }
       else fold(!box.classList.contains('is-open'));
     });
     input.addEventListener('input', tick);
@@ -309,6 +310,295 @@ window.final = (() => {
   const aboutText = text => /\btable for\b|\breserv(?:e|ation)|\b(?:book|get|need|want) (?:a |us |me )*table\b/i.test(text) ? 'table'
     : /\b(?:wedding|reception|banquet|ballroom|catering|caterer|halls?|engagement|sweet 16|graduation|corporate|event|party for|birthday (?:party|for))\b/i.test(text) ? 'event'
     : /\bgift cards?\b|\brewards?\b/i.test(text) ? 'offers' : /\b(?:are you open|opening hours|directions?|get there|parking|address|careers?|jobs?)\b/i.test(text) ? 'visit' : '';
+  /* Where a line goes when it is about looking, not ordering. The menu understands a few exact phrases, so a looser one is put into its words.
+     A line about food for people ("dinner for 4") is not here: that is an order, and MenuAssist takes it. */
+  const menuTarget = text => {
+    const words = text.trim().toLowerCase().replace(/[.!?,]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (/\b(?:wedding|event|party|catering|banquet|hall|ballroom|table for|reserv)/.test(words)) return '';
+    if (/\bsignatures?\b|known for/.test(words)) return 'signatures';
+    if (/\bcombos?\b|sharing tables?|meal deals?/.test(words)) return 'show all combos';
+    if (/\bvegetarian\b/.test(words) && /^(?:something|show|see|find|browse|any|only|vegetarian|i want|do you have)/.test(words)) return 'something vegetarian';
+    if (/\bmild\b/.test(words) && /^(?:something|show|see)/.test(words)) return 'something mild';
+    if (/^(?:(?:open|show|see|view|browse|explore|take|bring|let me see|can i see|i want to see)\b.*)?\b(?:the |your |full |regular |whole )*menu\b/.test(words) && words.split(' ').length <= 8) return 'menu';
+    return /^(?:show|find|browse) /.test(words) ? words : '';
+  };
+  const SECTIONS = [[/\b(?:halls?|ballroom|banquets?|rooms?|private dining)\b/i, 'rooms'], [/\b\$?100 tables?|combo meals?|garden table|tandoor table/i, 'combo-meals'],
+    [/\bgift cards?\b/i, 'palace-gift-cards'], [/\brewards?\b/i, 'palace-rewards'], [/\boffers?\b|\bevents\b|what.s coming up/i, 'upcoming'], [/\bgallery|photos?\b/i, 'palace-gallery'], [/\breviews?\b/i, 'reviews']];
+  // Only a request to look scrolls; a question is answered in the conversation
+  function jumpTo(text) {
+    if (!/^(?:show|see|view|take me|go to|open|bring up|where)\b/i.test(text.trim())) return false;
+    const id = SECTIONS.find(([is]) => is.test(text))?.[1], target = id && document.getElementById(id);
+    if (!target || target.hidden) return false;
+    goTo(target);
+    history.replaceState(null, '', '#' + id);
+    return true;
+  }
+  /* ---------- the page follows the conversation ----------
+     Whatever the guest is talking about is what stands behind the chat. Food brings up the menu, and the menu turns to the
+     dishes being discussed. Catering, banquets, the ballroom and décor open on their own page with their own agent, a table
+     opens Reservations, and the rest goes to its section of the homepage or to its page. The chat stays at the right, and
+     the guest's words go along. It works the same from the ask bar, a suggestion, or a message typed in the chat.
+
+     placeOf says where a line belongs: { menu } for the menu, { view, agent } for a page, or nothing to stay put. */
+  const CARRY = 'royal-india-final-carry';
+  const SHARING = /\b(?:garden|tandoor|chaat|indo-chinese|sharing|\$?100) tables?\b/i;
+  const CHECKOUT = /\b(?:check ?out|place (?:the |my )?order|(?:finish|see|review) my order|in my (?:order|bag)|pickup|pick up|delivery|deliver|that.s (?:all|everything)|remove|cancel|pay)\b/i;
+  const ABOUT = [[/\bgift cards?\b/i, 'gift-cards'], [/\brewards?\b|\bpoints\b/i, 'rewards'], [/\boffers?\b|\bdeals?\b|\bdiscounts?\b/i, 'offers'], [/what.s (?:coming up|on)\b|\bupcoming\b|\blive music\b/i, 'events'],
+    [/\b(?:careers?|jobs?|hiring|work (?:for|with) you)\b/i, 'careers'], [/\b(?:are you open|opening hours|your hours|what time do you (?:open|close)|directions?|get there|parking|address|where are you|talk to someone)\b/i, 'contact']];
+  // The same subject on the homepage
+  const SPOTS = { 'gift-cards': 'palace-gift-cards', rewards: 'palace-rewards', offers: 'combo-meals', events: 'upcoming' };
+  function placeOf(text, from, lean) {
+    if (from === 'agent') { // "wedding" is an answer to an event agent; another service asked for by name is a new subject
+      const asked = /^\W*(?:\w+\W+)?(?:catering|banquets?|ballroom|d[eé]cor)\W*$|\b(?:add|also|too|plus|need|want|book|plan|switch|go to|show me|what about|how about|next|move)\b/i.test(text);
+      const next = asked && (/\bcater/i.test(text) ? 'catering' : /\bd[eé]cor/i.test(text) ? 'decor' : /\bballroom/i.test(text) ? 'ballroom' : /\bbanquet/i.test(text) ? 'banquets' : '');
+      return next && next !== view ? { view: next, agent: true } : null;
+    }
+    const menu = menuTarget(text), about = aboutText(text), table = about === 'table' && !SHARING.test(text);
+    if (table) return { view: 'reservations' };
+    if (!menu && !SHARING.test(text)) {
+      const said = window.RestaurantConcierge?.create().reply(text) || {};
+      // On a service's own page, the facts of an event are for its agent unless another service is named
+      if ((said.handOver || about === 'event') && SERVICES.includes(view) && !onHome && !/\b(?:cater\w*|trays?|banquets?|halls?|ballroom|d[eé]cor\w*|flowers|mandap)\b/i.test(text)) return { view, agent: true };
+      if (said.handOver) return { view: said.handOver, agent: true };
+      if (about === 'event' || lean === 'event') return { view: /d[eé]cor|flowers|mandap/i.test(text) ? 'decor' : /cater|\btrays?\b/i.test(text) ? 'catering' : /ballroom|reception/i.test(text) ? 'ballroom' : 'banquets', agent: true };
+      const subject = from !== 'order' && ABOUT.find(([is]) => is.test(text));
+      if (subject) return { view: subject[1] };
+      if (from === 'order' && (CHECKOUT.test(text) || ABOUT.some(([is]) => is.test(text)))) return null;
+      if (lean === 'table') return { view: 'reservations' };
+      if (from !== 'order' && lean !== 'order' && !said.dishes && !said.feasts && !said.combos) return null;
+    }
+    return { menu: menu || (SHARING.test(text) || /\b(?:dinner|lunch|food|meal) (?:for|under)\b|\bfor (?:\d+|two|three|four|five|six|seven|eight|nine|ten)\b/i.test(text) ? 'show all combos' : 'menu') };
+  }
+
+  // In the menu the chat stands exactly over the details of a dish, beside the list
+  function dock() {
+    const top = bookOpen() ? $('#bookStage .book-toolbar')?.offsetHeight : 0; // its place once the menu has finished opening
+    if (top) { root.style.setProperty('--chat-top', top + 'px'); root.style.setProperty('--chat-col', ($('#bookStage .bk-info')?.offsetWidth || 0) + 'px'); }
+  }
+  const bookOpen = () => root.classList.contains('book-open');
+  const shown = (name, chat = $('#palaceChat')) => root.classList.contains('chat-open') && !$(`[data-view="${name}"]`, chat)?.hidden;
+  let passing = false; // this file's own messages are not looked at twice
+  // Says a line to one of the assistants, and opens the chat with it
+  function talk(text, who) {
+    const chat = $('#palaceChat'), book = window.RestaurantMenu, browse = book?.browseRequest;
+    const before = inBag();
+    passing = true;
+    // The shared chat would take "dinner for 4" as a wish to browse and close itself. The menu is already behind it.
+    if (browse) book.browseRequest = () => false;
+    try {
+      if (who === 'order') tap('data-order-ask', text);
+      else {
+        if (who === 'agent') { if (!shown('agent')) $('.chat-button', chat).click(); } else if (!shown('host')) tap('data-chat-site');
+        const form = $(`[data-view="${who}"] .sx-say`, chat);
+        if (form) { $('input', form).value = text; form.requestSubmit(); }
+      }
+      $(`[data-view="${who}"]`, chat)?.g3?.fold(false);
+    } finally { if (browse) book.browseRequest = browse; passing = false; }
+    showAdded(before);
+  }
+
+  /* The menu behind the chat */
+  function overMenu(target, text, who) {
+    const book = window.RestaurantMenu, talker = window.RestaurantChat;
+    if (bookOpen()) { turnMenu(target); talk(text, who); return; }
+    if (view === 'bag' || !book?.browseRequest) { talk(text, who); return; }
+    const { close } = talker, talking = root.classList.contains('chat-open');
+    talker.close = () => {}; // an open conversation stays open while the menu comes up behind it
+    let opened = false;
+    try { opened = book.browseRequest(target) || book.browseRequest('menu'); } finally { talker.close = close; }
+    if (!opened) { talk(text, who); return; }
+    if (talking) setTimeout(() => talk(text, who)); // not while the message is still being submitted
+    // The menu takes the keyboard as it opens, so the chat waits for that and then takes it back
+    let done = false;
+    const go = () => { if (done) return; done = true; removeEventListener('focusin', seen, true); if (talking) $('#chatPanel').focus({ preventScroll: true }); else talk(text, who); };
+    const seen = event => { if (event.target.closest?.('#bookStage')) setTimeout(go, 60); };
+    addEventListener('focusin', seen, true);
+    setTimeout(go, 950);
+  }
+  function turnMenu(target) {
+    const to = { 'show all combos': 'offers', signatures: 'signature' }[target] || (target === 'menu' ? '' : 'regular');
+    if (to) press(`#bookKitchens [data-kitchen="${to}"]:not([aria-selected="true"])`);
+    const [name, value] = { 'something vegetarian': ['diet', 'veg'], 'something mild': ['heat', '1'] }[target] || [];
+    const choice = name && $(`#bookStage input[name="filter-${name}"][value="${value}"]`);
+    if (choice && !choice.checked) { choice.checked = true; choice.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
+  // A dish ordered in the chat is shown in the menu as well
+  const showAdded = before => { if (bookOpen()) light((window.Restaurant?.bag || []).filter(line => line.dishId && line.quantity > (before.get(line.key) || 0)).map(line => line.dishId)); };
+  const press = (selector, from) => { const button = $(selector, from); button?.click(); return Boolean(button); };
+  // Turns the menu to what the assistant has just named, and lights those dishes up for a moment
+  const inBag = () => new Map((window.Restaurant?.bag || []).map(line => [line.key, line.quantity]));
+  function showNamed(items) {
+    if (!bookOpen()) return;
+    const ids = $$('[data-chat-dish]', items).map(button => button.dataset.chatDish);
+    if ($('[data-chat-feast],[data-chat-combo]', items) || items.matches('.is-meal')) { press('#bookKitchens [data-kitchen="offers"]:not([aria-selected="true"])'); return; }
+    light(ids);
+  }
+  function light(ids) {
+    const page = $('#bookMenuPage');
+    if (!ids.length || !bookOpen()) return;
+    const row = id => $(`[data-row-details="${CSS.escape(id)}"]`, page)?.closest('li,article');
+    const point = () => {
+      const rows = ids.map(row).filter(Boolean);
+      if (!rows.length) return;
+      const top = rows[0].getBoundingClientRect().top - page.getBoundingClientRect().top, cover = $('.mn-rail', page)?.offsetHeight || 0;
+      if (top < cover || top > page.clientHeight * .7) page.scrollTo({ top: page.scrollTop + top - cover - 24, behavior: still() ? 'instant' : 'smooth' });
+      $$('.is-named', page).forEach(old => old.classList.remove('is-named'));
+      rows.forEach(item => item.classList.add('is-named'));
+      setTimeout(() => rows.forEach(item => item.classList.remove('is-named')), 6000);
+    };
+    // A filter from an earlier question may be hiding the dish
+    const filters = $$('#bookStage input[name^="filter-"]:checked').filter(input => input.value);
+    if (!ids.some(row) && filters.length) filters.forEach(({ name }) => { const any = $(`#bookStage input[name="${name}"][value=""]`); any.checked = true; any.dispatchEvent(new Event('change', { bubbles: true })); });
+    if (ids.some(row)) point();
+    else if (press('#bookKitchens [data-kitchen="regular"]:not([aria-selected="true"])')) setTimeout(point, still() ? 60 : 900);
+  }
+
+  /* Goes where the line belongs. True when the line has been dealt with; otherwise the chat answers it where it is. */
+  function follow(text, from, lean) {
+    const to = placeOf(text, from, lean);
+    if (!to) return false;
+    const who = from === 'host' ? 'host' : 'order';
+    if (to.menu) {
+      if (from !== 'bar' && bookOpen()) { turnMenu(to.menu); return false; }
+      // "Menu" on its own is only a wish to see it
+      if (from === 'bar' && to.menu === 'menu' && !bookOpen() && /\bmenu\W*$/i.test(text) && window.RestaurantMenu?.browseRequest?.('menu')) return true;
+      overMenu(to.menu, text, who);
+      return true;
+    }
+    if (!onHome && to.view === view) { if (from !== 'bar') return false; talk(text, to.agent ? 'agent' : 'host'); return true; }
+    const spot = onHome && !bookOpen() && document.getElementById(SPOTS[to.view] || '');
+    if (spot && !spot.hidden && spot.offsetHeight) {
+      goTo(spot);
+      if (from !== 'bar') return false;
+      talk(text, 'host');
+      return true;
+    }
+    carry(to, text, from);
+    return true;
+  }
+  const goTo = target => scrollTo({ top: target.getBoundingClientRect().top + scrollY - ($('#hdr')?.offsetHeight || 0) - 8, behavior: still() ? 'instant' : 'smooth' });
+
+  /* ---------- one conversation across the pages ----------
+     A new subject opens its own page, but it is the same talk: everything said so far comes along, the guest's words are
+     the next line in it, and whoever answers there goes straight on from them, without a second welcome. */
+  const SERVICE_WORDS = { catering: 'catering', banquets: 'a hall', ballroom: 'the ballroom', decor: 'décor' };
+  const talkSoFar = box => { // what has been said in one view of the chat, oldest first
+    const log = box && $('.sx-log', box);
+    const all = log ? $$('.sx-line:not(.sx-typing)', log).map(line => [line.classList.contains('sx-guest-line') ? 1 : 0, line.textContent]) : [];
+    return all.some(([guest]) => guest) ? all.slice(-40) : [];
+  };
+  const store = kept => { try { sessionStorage.setItem(CARRY, JSON.stringify(kept)); return true; } catch { return false; } }; // private browsing: the chat starts afresh
+  function carry({ view: next, agent }, text, from, label) {
+    const box = from !== 'bar' && $(`#palaceChat [data-view="${from}"]`), log = box && $('.sx-log', box);
+    const kept = store({ view: next, agent, text, label, past: talkSoFar(box) });
+    const preview = new URLSearchParams(location.search).get('preview');
+    const leave = () => location.assign(`${PAGES}?view=${next}${preview ? '&preview=' + encodeURIComponent(preview) : ''}${agent && !kept ? '#service-chat' : ''}`);
+    if (!log) { leave(); return; }
+    log.append(lineOf(1, text));
+    log.scrollTo?.({ top: log.scrollHeight });
+    setTimeout(leave, still() ? 0 : 350);
+  }
+  const lineOf = (guest, words, css = '') => {
+    const line = document.createElement('p');
+    line.className = `sx-line sx-${guest ? 'guest' : 'agent'}-line ${css}`.trim();
+    line.textContent = words;
+    return line;
+  };
+  let brought = null; // what came along to this page
+  function take() {
+    try { brought = JSON.parse(sessionStorage.getItem(CARRY)); sessionStorage.removeItem(CARRY); } catch { brought = null; }
+    if (brought?.view !== (onHome ? 'home' : view)) brought = null;
+    return brought;
+  }
+  // "Let’s add a hall to your birthday for 150 guests on December 26."
+  function nextLead(id) {
+    const plan = window.Restaurant?.read('event-plan', null) || {}, R = window.Restaurant;
+    const day = /^\d{4}-\d{2}-\d{2}$/.test(plan.date || '') && new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric' }).format(new Date(plan.date + 'T12:00:00Z'));
+    const event = { 'Baby or bridal shower': 'shower', Other: 'celebration' }[plan.occasion] || plan.occasion?.toLowerCase() || (plan.guests || day ? 'event' : '');
+    const about = event && [`your ${event}`, plan.guests && `for ${plan.guests} guests`, day && `on ${day}`].filter(Boolean).join(' ');
+    const chosen = R?.data.servicePlans?.[id]?.some(item => item.id === plan.picks?.[id]), name = SERVICE_WORDS[id];
+    if (id === 'banquets' && plan.hall && !chosen) return `${plan.hall} is set${about ? ` for ${about}` : ''}.`;
+    return chosen ? `Here’s ${name}${about ? ` for ${about}` : ''} again.` : `Let’s ${about ? `add ${name} to ${about}` : `plan ${name}`}.`;
+  }
+  /* A service page starts its own agent as soon as it is drawn, so the talk has to be in place before that.
+     final-reserve.js calls this between the two. */
+  function continueChat() {
+    const talker = window.RestaurantChat;
+    if (!talker || onHome || !SERVICES.includes(view)) return;
+    const { attach } = talker;
+    talker.attach = (id, options) => {
+      if (!take()?.agent) return attach(id, options);
+      const { text, label, past } = brought, chat = $('#palaceChat');
+      // A service chosen by name gives the agent no fact to work with, so it answers with what it adds to the plan
+      const questions = window.RestaurantServices?.info?.[id]?.questions, answer = ['', nextLead(id), { test: said => said === text }];
+      if (past.length || label) label ? questions?.unshift(answer) : questions?.push(answer);
+      spoken = true;
+      const planner = attach(id, options), log = $('[data-view="agent"] .sx-log', chat);
+      if (past.length) { chat.classList.add('is-carried'); log?.append(...past.map(([guest, words]) => lineOf(guest, words, 'is-past'))); }
+      planner.hear(text);
+      talker.open(id);
+      if (log) log.scrollTop = log.scrollHeight;
+      return planner;
+    };
+  }
+  function arrive(chat) {
+    const kept = brought ? null : take();
+    if (!kept || kept.agent) return;
+    spoken = true;
+    if (kept.past.length) chat.classList.add('is-carried');
+    if (kept.text) document.dispatchEvent(new CustomEvent('final:said', { detail: kept.text }));
+    if (kept.text) talk(kept.text, 'host'); else tap('data-chat-site');
+    const log = $('[data-view="host"] .sx-log', chat);
+    // Already talking, so no welcome in the middle
+    if (log && kept.past.length) new MutationObserver((list, watch) => { const line = log.lastElementChild; if (/^Welcome to the Palace\. /.test(line?.textContent)) { line.textContent = line.textContent.replace(/^Welcome to the Palace\. /, ''); watch.disconnect(); } }).observe(log, { childList: true });
+    log?.prepend(...kept.past.map(([guest, words]) => lineOf(guest, words, 'is-past')));
+    if (log) log.scrollTop = log.scrollHeight;
+  }
+  /* The same when the guest uses the page itself: another tab, the header or a button, while the chat is open beside it.
+     On a phone the chat covers the page, so there a link shows the page. The bag and the booking page stand on their own. */
+  function carryLink(link, event) {
+    if (event.type !== 'click' || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
+    if (narrow.matches || !root.classList.contains('chat-open') || bookOpen()) return;
+    const url = new URL(link.href, location.href), file = url.pathname.split('/').pop(), chat = $('#palaceChat');
+    if (url.host !== location.host || !['', HOME, PAGES].includes(file)) return;
+    const next = file === PAGES ? url.searchParams.get('view') || 'locations' : 'home';
+    if (next === (onHome ? 'home' : view) || ['bag', 'celebrate', 'my-events', 'menu'].includes(next)) return;
+    const past = talkSoFar($('.chat-view:not([hidden])', chat));
+    if (!past.length) return;
+    const agent = SERVICES.includes(next), name = agent ? window.RestaurantPlanner?.AGENTS[next].label : '';
+    if (store({ view: next, agent, text: name, label: agent, past })) url.hash === '#planner' && (link.href = link.href.replace(/#planner$/, ''));
+  }
+
+  // Every message in the chat passes here first
+  function followChat(chat) {
+    const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
+    const said = (event, text, name) => {
+      if (passing || !text) return false;
+      document.dispatchEvent(new CustomEvent('final:said', { detail: text }));
+      const before = inBag();
+      if (!follow(text, name)) { if (name === 'order') setTimeout(() => showAdded(before)); return false; }
+      stop(event);
+      return true;
+    };
+    addEventListener('submit', event => {
+      const form = event.target, box = form.matches?.('.sx-say') && form.closest('#palaceChat [data-view]');
+      if (!box) return;
+      const input = $('input', form);
+      if (said(event, input.value.trim(), box.dataset.view)) { input.value = ''; box.g3?.fold(false); }
+    }, true);
+    addEventListener('click', event => {
+      const button = event.target.closest?.('#palaceChat [data-chat-say]');
+      if (button) { said(event, button.dataset.chatSay, button.closest('[data-view]')?.dataset.view); return; }
+      // A service named in the chat opens its page too
+      const link = event.target.closest?.('#palaceChat [data-view] a[data-chat]');
+      if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && SERVICES.includes(link.dataset.chat) && link.dataset.chat !== view) { stop(event); carry({ view: link.dataset.chat, agent: true }, link.textContent.trim(), link.closest('[data-view]').dataset.view, true); }
+    }, true);
+    new MutationObserver(list => list.forEach(({ addedNodes }) => addedNodes.forEach(node => { if (node.matches?.('.chat-items')) showNamed(node); }))).observe($('.chat-panel', chat), { childList: true, subtree: true });
+    new MutationObserver(dock).observe(root, { attributes: true, attributeFilter: ['class'] });
+    const bar = $('#bookStage .book-toolbar');
+    if (bar && 'ResizeObserver' in window) new ResizeObserver(dock).observe(bar);
+    arrive(chat);
+  }
   function askBar() {
     const chat = $('#palaceChat'), bar = $('#ask3');
     if (!chat || !bar) { bar?.remove(); return; }
@@ -328,13 +618,8 @@ window.final = (() => {
       bar.classList.remove('is-open');
       input.blur();
       document.dispatchEvent(new CustomEvent('final:said', { detail: text }));
-      if (id === 'order') { tap('data-order-ask', text); $('[data-view="order"]', chat)?.g3?.fold(false); return; }
-      const own = id === 'event' && SERVICES.includes(view);
-      if (own) $('.chat-button', chat).click(); else tap('data-chat-site');
-      const form = $(`[data-view="${own ? 'agent' : 'host'}"] .sx-say`, chat);
-      if (!form) return;
-      $('input', form).value = text;
-      form.requestSubmit();
+      if (follow(text, 'bar', id) || onHome && jumpTo(text)) return;
+      talk(text, id === 'order' ? 'order' : id === 'event' && SERVICES.includes(view) ? 'agent' : 'host');
     }
     function paint() {
       const id = picked || subject;
@@ -391,7 +676,7 @@ window.final = (() => {
       const { topic: next, g3Ask, g3Say } = button.dataset;
       if (next) { picked = next; paint(); $(`[data-topic="${next}"]`, tray).focus({ preventScroll: true }); }
       else if (g3Ask) send(g3Ask);
-      else if (g3Say) { addWords(picked || subject, g3Say, input); settle(); }
+      else if (g3Say) send(lineFor(picked || subject, g3Say, input.value));
       else if (button.classList.contains('ask3-tap')) { // a phone goes straight to the conversation
         if (pageTopic !== 'order') topic = pageTopic;
         $('.chat-button', chat).click();
@@ -465,6 +750,7 @@ window.final = (() => {
     if (chat) {
       const add = () => ['host', 'order'].forEach(name => { const box = $(`[data-view="${name}"]`, chat); if (box?.childElementCount) guide(box); });
       new MutationObserver(add).observe($('.chat-panel', chat), { childList: true, subtree: true });
+      followChat(chat);
     }
 
     /* Links between the pages stay inside this design */
@@ -475,7 +761,7 @@ window.final = (() => {
       else return '';
       return url.href;
     };
-    const keep = event => { const link = event.target.closest?.('a[href]'), to = !event.defaultPrevented && link && swap(link.href); if (to) link.href = to; };
+    const keep = event => { const link = event.target.closest?.('a[href]'), to = !event.defaultPrevented && link && swap(link.href); if (to) link.href = to; if (link && !event.defaultPrevented) carryLink(link, event); };
     ['click', 'auxclick'].forEach(type => addEventListener(type, keep));
     window.navigation?.addEventListener('navigate', event => {
       const to = event.cancelable && !event.hashChange && !event.formData && swap(event.destination.url);
@@ -485,5 +771,5 @@ window.final = (() => {
   // After every deferred script has run
   addEventListener('DOMContentLoaded', () => setTimeout(connect));
 
-  return { rail, wear, LOOKS, GUIDE, subjectOf, aboutText };
+  return { rail, wear, LOOKS, GUIDE, subjectOf, aboutText, placeOf, continueChat };
 })();

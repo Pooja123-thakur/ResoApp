@@ -1,0 +1,102 @@
+/* Header arrangements 2 to 5, for laptops and desktops. The site wears number 2. Number 1 is in final-layouts.css.
+   The others are only for trying: header-options.html, or ?header=4 in the address.
+   Every arrangement holds the same items: Menu, Home, the logo, location, hours, Order online, Sign In / Join, the eight
+   links, the bag and Reserve a table. */
+@media(min-width:1100px){
+  :root.final #hdr.hd[data-head] .hdr-in{gap:0;max-width:none;padding:0;background:none}
+  :root.final #hdr.hd[data-head] :is(.burger,.hd-home){--hi:var(--brand-ink);align-self:stretch;justify-self:start;flex-direction:row;width:auto;height:auto;min-height:44px;padding:0 13px;background:none;box-shadow:none;color:var(--brand-ink);font-size:16px}
+  :root.final #hdr.hd[data-head] .burger:hover{color:var(--action-bg)}
+  :root.final #hdr.hd[data-head] .hdr-in:has(.hd-home) .burger{align-self:stretch;height:auto}
+  :root.final #hdr.hd[data-head] .hd-home{grid-area:home;background:var(--tab);color:var(--wine-2)!important}
+  :root.final #hdr.hd[data-head] .logo{margin:0}
+  :root.final #hdr.hd[data-head] .hdr-account{margin:0}
+  :root.final #hdr.hd[data-head] .bag{flex-direction:row;width:auto;min-height:44px;padding:0 13px;border:0}
+  :root.final #hdr.hd[data-head] .bag i{position:static}
+  :root.final #hdr.hd[data-head] .hdr-reserve{flex-direction:row;gap:9px;width:auto;padding:0 22px}
+  :root.final #hdr.hd[data-head] .hdr-reserve .ico{width:21px;height:21px}
+  :root.final #hdr.hd[data-head] .platform-nav{margin:0;border:0}
+
+  /* 2 · Crest in the middle, the one the site wears. Everything practical is in a slim navy strip. Under it the crest
+     stands alone, with four links on each side, evenly spaced. */
+  :root.final #hdr.hd[data-head="2"] .hdr-in{max-width:none;width:100%;margin-inline:0;--ha:var(--brass);--edge2:clamp(16px,2.4vw,40px);grid-template:"menu home place . order sign bag res" 44px "nav nav nav nav nav nav nav nav" 92px/auto auto auto 1fr auto auto auto auto;background:linear-gradient(var(--wine-2),var(--wine-2)) 0 0/100% 44px no-repeat}
+  :root.final #hdr.hd[data-head="2"] :is(.burger,.hd-home,.hdr-loc,.rp-status,.hdr-order,.hdr-signin,.bag){--hi:#f6efe0;--hs:#f6efe0;color:#f6efe0;font-size:15.500px}
+  :root.final #hdr.hd[data-head="2"] :is(.burger,.hd-home,.hdr-loc,.hdr-order,.hdr-signin,.bag):hover{color:var(--spark)}
+  :root.final #hdr.hd[data-head="2"] :is(.burger,.hd-home,.hdr-order,.hdr-signin,.bag){padding-inline:14px}
+  :root.final #hdr.hd[data-head="2"] .burger{padding-left:var(--edge2)}
+  :root.final #hdr.hd[data-head="2"] .hd-home{padding-inline:16px 18px}
+  :root.final #hdr.hd[data-head="2"] .hd-home svg{width:21px;height:21px}
+  :root.final #hdr.hd[data-head="2"] .hd-home~.hd-place{background:none}
+  :root.final #hdr.hd[data-head="2"] :is(.burger,.hdr-order,.hdr-signin,.bag) .ico{width:19px;height:19px}
+  :root.final #hdr.hd[data-head="2"] .hd-place{position:static;display:flex;flex-direction:row;align-items:center;gap:0;grid-area:place;min-height:44px;margin-left:10px;padding:0;background:linear-gradient(color-mix(in srgb,var(--brass) 55%,transparent),color-mix(in srgb,var(--brass) 55%,transparent)) 0 50%/1px 18px no-repeat}
+  :root.final #hdr.hd[data-head="2"] .hd-place .hdr-loc{position:relative;min-height:44px;padding:0 10px 0 22px;gap:8px;font-weight:600}
+  :root.final #hdr.hd[data-head="2"] .hd-place .hdr-loc .ico{position:static;width:19px;height:19px;translate:none}
+  :root.final #hdr.hd[data-head="2"] .hd-place .hdr-loc::after{content:none}
+  :root.final #hdr.hd[data-head="2"] .hd-place .rp-status{gap:7px;padding:0 4px;font-size:15px}
+  :root.final #hdr.hd[data-head="2"] .hdr-account .account-menu{--hs:var(--text);--hi:var(--brand-ink)}
+  :root.final #hdr.hd[data-head="2"] .hdr-reserve{align-self:stretch;min-height:44px;margin-left:10px;padding:0 var(--edge2) 0 24px;font-size:16px}
+  :root.final #hdr.hd[data-head="2"] .logo{grid-area:nav;justify-self:center;align-self:center;z-index:1}
+  :root.final #hdr.hd[data-head="2"] .logo img{width:142px}
+  :root.final #hdr.hd[data-head="2"] .platform-nav{display:grid;grid-template-columns:1fr 210px 1fr;align-self:stretch;justify-self:center;width:100%;max-width:1400px;padding:0 clamp(12px,2vw,32px)}
+  :root.final #hdr.hd[data-head="2"] .nav-half{display:flex;align-items:center;justify-content:space-evenly}
+  :root.final #hdr.hd[data-head="2"] .nav-half:last-child{grid-column:3}
+  :root.final #hdr.hd[data-head="2"] .platform-nav :is(a,button){font-size:clamp(17.500px,1.400vw,20.500px)}
+
+  /* 3 · Navy link band: the house above, every place to go on one strong line below */
+  :root.final #hdr.hd[data-head="3"] .hdr-in{grid-template:"logo loc status . order sign bag res" 72px "nav nav nav nav nav nav nav nav" 50px/auto auto auto 1fr auto auto auto auto}
+  :root.final #hdr.hd[data-head="3"] .logo{margin:0 clamp(14px,2vw,30px) 0 clamp(16px,2.4vw,40px)}
+  :root.final #hdr.hd[data-head="3"] .logo img{width:112px}
+  :root.final #hdr.hd[data-head="3"] :is(.burger,.hd-home){--hi:#f6efe0;position:relative;z-index:1;grid-area:2/1/3/-1;color:#f6efe0}
+  :root.final #hdr.hd[data-head="3"] :is(.burger,.hd-home):hover{color:var(--spark)}
+  :root.final #hdr.hd[data-head="3"] .burger{width:124px;justify-content:flex-start;padding-left:clamp(16px,2.4vw,40px)}
+  :root.final #hdr.hd[data-head="3"] .hd-home{width:96px;margin-left:124px}
+  :root.final #hdr.hd[data-head="3"] .platform-nav{--hi:#f6efe0;--hh:var(--spark);--mark:var(--spark);justify-content:space-evenly;padding:0 clamp(8px,1.4vw,24px) 0 224px;background:linear-gradient(90deg,transparent 220px,color-mix(in srgb,var(--brass) 50%,transparent) 220px 221px,transparent 221px),var(--wine-2)}
+
+  /* 4 · Navy crown: a navy bar with the gold logo at its center, and the links in one even line under it */
+  :root.final #hdr.hd[data-head="4"] .hdr-in{--hs:#f6efe0;--hi:#f6efe0;--ha:var(--brass);--hh:var(--spark);grid-template:"menu home loc status . order sign bag res" 72px "nav nav nav nav nav nav nav nav nav" 48px/auto auto auto auto 1fr auto auto auto auto;background:linear-gradient(var(--wine-2),var(--wine-2)) 0 0/100% 72px no-repeat}
+  :root.final #hdr.hd[data-head="4"] :is(.burger,.hd-home){--hi:#f6efe0;color:#f6efe0}
+  :root.final #hdr.hd[data-head="4"] :is(.burger,.hd-home):hover{color:var(--spark)}
+  :root.final #hdr.hd[data-head="4"] .burger{padding-left:clamp(16px,2.4vw,40px)}
+  :root.final #hdr.hd[data-head="4"] .logo{--brand-mark-ink:url(#header-gold);position:absolute;left:50%;top:36px;translate:-50% -50%}
+  :root.final #hdr.hd[data-head="4"] .logo img{width:116px}
+  :root.final #hdr.hd[data-head="4"] .account-menu{--hs:var(--text);--hi:var(--brand-ink)}
+  :root.final #hdr.hd[data-head="4"] .platform-nav{--hi:var(--brand-ink);--hh:var(--action-bg);justify-content:space-between;width:100%;max-width:1180px;justify-self:center;padding:0 24px}
+
+  /* 5 · Slim strip: the practical things in a slim navy strip, then one clean line from the logo to the table */
+  :root.final #hdr.hd[data-head="5"] .hdr-in{--ha:var(--brass);grid-template:"menu home loc status . order sign" 44px "main main main main main main main" 76px/auto auto auto auto 1fr auto auto;background:linear-gradient(var(--wine-2),var(--wine-2)) 0 0/100% 44px no-repeat}
+  :root.final #hdr.hd[data-head="5"] :is(.burger,.hd-home,.hdr-loc,.rp-status,.hdr-order,.hdr-signin){--hi:#f6efe0;--hs:#f6efe0;color:#f6efe0;font-size:15.500px}
+  :root.final #hdr.hd[data-head="5"] :is(.burger,.hd-home,.hdr-loc,.hdr-order,.hdr-signin):hover{color:var(--spark)}
+  :root.final #hdr.hd[data-head="5"] .burger{padding-left:clamp(16px,2.4vw,40px)}
+  :root.final #hdr.hd[data-head="5"] .hdr-signin{padding-right:clamp(16px,2.4vw,40px)}
+  :root.final #hdr.hd[data-head="5"] .logo{grid-area:main;justify-self:start;margin-left:clamp(16px,2.4vw,40px)}
+  :root.final #hdr.hd[data-head="5"] .logo img{width:124px}
+  :root.final #hdr.hd[data-head="5"] .platform-nav{grid-area:main;justify-content:space-evenly;padding:0 306px 0 clamp(148px,13.6vw,200px)}
+  :root.final #hdr.hd[data-head="5"] .bag{--ha:var(--gold);grid-area:main;justify-self:end;margin-right:18px;z-index:1}
+  :root.final #hdr.hd[data-head="5"] .hdr-reserve{grid-area:main;justify-self:end;width:184px;padding:0}
+}
+/* Laptops */
+@media(min-width:1100px) and (max-width:1439px){
+  :root.final #hdr.hd[data-head="4"] :is(.burger,.hd-home,.bag,.hdr-loc,.hdr-order,.hdr-signin){padding-inline:8px;font-size:15px;gap:6px}
+  :root.final #hdr.hd[data-head="4"] .burger{padding-left:16px}
+  :root.final #hdr.hd[data-head="4"] .hdr-order-more{display:none}
+  :root.final #hdr.hd[data-head="4"] .rp-status{padding-inline:6px;font-size:15px}
+  :root.final #hdr.hd[data-head="4"] .hdr-reserve{padding:0 14px;font-size:15.500px}
+  :root.final #hdr.hd[data-head="4"] .logo img{width:100px}
+  :root.final #hdr.hd[data-head="5"] .logo img{width:104px}
+  :root.final #hdr.hd[data-head="5"] .platform-nav{padding:0 262px 0 124px}
+  :root.final #hdr.hd[data-head="5"] .hdr-reserve{width:158px}:root.final #hdr.hd[data-head="5"] .bag{margin-right:4px;padding-inline:8px}
+}
+@media(min-width:1100px) and (max-width:1219px){
+  :root.final #hdr.hd[data-head="4"] :is(.burger,.hd-home,.bag,.hdr-loc,.hdr-order,.hdr-signin){padding-inline:6px}
+  :root.final #hdr.hd[data-head="4"] .burger{padding-left:16px}
+  :root.final #hdr.hd[data-head="4"] .hdr-reserve .ico{display:none}
+}
+/* Number 2 on a laptop: the dot says open or closed, beside the hours */
+@media(min-width:1100px) and (max-width:1319px){
+  :root.final #hdr.hd[data-head="2"] .hd-place .rp-status strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  :root.final #hdr.hd[data-head="2"] :is(.burger,.hd-home,.hdr-order,.hdr-signin,.bag){padding-inline:10px}
+  :root.final #hdr.hd[data-head="2"] .burger{padding-left:16px}
+  :root.final #hdr.hd[data-head="2"] .hdr-reserve{margin-left:6px;padding:0 18px}
+  :root.final #hdr.hd[data-head="2"] .logo img{width:128px}
+  :root.final #hdr.hd[data-head="2"] .platform-nav{grid-template-columns:1fr 164px 1fr;padding:0 10px}
+  :root.final #hdr.hd[data-head="2"] .platform-nav :is(a,button){font-size:17px}
+}

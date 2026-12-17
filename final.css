@@ -506,7 +506,6 @@ body.n3 .bag-summary .bag-subtotal{color:var(--on-photo)}
 @media(max-width:900px){
   .n3 .hero.lk .hero-stage{min-height:0}
   .n3 .hero.lk[data-look="candle"] .hs{
-    --pic:clamp(110px,min(55cqw,calc(100svh - 445px)),350px);
     padding-bottom:20px
   }
   .n3 .hero.lk[data-look="candle"] .hs .hs-photo{height:var(--pic)}
@@ -517,7 +516,6 @@ body.n3 .bag-summary .bag-subtotal{color:var(--on-photo)}
 }
 @media(max-width:600px) and (max-height:700px){
   .n3 .hero.lk{--gap:8px}
-  .n3 .hero.lk[data-look="candle"] .hs{--pic:clamp(86px,calc(100svh - 485px),160px)}
   .n3 .hero.lk .hs-about h3{margin-top:6px;font-size:20px}
   .n3 .hero.lk .hs-words h2{font-size:clamp(27px,9cqw,37px)}
   .n3 .hero.lk .hs-about p{font-size:16px}

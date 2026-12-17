@@ -11,7 +11,7 @@
 
    create() returns { open(place, looking), reply(text), look(looking) }.
    `place` is the page, or the part of the homepage on screen. `looking` is the thing shown there, such as
-   { type: 'dish', id: 'butter-chicken' }, so "How much is it?" and "Add it to my bag" work without naming it.
+   { type: 'dish', id: 'butter-chicken' }, so "How much is it?" and "Add it to my order" work without naming it.
    Answers look like { text, dishes, feasts, combos, links, asks, services, handOver, unknown }. */
 (() => {
   const NUMBERS = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, dozen: 12 };
@@ -248,28 +248,28 @@
 
     /* ---------- the bag ---------- */
     const bagTotal = () => R.bag.reduce((sum, line) => sum + line.unit * line.quantity, 0);
-    const bagLinks = () => [link('Review my bag', 'bag'), ...orderLink()];
+    const bagLinks = () => [link('Review my order', 'bag'), ...orderLink()];
     function bagSays() {
-      if (!R.bag.length) return say('Your bag is empty. Shall we fill it?', { asks: ['Help me choose dinner', 'Show all combos', 'See the $100 tables'] });
+      if (!R.bag.length) return say('You haven’t added anything to your order yet. Want help choosing?', { asks: ['Help me choose dinner', 'Show all combos', 'See the $100 tables'] });
       const tables = R.bag.some(line => line.feastId);
-      return say(`You have ${list(R.bag.map(line => (line.quantity > 1 ? line.quantity + ' × ' : '') + line.name))}. That’s ${money(bagTotal())} before tax. ${tables ? 'Sharing tables are ordered by phone.' : 'The bag is your list. You place the order on the Palace’s ordering page or by phone.'}`,
-        { links: tables ? [link('Review my bag', 'bag'), ...callLink('Call to order')] : bagLinks(), asks: ['Add a dessert', 'Add a drink'] });
+      return say(`You have ${list(R.bag.map(line => (line.quantity > 1 ? line.quantity + ' × ' : '') + line.name))}. That’s ${money(bagTotal())} before tax. ${tables ? 'Sharing tables are ordered by phone.' : 'You can place your order on the Palace’s ordering page or by phone.'}`,
+        { links: tables ? [link('Review my order', 'bag'), ...callLink('Call to order')] : bagLinks(), asks: ['Add a dessert', 'Add a drink'] });
     }
     function put(items) {
       const added = items.filter(item => R.add(item.id, item.n)), names = added.map(item => (item.n > 1 ? item.n + ' × ' : '') + short(dishOf(item.id)));
       if (!added.length) return say('That one can’t be added here because it has no listed price. Please ask the Palace.', { links: callLink() });
       subject = { type: 'dish', id: added.at(-1).id };
-      const asks = [...(added.some(item => dishOf(item.id).category === 'bar') ? [] : ['Add a drink']), ...(added.some(item => dishOf(item.id).category === 'desserts') ? [] : ['Add a dessert']), 'What’s in my bag?'];
-      return say(`Added ${list(names)}. Your bag is ${money(bagTotal())}.`, { links: bagLinks(), asks });
+      const asks = [...(added.some(item => dishOf(item.id).category === 'bar') ? [] : ['Add a drink']), ...(added.some(item => dishOf(item.id).category === 'desserts') ? [] : ['Add a dessert']), 'What’s in my order?'];
+      return say(`Added ${list(names)}. Your subtotal is ${money(bagTotal())}.`, { links: bagLinks(), asks });
     }
     function addSubject(n) {
       if (subject?.type === 'dish') return put([{ id: subject.id, n }]);
-      if (subject?.type === 'feast' && R.addFeast(subject.id, n)) return say(`The ${feastOf(subject.id).title} is in your bag. Your bag is ${money(bagTotal())}. Sharing tables are ordered by phone.`, { links: [link('Review my bag', 'bag'), ...callLink('Call to order')] });
+      if (subject?.type === 'feast' && R.addFeast(subject.id, n)) return say(`The ${feastOf(subject.id).title} is in your order. Your subtotal is ${money(bagTotal())}. Sharing tables are ordered by phone.`, { links: [link('Review my order', 'bag'), ...callLink('Call to order')] });
       if (subject?.type === 'combo') return put(comboOf(subject.id).items.map(dish => ({ id: dish.id, n })));
       if (subject?.type === 'meal' && plate) {
         const tables = plate.feasts.filter(item => R.addFeast(item.id, item.n));
         plate.dishes.forEach(item => R.add(item.id, item.n));
-        return say(`It’s all in your bag, ${money(bagTotal())} in total.${tables.length ? ' Sharing tables are ordered by phone.' : ''}`, { links: tables.length ? [link('Review my bag', 'bag'), ...callLink('Call to order')] : bagLinks(), asks: ['What’s in my bag?', 'Reserve a table'] });
+        return say(`It’s all in your order, ${money(bagTotal())} in total.${tables.length ? ' Sharing tables are ordered by phone.' : ''}`, { links: tables.length ? [link('Review my order', 'bag'), ...callLink('Call to order')] : bagLinks(), asks: ['What’s in my order?', 'Reserve a table'] });
       }
       return say('Which dish shall I add?', { asks: ['What are you known for?', 'Show all combos'] });
     }
@@ -413,10 +413,10 @@
       [/\breserv\w*|\bbook (?:a |us )?(?:table|seats?)|\btable (?:for|of)\b|\bget a table\b|\bbook\b/, reserve],
       [/\b(?:upcoming|next|this month|special) events?\b|\bevents\b|\bcalendar\b|what's (?:on|happening)|christmas|new year|valentine|mardi gras/, calendar],
       [/\boffers?\b|\bdeals?\b|\bdiscounts?\b|\bspecials?\b|\bpromo|\bcoupon|\bsav(?:e|ing)/, offers],
-      [/\b(?:whats in|what's in|see|show|review|open|check) (?:my |the )?(?:bag|cart|basket)\b|\bmy (?:bag|cart|total)\b|\bcheck ?out\b/, bagSays],
+      [/\b(?:whats in|what's in|see|show|review|open|check) (?:my |the )?(?:order|bag|cart|basket)\b|\bmy (?:order|bag|cart|total)\b|\bcheck ?out\b/, bagSays],
       [/\b(?:deliver\w*|take ?-?out|take ?-?away|pick ?-?up|order online|order ahead|place an order|to go)\b|^\s*(?:i want to |i'd like to |can i )?order\s*\??\s*$/, () => {
         const ways = Object.keys(R.orderingMethods(branch()));
-        return say(ways.length ? `You can order ${list(ways.sort().reverse(), 'or')} on the Palace’s ordering page.${ways.includes('delivery') ? ' It checks your address for delivery.' : ''} Want help choosing first?` : 'Online ordering is paused right now. Please call the Palace.', { links: [...orderLink(), ...callLink()], asks: ['Help me choose dinner', 'What’s in my bag?'] });
+        return say(ways.length ? `You can order ${list(ways.sort().reverse(), 'or')} on the Palace’s ordering page.${ways.includes('delivery') ? ' It checks your address for delivery.' : ''} Want help choosing first?` : 'Online ordering is paused right now. Please call the Palace.', { links: [...orderLink(), ...callLink()], asks: ['Help me choose dinner', 'What’s in my order?'] });
       }],
       [/\b(?:phone|call|human|person|someone|staff|manager|email|contact|talk to|speak to|whatsapp)\b/, () => say(`You can reach the Palace at ${phone()}.`, { links: [...callLink(), ...(branch()?.email ? [{ label: 'Email the Palace', url: 'mailto:' + branch().email }] : []), ...(R.whatsappUrl() ? [{ label: 'WhatsApp', url: R.whatsappUrl() }] : [])] })],
       [/known for|\bsignatures?\b|popular|famous|best ?sell|\bbest\b|favou?rites?|must.?try/, signatures]
@@ -455,7 +455,7 @@
       const open = waiting;
       if (/^\s*(?:hi|hello|hey|hiya|namaste|good (?:morning|afternoon|evening)|salaam)(?: there| palace)?[ .,?]*$/.test(text)) return { ...greet(), asks: PLACES[place].asks };
       if (/^\s*(?:thanks?|thank you|thx|great|perfect|ok(?:ay)?|cool|bye|goodbye|no thanks?|nope?|that's all)(?: so much| very much| you)?[ .,]*$/.test(text)) { waiting = ''; return say('You’re welcome. I’m here if you need anything else.', { asks: PLACES[place].asks.slice(0, 3) }); }
-      if (/who are you|are you (?:a )?(?:real|human|robot|bot|ai)\b|what can you do|^\s*help\s*\??\s*$|can you help/.test(text)) return say('I’m the Palace’s virtual assistant. I can help you choose a meal, fill your bag, find a table time, explain offers and rewards, or start an event plan.', { asks: ['Help me choose dinner', 'Reserve a table', 'See the offers', 'Plan an event'] });
+      if (/who are you|are you (?:a )?(?:real|human|robot|bot|ai)\b|what can you do|^\s*help\s*\??\s*$|can you help/.test(text)) return say('I’m the Palace’s virtual assistant. I can help you choose a meal, build your order, find a table time, explain offers and rewards, or start an event plan.', { asks: ['Help me choose dinner', 'Reserve a table', 'See the offers', 'Plan an event'] });
 
       // Adding to the bag
       const adding = /\b(?:add|put|get me|i'?ll (?:have|take|get)|i(?:'d| would) like|give me|order)\b/.test(text);
@@ -536,19 +536,19 @@
       welcome: { topic: 'anything at the Palace', invite: 'Hungry, or planning something? Ask me.', hello: () => greet().text,
         asks: ['Help me choose dinner', 'Reserve a table', 'Order online', 'See the offers', 'Plan an event'] },
       dish: { topic: 'our signature plates', invite: 'Want to know what’s in that plate?',
-        hello: () => { const dish = thing.dish(); return dish ? `That’s our ${short(dish)}${dish.price == null ? '' : ', ' + money(dish.price)}. Ask me what’s in it, or I’ll put it in your bag.` : 'These are the plates we’re known for. Which one looks good?'; },
-        asks: ['What’s in it?', 'Add it to my bag', 'What goes with it?', 'Something vegetarian'] },
+        hello: () => { const dish = thing.dish(); return dish ? `That’s our ${short(dish)}${dish.price == null ? '' : ', ' + money(dish.price)}. Ask me what’s in it, or I’ll put it in your order.` : 'These are the plates we’re known for. Which one looks good?'; },
+        asks: ['What’s in it?', 'Add it to my order', 'What goes with it?', 'Something vegetarian'] },
       menu: { topic: 'the menu', invite: 'Can’t decide? Tell me what you’re in the mood for.', hello: () => 'I know the whole menu. Tell me what you’re in the mood for, or how many are eating.',
         asks: ['Dinner for 4', 'Vegetarian under $15', 'Something mild', 'What are you known for?'] },
-      'menu-dish': { topic: 'the menu', hello: () => PLACES.dish.hello(), asks: ['What’s in it?', 'Add it to my bag', 'What goes with it?', 'Something vegetarian'] },
+      'menu-dish': { topic: 'the menu', hello: () => PLACES.dish.hello(), asks: ['What’s in it?', 'Add it to my order', 'What goes with it?', 'Something vegetarian'] },
       drinks: { topic: 'drinks', invite: 'Thirsty? Ask me about the drinks.', hello: () => 'Chai, lassi, beer, wine or spirits. What are you having?', asks: ['Show me the drinks', 'Do you serve beer and wine?', 'Show all combos'] },
       tandoor: { topic: 'the tandoor', invite: 'Ask me what’s best from the tandoor.', hello: () => 'Everything here comes out of the clay oven. Want a recommendation?', asks: ['From the tandoor', 'What’s in the Mixed Grill?', 'Dinner for 4'] },
       tables: { topic: 'the $100 tables', invite: 'How many are eating? I’ll work out your table.',
         hello: () => { const feast = thing.feast(); waiting = 'people'; return feast ? `You’re looking at the ${feast.title}: ${money(feast.price)}, and it feeds ${feast.serves}. How many are eating?` : 'Four spreads, one price each. How many are eating?'; },
         asks: ['4 people', '8 people', 'What’s in it?', 'Vegetarian table'] },
-      combos: { topic: 'combo meals', invite: 'Want one of these combos in your bag?',
+      combos: { topic: 'combo meals', invite: 'Want one of these combos in your order?',
         hello: () => { const combo = thing.combo(); return combo ? `${combo.title} comes to ${money(comboPrice(combo))}. Shall I add it?` : 'A plate with the drink that suits it. Which one looks good?'; },
-        asks: ['Add it to my bag', 'Combos under $10', 'Show all combos'] },
+        asks: ['Add it to my order', 'Combos under $10', 'Show all combos'] },
       offers: { topic: 'offers', invite: 'Ask me which offer saves you the most.', hello: () => 'Tell me how many are eating and I’ll find the offer that suits you best.', asks: ['4 people', 'Show all combos', 'See the $100 tables', 'How do rewards work?'] },
       rewards: { topic: 'Palace Rewards', invite: 'What do you spend in a month? I’ll show what comes back.', hello: () => data.rewards ? `You get ${money(data.rewards.back)} back for every ${money(data.rewards.spend)} you spend. Tell me your usual month and I’ll work it out.` : 'Ask me about rewards.',
         asks: ['$100 a month', '$200 a month', 'How do I join?'] },
@@ -560,7 +560,7 @@
       reviews: { topic: 'your visit', invite: 'Ready to try it? I’ll help you get a table.', hello: () => 'Would you like a table, or a hint about what to order?', asks: ['Reserve a table', 'What are you known for?', 'Read reviews'] },
       reserve: { topic: 'your table', invite: 'Tell me the day, time and how many. I’ll get you ready to call.', hello: () => { waiting = 'table'; return 'A table for how many, and when?'; }, asks: ['2 people', '4 people', 'Table for 4 tonight at 7 PM'] },
       visit: { topic: 'your visit', invite: 'Ask me about hours or directions.', hello: () => `${R.status(branch()).label}. We’re at ${branch()?.street}, ${branch()?.city}.`, asks: ['How do I get there?', 'Opening hours', 'Reserve a table', 'Talk to someone'] },
-      bag: { topic: 'your bag', invite: 'Anything missing from your bag?', hello: () => bagSays().text, asks: ['Add a drink', 'Add a dessert', 'How do I order online?'] },
+      bag: { topic: 'your order', invite: 'Anything missing from your order?', hello: () => bagSays().text, asks: ['Add a drink', 'Add a dessert', 'How do I order online?'] },
       careers: { topic: 'working here', invite: 'Looking for work at the Palace?', hello: () => 'Looking for work at the Palace? I can point you to the open roles.', asks: ['Show me the jobs', 'Where are you?', 'Talk to someone'] },
       about: { topic: 'our story', invite: 'Ask me anything about the Palace.', hello: () => data.story || 'Ask me anything about the Palace.', asks: ['What are you known for?', 'Reserve a table', 'Where are you?'] }
     };
@@ -587,7 +587,7 @@
         subject = looking;
         waiting = '';
       },
-      added(looking) { subject = looking; return say(`It’s in your bag. Your bag is ${money(bagTotal())}.`, { links: looking.type === 'feast' ? [link('Review my bag', 'bag'), ...callLink('Call to order')] : bagLinks(), asks: ['Add a drink', 'Add a dessert', 'What’s in my bag?'] }); },
+      added(looking) { subject = looking; return say(`It’s in your order. Your subtotal is ${money(bagTotal())}.`, { links: looking.type === 'feast' ? [link('Review my order', 'bag'), ...callLink('Call to order')] : bagLinks(), asks: ['Add a drink', 'Add a dessert', 'What’s in my order?'] }); },
       // For the event agents: an answer to a question outside their own subject, or null. `sure` only answers clear ones.
       aside(raw, sure = false) {
         const text = plain(raw), named = dishesIn(text);

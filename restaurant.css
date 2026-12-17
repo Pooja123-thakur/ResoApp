@@ -611,3 +611,7 @@ html{scroll-padding-bottom:var(--connect-bar-height,0px)}
   .order-dialog-inner{padding-bottom:max(18px,env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){.order-dialog{transition:none}}
+
+.rp-footer [data-restaurant-social]:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0}
+[data-restaurant-social] a,.rp-shortcuts a:has(.connect-icon){display:inline-flex;align-items:center;gap:6px}
+.rp-shortcuts [aria-disabled="true"]{color:var(--text-muted);cursor:default}

@@ -51,7 +51,7 @@
         ${shared && count > 24 ? `<a href="${route('catering')}#planner" data-rpx-pass data-chat="catering">For a group this size, ask the catering agent about trays</a>` : ''}`;
       clearTimeout(addTimer);
       add.hidden = meal.price == null;
-      add.textContent = 'Add ' + (n === 1 ? 'this ' + (shared ? 'table' : 'combo') : n + (shared ? ' tables' : ' combos')) + ' to bag';
+      add.textContent = 'Add ' + (n === 1 ? 'this ' + (shared ? 'table' : 'combo') : n + (shared ? ' tables' : ' combos')) + ' to order';
     }
     function paint(next) {
       const way = next < index ? -1 : 1, changed = meals[next].kind !== meals[index].kind;
@@ -74,7 +74,7 @@
       if (step) { counted = true; count = Math.max(1, Math.min(meal.kind === 'feast' ? 60 : 20, count + Number(step.dataset.count))); return paintMath(); }
       if (!event.target.closest('[data-add-meal]')) return;
       const n = sets(meal), added = meal.kind === 'feast' ? R.addFeast(meal.id, n) : meal.items.every(({ dish }) => R.add(dish.id, n));
-      add.textContent = added ? 'Added to your bag' : 'Could not be added';
+      add.textContent = added ? 'Added to your order' : 'Could not be added';
       clearTimeout(addTimer);
       addTimer = setTimeout(paintMath, 1800);
     });
@@ -130,7 +130,7 @@
         <p>${money(Math.round(total / guests))} a person${feast.saving ? ' · ' + money(feast.saving * count) + ' less than the menu' : ''}</p>
         ${guests > 24 ? `<a href="${route('catering')}#planner" data-rpx-pass data-chat="catering">For a group this size, ask the catering agent about trays</a>` : ''}`;
       clearTimeout(addTimer);
-      add.textContent = 'Add ' + (count === 1 ? 'this table' : count + ' tables') + ' to bag';
+      add.textContent = 'Add ' + (count === 1 ? 'this table' : count + ' tables') + ' to order';
     }
     function paint(next, focus) {
       const way = next < index ? -1 : 1;
@@ -152,7 +152,7 @@
       if (step) { counted = true; guests = Math.max(1, Math.min(60, guests + Number(step.dataset.guests))); return paintMath(); }
       if (!event.target.closest('[data-add-feast]')) return;
       const added = R.addFeast(feasts[index].id, Math.ceil(guests / feasts[index].serves));
-      add.textContent = added ? 'Added to your bag' : 'Could not be added';
+      add.textContent = added ? 'Added to your order' : 'Could not be added';
       clearTimeout(addTimer);
       addTimer = setTimeout(paintMath, 1800);
     });
@@ -341,11 +341,11 @@
     if (!combos.length) return;
     host.classList.add('sx-combos');
     const total = combo => combo.items.every(dish => dish.price != null) ? combo.items.reduce((sum, dish) => sum + dish.price, 0) : null;
-    host.innerHTML = `<header class="sx-wrap sx-head"><h${level}>Combo meals</h${level}><p>A plate with the drink that suits it. One tap puts both in your bag, at menu prices.</p></header>
+    host.innerHTML = `<header class="sx-wrap sx-head"><h${level}>Combo meals</h${level}><p>A plate with the drink that suits it. One tap puts both in your order, at menu prices.</p></header>
       <ol class="sx-combo-row">${combos.map((combo, i) => { const price = total(combo); return `<li class="sx-combo" data-combo="${i}"><img src="${e(combo.image)}" alt="" loading="lazy" width="800" height="800">
         <div class="sx-combo-copy">${price == null ? '' : `<p class="sx-combo-price">${money(price)}</p>`}<h${level + 1}><button type="button" aria-expanded="false">${e(combo.title)}</button></h${level + 1}>
           <div class="sx-combo-more"><div><ul>${combo.items.map(dish => `<li><span>${e(dish.name)}</span>${dish.price == null ? '' : `<span>${money(dish.price)}</span>`}</li>`).join('')}</ul>
-            ${price == null ? call('Ask for the price', 'sx-btn sx-gold') : `<button type="button" class="sx-btn sx-gold" data-add-combo="${i}">Add ${combo.items.length === 2 ? 'both' : 'all ' + combo.items.length} to bag</button>`}</div></div></div></li>`; }).join('')}</ol>`;
+            ${price == null ? call('Ask for the price', 'sx-btn sx-gold') : `<button type="button" class="sx-btn sx-gold" data-add-combo="${i}">Add ${combo.items.length === 2 ? 'both' : 'all ' + combo.items.length} to order</button>`}</div></div></div></li>`; }).join('')}</ol>`;
     const panels = [...host.querySelectorAll('.sx-combo')];
     function select(panel) {
       panels.forEach(item => {
@@ -362,7 +362,7 @@
       const button = event.target.closest('[data-add-combo]');
       if (!button || button.disabled) return;
       const label = button.textContent;
-      button.textContent = combos[button.dataset.addCombo].items.every(dish => R.add(dish.id, 1)) ? 'Added to your bag' : 'Could not be added';
+      button.textContent = combos[button.dataset.addCombo].items.every(dish => R.add(dish.id, 1)) ? 'Added to your order' : 'Could not be added';
       button.disabled = true;
       setTimeout(() => { button.textContent = label; button.disabled = false; }, 1600);
     });
