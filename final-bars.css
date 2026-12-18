@@ -86,21 +86,20 @@
 }
 /* The running total of an event stands on the tray: room under its button, so the Reserve card never touches it */
 :root.final[data-bar="5"].has-ev-bar .ev-bar{padding-bottom:26px}
-/* Explore Menu: the serving dish in its gold ring, and the name under it in the bold script of "India Palace" in the logo,
-   straight on the tray. The dish is small enough to stay under the five facts on the first screen. */
-:root.final[data-bar="5"] body.n3 #menuTab{height:104px;gap:0;padding-bottom:5px}
-:root.final[data-bar="5"] body.n3 #menuTab .menu-tab-dish{position:relative;width:60px;height:60px;margin-bottom:0;box-shadow:0 0 0 2px #dcb264,0 0 0 5px var(--bg-3),0 0 0 6px #dcb264}
-:root.final[data-bar="5"] body.n3 #menuTab>span:last-child{color:var(--action-bg);-webkit-text-stroke:.8px currentColor;font:400 33px/39px "Great Vibes",cursive;letter-spacing:.01em;transition:color .25s}
+/* The Explore Menu label uses the same display type as the site headings. */
+:root.final[data-bar="5"] body.n3 #menuTab{height:104px;gap:4px;padding-bottom:1px}
+:root.final[data-bar="5"] body.n3 #menuTab .menu-tab-dish{position:relative;width:60px;height:60px;margin-bottom:0;translate:0 -4px;box-shadow:0 0 0 2px #dcb264,0 0 0 5px var(--bg-3),0 0 0 6px #dcb264}
+:root.final[data-bar="5"] body.n3 #menuTab>span:last-child{color:var(--action-bg);font:400 28px/39px var(--f-d);transition:color .25s}
 :root.final[data-bar="5"] body.n3 #menuTab:is(:hover,:focus-visible)>span:last-child{color:var(--wine-2)}
 :root.final[data-bar="5"] body.n3 #menuTab:focus-visible{outline:0}
 :root.final[data-bar="5"] body.n3 #menuTab:focus-visible>span:last-child{outline:3px solid var(--action-bg);outline-offset:1px;border-radius:10px}
 @media(max-width:1099px){
-  :root.final[data-bar="5"] body.n3 #menuTab{height:112px;padding-bottom:9px}
+  :root.final[data-bar="5"] body.n3 #menuTab{height:112px;padding-bottom:5px}
   :root.final[data-bar="5"] body.n3 #menuTab .menu-tab-dish{width:64px;height:64px}
-  :root.final[data-bar="5"] body.n3 #menuTab>span:last-child{font-size:29px;line-height:36px}
+  :root.final[data-bar="5"] body.n3 #menuTab>span:last-child{font-size:22px;line-height:36px}
 }
 @media(max-width:599px){
-  :root.final[data-bar="5"] body.n3 #menuTab>span:last-child{font-size:clamp(22px,6.200vw,27px);-webkit-text-stroke-width:.65px}
+  :root.final[data-bar="5"] body.n3 #menuTab>span:last-child{font-size:clamp(15px,4.4vw,20px)}
 }
 
 /* Phones: the three labels fit whole; on the narrowest screens the icons stand alone (their names stay for screen readers) */

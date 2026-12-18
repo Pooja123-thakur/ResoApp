@@ -1,0 +1,165 @@
+/* Keep the shared screens usable at phone and small-tablet sizes. */
+@media (max-width: 760px) {
+  .n3 :is(.rp-form, .rp-tools, .rp-dialog, .loc-panel, .ev-ask, .bag-drawer, .sx-say, .book-tools, #newsletterSignup)
+  :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select, textarea) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    font-size: 16px;
+  }
+
+  .n3 .rp-dialog.bag-drawer { width: min(100%, 520px); }
+  .n3 .bag-drawer :is(.bag-quantity input, .bag-remove) { min-height: 44px; }
+  .n3 .bag-drawer-header { padding-top: max(12px, env(safe-area-inset-top)); }
+  .n3 .bag-drawer .bag-summary .rp-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .n3 .bag-drawer .bag-summary .rp-actions > :first-child,
+  .n3 .bag-drawer .bag-summary .rp-actions > :only-child { grid-column: 1 / -1; }
+  .n3 .bag-drawer .bag-summary .rp-actions > * { min-width: 0; padding-inline: 8px; text-align: center; white-space: normal; }
+
+  :root.chat-open { overflow: hidden; }
+  :root body.n3 #palaceChat #chatPanel {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    max-height: 100dvh;
+    box-sizing: border-box;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border: 0;
+    border-radius: 0;
+    translate: none;
+    transform-origin: center;
+  }
+  .n3 #palaceChat .sx-log { min-height: 0; overscroll-behavior-y: contain; overflow-wrap: anywhere; }
+  .n3 #palaceChat :is(.sx-reply, .g3-in) {
+    max-height: min(24dvh, 170px);
+    overflow: auto;
+    overscroll-behavior-y: contain;
+  }
+  .n3 #palaceChat :is(.sx-agent-head, .sx-say) { flex: none; }
+  .n3 #palaceChat .sx-say > input { width: 100%; }
+  .n3 #palaceChat .sx-say > button { min-width: 44px; min-height: 44px; }
+
+  .n3 .lay-tab { display: grid; place-items: center; min-inline-size: 44px; min-block-size: 44px; padding: 0; }
+  .n3 .lay-tab::after { content: none; }
+  .n3 #drawer .lm-lists a { min-height: 44px; }
+  .n3 #bookStage .book-search { min-height: 44px; }
+  .n3 #bookStage .book-filter-fields { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .n3 #bookStage .book-choices label { overflow-wrap: anywhere; }
+  .n3 #bookStage .book-choices legend { max-width: 100%; overflow-wrap: anywhere; }
+
+  .n3 .ev-ask-field > :is(select, input) { width: 100%; min-height: 44px; }
+  .n3 .ev-ask-field .ev-num input { min-height: 44px; }
+  .n3 .rp-shortcuts .rp-btn, .n3 .rp-form .rp-btn { min-height: 44px; }
+  .n3 .ev-bar > :first-child { min-width: 0; overflow-wrap: anywhere; }
+  .n3 .ev-bar .sx-btn { flex: 0 0 auto; min-height: 44px; white-space: normal; }
+}
+
+@media (max-width: 599px) {
+  :root.final #hdr.hd .hdr-in {
+    display: grid;
+    grid-template: "menu home logo account bag" 60px
+                   "place place place pickup pickup" minmax(44px, auto)
+                   / minmax(44px, auto) 44px minmax(0, 1fr) 46px 50px;
+    gap: 0;
+  }
+  :root.final #hdr.hd .hdr-in:not(:has(.hd-home)) {
+    grid-template-areas: "menu menu logo account bag" "place place place pickup pickup";
+  }
+  :root.final #hdr.hd .hdr-in::before { content: none; }
+  :root.final #hdr.hd .burger { grid-area: menu; justify-self: start; min-width: 44px; margin: 0; }
+  :root.final #hdr.hd .hd-home { grid-area: home; width: 44px; margin: 0; }
+  :root.final #hdr.hd .hdr-in > .logo,
+  :root.final #hdr.hd .hdr-in:not(:has(.hd-home)) > .logo {
+    grid-area: logo;
+    position: static;
+    width: min(78px, 100%);
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    translate: none;
+  }
+  :root.final #hdr.hd .logo .brand-mark { width: 100%; }
+  :root.final #hdr.hd .hdr-account { grid-area: account; min-width: 0; }
+  :root.final #hdr.hd .hdr-signin { min-width: 44px; padding-inline: 0; }
+  :root.final #hdr.hd .bag { grid-area: bag; min-width: 44px; padding-inline: 0; }
+  :root.final #hdr.hd .hd-place { grid-area: place; min-width: 0; margin: 0; }
+  :root.final #hdr.hd .hdr-order { grid-area: pickup; min-height: 44px; padding-inline: 4px; }
+  :root.final #hdr.hd .hd-place .hdr-loc > span,
+  :root.final #hdr.hd .hd-place .rp-status { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  .n3 #hdr :is(.hdr-r, .hdr-account) .account-menu { max-width: calc(100vw - 20px); }
+
+  .n3 .hdr[data-links="full"][data-row="one"] .hdr-in {
+    grid-template-columns: minmax(44px, 1fr) minmax(44px, 1fr) minmax(64px, 1.5fr) 48px 50px;
+    grid-template-rows: 58px minmax(44px, auto);
+  }
+  .n3 .hdr[data-links="full"][data-row="one"] .platform-nav { display: none; }
+  .n3 .hdr[data-links="full"][data-row="one"] :is(.hdr-loc, .hdr-signin) { padding-inline: 0; min-width: 44px; }
+  .n3 .hdr[data-links="full"][data-row="one"] .hdr-loc > span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  :root.final[data-bar="5"] body.n3 .connect-inner { inset-inline: calc(var(--S) + 6px); }
+  :root.final[data-bar="5"] body.n3 .connect-near .connect-shortcut { min-height: 44px; }
+
+  .n3 .ask3-say label { white-space: normal; overflow-wrap: anywhere; }
+  :root.final[data-bar="5"] .ask3-say {
+    min-width: 0;
+    max-height: var(--pa);
+    align-self: center;
+    overflow: hidden;
+  }
+  :root.final[data-bar="5"] .ask3-say label {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: normal;
+  }
+  .n3 #bookStage .book-tools { gap: 4px; }
+  .n3 #bookStage .book-x { margin-inline-end: 0; }
+
+  .n3 .ev .sx-invite, .n3 .rv3 .sx-invite { min-width: 0; }
+  .n3 .ev-bar { padding-inline: max(10px, var(--content-gutter)); }
+  .n3 .ev-bar .sx-btn { max-width: 52%; padding-inline: 10px; }
+}
+
+@media (max-width: 400px) {
+  .n3 .hdr[data-links="full"][data-row="one"] .signin-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .n3 .hdr[data-links="full"][data-row="one"] .hdr-signin { grid-template-rows: 1fr; }
+}
+
+@media (max-width: 359px) {
+  :root.final #hdr.hd .burger-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  :root.final[data-bar="5"] body.n3 .connect-inner {
+    grid-template-columns: repeat(2, minmax(44px, 1fr)) var(--mid) minmax(44px, 2fr);
+  }
+  :root.final[data-bar="5"] body.n3 .connect-near li:nth-child(3) { grid-column: 4; }
+  .n3 #bookStage .book-toolbar { padding-inline: 8px; }
+  .n3 #bookStage .book-choices { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 920px) and (max-height: 480px) and (orientation: landscape) {
+  .n3 .hdr[data-links="full"][data-row="one"] .platform-nav { display: none; }
+  .n3 .hdr[data-links="full"][data-row="one"] .hdr-in { grid-template-rows: 50px minmax(44px, auto); }
+  :root.final[data-bar="5"] { --pa: 48px; }
+  :root.final[data-bar="5"] body.n3 #menuTab { height: 96px; }
+  :root.final[data-bar="5"] body.n3 #menuTab .menu-tab-dish { width: 49px; height: 49px; }
+  .n3 #palaceChat :is(.sx-agent-head, .sx-say) { padding-block: 5px; }
+  .n3 #palaceChat :is(.sx-reply, .g3-in) { max-height: min(18dvh, 80px); }
+}
